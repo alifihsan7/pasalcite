@@ -99,7 +99,10 @@ class Embedder:
         if self._model is None:
             from sentence_transformers import SentenceTransformer  # heavy import, only when needed
 
-            self._model = SentenceTransformer(self.model_name)
+            # a manually downloaded copy in models/<name> wins over the HF Hub (slow, flaky downloads here)
+            local = ROOT / "models" / self.model_name.split("/")[-1]
+            has_weights = any((local / w).exists() for w in ("model.safetensors", "pytorch_model.bin"))
+            self._model = SentenceTransformer(str(local) if has_weights else self.model_name)
         return self._model.encode(texts, normalize_embeddings=True, batch_size=8, show_progress_bar=len(texts) > 20)
 
     def embed(self, texts: list[str]) -> np.ndarray:

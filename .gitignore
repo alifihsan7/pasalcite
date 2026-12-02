@@ -6,3 +6,4 @@ __pycache__/
 data/raw/
 qdrant_storage/
 data/cache/
+models/
