@@ -1,6 +1,6 @@
 UV ?= uv
 
-.PHONY: install test up down logs health catalog corpus eval-check eval-split eval-retrieval
+.PHONY: install test up down logs health catalog corpus eval-check eval-split eval-retrieval eval-generation
 
 install:
 	$(UV) sync
@@ -40,3 +40,7 @@ eval-split:
 SPLIT ?= dev
 eval-retrieval:
 	$(UV) run python -m pasalcite.retrieval_eval $(SPLIT)
+
+# end-to-end answers + citations + abstention (calls the LLM; responses cached in data/cache/llm)
+eval-generation:
+	$(UV) run python -m pasalcite.gen_eval $(SPLIT)
