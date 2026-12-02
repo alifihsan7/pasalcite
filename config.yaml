@@ -1,0 +1,25 @@
+# Every experiment parameter lives in this file. Change a value, rerun, compare results/.
+# null = not decided yet; it gets filled at the milestone noted next to it.
+
+defaults:
+  chunking:
+    strategy: pasal       # fixed | pasal
+    size: null            # M3, fixed only (tokens)
+    overlap: null         # M3, fixed only (tokens)
+    breadcrumb: false     # prepend "regulation > bab > pasal" header to each chunk
+  embedding:
+    model: null           # M3
+  retrieval:
+    mode: dense           # none | dense | hybrid
+    top_k: null           # M3
+    rrf_k: null           # M3, hybrid only
+  llm:
+    model: null           # M4, served through 9router
+
+# Each experiment only lists what differs from defaults.
+experiments:
+  no_retrieval:     { retrieval: { mode: none } }
+  fixed_dense:      { chunking: { strategy: fixed } }
+  pasal_dense:      {}
+  pasal_breadcrumb: { chunking: { breadcrumb: true } }
+  pasal_hybrid:     { chunking: { breadcrumb: true }, retrieval: { mode: hybrid } }
