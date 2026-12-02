@@ -1,6 +1,6 @@
 UV ?= uv
 
-.PHONY: install test up down logs health catalog corpus eval-check eval-split eval-retrieval eval-generation
+.PHONY: install test up down logs health catalog corpus eval-check eval-split eval-retrieval eval-generation eval-ragas
 
 install:
 	$(UV) sync
@@ -44,3 +44,7 @@ eval-retrieval:
 # end-to-end answers + citations + abstention (calls the LLM; responses cached in data/cache/llm)
 eval-generation:
 	$(UV) run python -m pasalcite.gen_eval $(SPLIT)
+
+# RAGAS faithfulness of the answers from eval-generation (calls the LLM; cached in data/cache/ragas)
+eval-ragas:
+	$(UV) run python -m pasalcite.ragas_eval $(SPLIT)
