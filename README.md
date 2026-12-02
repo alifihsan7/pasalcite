@@ -59,5 +59,7 @@ being marked verified.
 - `type`: `factual`, `multi-pasal` (2+ different pasal), `calculation`, `unanswerable` (~15%, answer not in the corpus, no citations)
 - `source`: who wrote the first draft (`user` or `claude`); every question is reviewed by hand
 - `ayat` is optional. Citation metrics are reported per pasal (primary) and per ayat where the gold has one (secondary)
+- [eval/drafts/claude.jsonl](eval/drafts/claude.jsonl) holds candidates drafted by Claude from verified pasal only;
+  approved ones are moved into `questions.jsonl` by hand
 - `make eval-split` assigns `split` to new questions (about 20 dev, stratified by type) and never moves an existing one;
   `make eval-check` validates without writing
