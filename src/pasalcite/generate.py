@@ -1,0 +1,69 @@
+"""M4: answer a question from retrieved pasal, with citations, or abstain.
+
+The model replies in JSON: {"answer": str, "citations": [{"pasal_id", "ayat"}], "abstain": bool}.
+Citations must use the pasal_id labels shown in the context, so they can be scored exactly.
+"""
+
+import json
+import re
+
+from pasalcite.config import Experiment
+from pasalcite.llm import chat
+from pasalcite.retrieval import Chunk
+
+ID_FORMAT = "PP-55-2022:<n>, PP-20-2026:<n>, UU-PPh:<n>, UU-KUP:<n>, PMK-168-2023:<n>"
+
+RULES = """Balas HANYA dengan JSON:
+{"answer": "...", "citations": [{"pasal_id": "PP-55-2022:56", "ayat": "2"}], "abstain": false}
+- Setiap pernyataan dalam answer harus didukung pasal yang disebut di citations.
+- ayat ditulis tanpa kurung ("2", "1a"), atau null kalau tidak spesifik.
+- Kalau jawabannya tidak ada, jangan menebak: abstain true, citations kosong, dan answer menjelaskan
+  singkat bahwa informasinya tidak diatur di peraturan yang tersedia.
+- Untuk hitungan, tulis langkah dan angka akhirnya."""
+
+SYSTEM_RAG = f"""Kamu asisten pajak Indonesia untuk freelancer dan UMKM.
+Jawab HANYA berdasarkan potongan peraturan di KONTEKS, bukan dari pengetahuan umum.
+pasal_id di citations harus persis salah satu ID pada label [Sumber: ...] di KONTEKS.
+{RULES}"""
+
+SYSTEM_NO_RETRIEVAL = f"""Kamu asisten pajak Indonesia untuk freelancer dan UMKM.
+Jawab hanya berdasarkan 5 peraturan ini: PP 55/2022 (sebagaimana diubah PP 20/2026), PP 20/2026,
+UU PPh, UU KUP, dan PMK 168/2023. Kalau pertanyaannya tidak diatur di peraturan tersebut, abstain.
+Tulis pasal_id dengan format: {ID_FORMAT}.
+{RULES}"""
+
+
+def context_block(chunks: list[Chunk]) -> str:
+    return "\n\n".join(f"[Sumber: {', '.join(c.pasal_ids)}]\n{c.text}" for c in chunks)
+
+
+def messages(question: str, chunks: list[Chunk] | None) -> list[dict]:
+    if chunks is None:
+        return [{"role": "system", "content": SYSTEM_NO_RETRIEVAL}, {"role": "user", "content": question}]
+    user = f"KONTEKS:\n{context_block(chunks)}\n\nPERTANYAAN: {question}"
+    return [{"role": "system", "content": SYSTEM_RAG}, {"role": "user", "content": user}]
+
+
+def parse(raw: str) -> dict:
+    """Lenient JSON parse. A reply that is not JSON at all becomes an answer with no citations."""
+    match = re.search(r"\{.*\}", raw, re.S)
+    try:
+        data = json.loads(match.group(0) if match else raw)
+    except json.JSONDecodeError:
+        return {"answer": raw.strip(), "citations": [], "abstain": False, "parse_error": True}
+    cites = []
+    for c in data.get("citations") or []:
+        if isinstance(c, dict) and c.get("pasal_id"):
+            ayat = c.get("ayat")
+            ayat = str(ayat).strip("() ") if ayat not in (None, "", "null") else None
+            cites.append({"pasal_id": str(c["pasal_id"]).strip(), "ayat": ayat})
+    return {"answer": str(data.get("answer", "")).strip(), "citations": cites,
+            "abstain": bool(data.get("abstain", False)), "parse_error": False}
+
+
+def answer(question: str, exp: Experiment, chunks: list[Chunk] | None) -> dict:
+    """chunks=None means no retrieval (the model answers from what it knows)."""
+    raw = chat(messages(question, chunks), exp.llm.model, exp.llm.temperature)
+    out = parse(raw)
+    out["context"] = [c.pasal_ids for c in chunks] if chunks else []
+    return out
