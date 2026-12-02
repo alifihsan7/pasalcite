@@ -20,13 +20,18 @@ from pasalcite.llm import chat
 from pasalcite.retrieval import Embedder, Retriever, build_chunks, load_pasal
 from pasalcite.retrieval_eval import RESULTS
 
-JUDGE = """Kamu penilai jawaban pajak. Bandingkan JAWABAN dengan JAWABAN ACUAN untuk PERTANYAAN.
-correct = true hanya kalau fakta inti dan angka akhir JAWABAN sama dengan ACUAN (boleh beda kata,
-boleh lebih lengkap, tidak boleh bertentangan). Balas HANYA JSON: {"correct": true/false, "reason": "..."}"""
+JUDGE = """Kamu penilai jawaban pajak. Nilai JAWABAN untuk PERTANYAAN memakai JAWABAN ACUAN dan PASAL ACUAN.
+correct = true kalau kesimpulan inti dan angka akhir JAWABAN sama dengan ACUAN.
+- Istilah berbeda yang maknanya setara menurut PASAL ACUAN tetap benar.
+- Informasi tambahan tidak membuat salah, selama sesuai dengan PASAL ACUAN.
+- Salah kalau kesimpulan atau angka akhirnya berbeda, bertentangan dengan PASAL ACUAN, atau jawaban tidak
+  memberi kesimpulan yang ditanyakan.
+Balas HANYA JSON: {"correct": true/false, "reason": "..."}"""
 
 
-def judge(q, ans: str, model: str) -> bool:
-    user = f"PERTANYAAN: {q.question}\nJAWABAN ACUAN: {q.gold_answer}\nJAWABAN: {ans}"
+def judge(q, ans: str, model: str, pasal_text: dict[str, str]) -> bool:
+    refs = "\n\n".join(f"[{p}]\n{pasal_text[p]}" for p in dict.fromkeys(c.pasal_id for c in q.gold_citations))
+    user = f"PERTANYAAN: {q.question}\nJAWABAN ACUAN: {q.gold_answer}\nPASAL ACUAN:\n{refs}\n\nJAWABAN: {ans}"
     raw = chat([{"role": "system", "content": JUDGE}, {"role": "user", "content": user}], model)
     try:
         return bool(json.loads(raw[raw.find("{"):raw.rfind("}") + 1])["correct"])
@@ -60,12 +65,13 @@ def run(name: str, questions, rows, embedders: dict, workers: int = 4) -> dict:
         retriever = Retriever(exp, build_chunks(exp, rows), embedders.setdefault(model, Embedder(model)))
         contexts = {q.id: retriever.search(q.question) for q in questions}  # sequential; only LLM calls run in parallel
     corpus_ids = {r["pasal_id"] for r in rows}
+    pasal_text = {r["pasal_id"]: r["text"] for r in rows}
 
     def one(q):
         out = answer(q.question, exp, contexts[q.id])
         s = score(q, out, corpus_ids)
         if q.type != "unanswerable":
-            s["correct"] = float(not out["abstain"] and judge(q, out["answer"], exp.llm.judge_model))
+            s["correct"] = float(not out["abstain"] and judge(q, out["answer"], exp.llm.judge_model, pasal_text))
         return {"id": q.id, "type": q.type, **out, **s}
 
     with ThreadPoolExecutor(workers) as pool:
