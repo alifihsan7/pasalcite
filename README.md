@@ -43,3 +43,17 @@ Every pasal is checked by hand against the official source. In the CSV:
 - notes starting with `PARSER:` flag a pasal heading the OCR lost; split that text by hand
 
 Only `verified=true` pasal can be used as gold citations in the eval set.
+
+## Eval set
+
+[eval/questions.jsonl](eval/questions.jsonl), one question per line:
+
+```json
+{"id": "q001", "question": "...", "gold_answer": "...", "gold_citations": [{"pasal_id": "PP-55-2022:56", "ayat": "2"}], "type": "factual", "source": "user", "split": null}
+```
+
+- `type`: `factual`, `multi-pasal` (2+ different pasal), `calculation`, `unanswerable` (~15%, answer not in the corpus, no citations)
+- `source`: who wrote the first draft (`user` or `claude`); every question is reviewed by hand
+- `ayat` is optional. Citation metrics are reported per pasal (primary) and per ayat where the gold has one (secondary)
+- `make eval-split` assigns `split` to new questions (about 20 dev, stratified by type) and never moves an existing one;
+  `make eval-check` validates without writing
