@@ -15,3 +15,31 @@ make health
 ```
 
 All experiment parameters live in [config.yaml](config.yaml).
+
+## Corpus
+
+Text comes from official PDFs on [JDIH BPK](https://peraturan.bpk.go.id), not from the
+[ID_REG_Parsed](https://huggingface.co/datasets/Azzindani/ID_REG_Parsed) dataset: its article labels do not
+line up with the article text, which breaks per-pasal chunking. The dataset is still used to find regulations.
+
+| Regulation | Notes |
+|---|---|
+| PP 55/2022 | consolidated with PP 20/2026 (Pasal 20A inserted, 56-58 replaced, 59 deleted) |
+| PP 20/2026 Pasal II | transitional rule, kept as its own unit |
+| PMK 168/2023 | batang tubuh only, lampiran (TER tables) not included |
+| UU PPh Pasal 4, 7, 14, 17, 21, 25 | latest amended text (UU 36/2008, UU 7/2021) |
+| UU KUP Pasal 2, 3, 7, 9, 28 | latest amended text (UU 28/2007, Perppu 2/2022) |
+
+PDFs go in `data/raw/official/` (not committed), then `make corpus` writes
+[data/verification/pasal.csv](data/verification/pasal.csv).
+
+### Verification
+
+Every pasal is checked by hand against the official source. In the CSV:
+
+- fix `text` (OCR errors such as `Rp5a.000.000`) and fill `bab` where it is empty, then set `verified` to `true`
+- rows with `verified=true` are frozen: rerunning `make corpus` never overwrites them
+- unverified rows are regenerated on each run, but their `notes` are kept
+- notes starting with `PARSER:` flag a pasal heading the OCR lost; split that text by hand
+
+Only `verified=true` pasal can be used as gold citations in the eval set.
