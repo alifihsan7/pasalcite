@@ -28,7 +28,7 @@ line up with the article text, which breaks per-pasal chunking. The dataset is s
 | PP 20/2026 Pasal II | transitional rule, kept as its own unit |
 | PMK 168/2023 | batang tubuh only, lampiran (TER tables) not included |
 | UU PPh Pasal 4, 7, 14, 17, 21, 25 | latest amended text (UU 36/2008, UU 7/2021) |
-| UU KUP Pasal 2, 3, 7, 9, 28 | latest amended text (UU 28/2007, Perppu 2/2022) |
+| UU KUP Pasal 2, 3, 7, 9, 28 | latest amended text (UU 28/2007, UU 7/2021, Perppu 2/2022) |
 
 PDFs go in `data/raw/official/` (not committed), then `make corpus` writes
 [data/verification/pasal.csv](data/verification/pasal.csv).
@@ -43,6 +43,10 @@ Every pasal is checked by hand against the official source. In the CSV:
 - notes starting with `PARSER:` flag a pasal heading the OCR lost; split that text by hand
 
 Only `verified=true` pasal can be used as gold citations in the eval set.
+
+OCR corrections for the most-cited pasal were proposed by Claude after reading the official scans
+([REVIEW.md](data/verification/REVIEW.md), texts in `proposed.jsonl`) and reviewed by the author before
+being marked verified.
 
 ## Eval set
 
