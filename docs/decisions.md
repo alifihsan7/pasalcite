@@ -95,7 +95,7 @@ these numbers.
   the gold pasal. The first judge saw only the gold answer and marked correct answers wrong (equivalent
   terms, and in c033 an extra fact that was right per PP 20/2026 Pasal II huruf f and missing from the gold
   answer). Fixes, both made on dev: the judge now also reads the gold pasal, and c033's gold answer was
-  corrected. RAGAS (faithfulness to the retrieved context) is not run yet.
+  corrected.
 
 ## Generation results on dev (M4)
 
@@ -111,3 +111,20 @@ these numbers.
   UU PPh Pasal 17/25 ("Pajak Penghasilan" everywhere) into the top 5 and pushes Pasal 56 out. The LLM only
   sees the top 5, so recall@5 is the retrieval number that matters.
 - **Abstention on unanswerable**: 3/3 in every config, too few questions to say anything yet.
+
+## RAGAS faithfulness on dev (M4)
+
+`results/ragas_dev.md`, RAGAS 0.4.4 `Faithfulness` with the same judge model; answered questions only.
+
+| fixed_dense | pasal_dense | pasal_breadcrumb | pasal_hybrid |
+|---|---|---|---|
+| 0.86 | 0.92 | 0.94 | 0.97 |
+
+- Pasal chunks give more faithful answers than fixed chunks: whole pasal leave less for the model to fill in.
+- Hybrid scores highest because it answers fewer questions (13 vs 16): it abstains on the hard ones.
+  Faithfulness has to be read next to `false_abstain`.
+- The low scores are not hallucinations. They come from (1) calculations: a computed figure such as
+  "0,9167% per bulan" or "Rp275.000" is not written in the context, so RAGAS marks it unsupported; and
+  (2) everyday terms the regulation does not use ("CV" for persekutuan komanditer, "UMKM" for Wajib Pajak
+  dengan peredaran bruto tertentu). Both lower faithfulness without a wrong fact. The calculator tool (M5)
+  would move the arithmetic out of the free text.

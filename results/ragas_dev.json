@@ -1,0 +1,266 @@
+[
+ {
+  "experiment": "fixed_dense",
+  "n_scored": 13,
+  "n_failed": 0,
+  "faithfulness": 0.856,
+  "per_question": [
+   {
+    "id": "c003",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c007",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c010",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c011",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c013",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c015",
+    "faithfulness": 0.8
+   },
+   {
+    "id": "c017",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c018",
+    "faithfulness": 0.3333333333333333
+   },
+   {
+    "id": "c019",
+    "faithfulness": 0.5
+   },
+   {
+    "id": "c020",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c022",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c026",
+    "faithfulness": 0.5
+   },
+   {
+    "id": "c032",
+    "faithfulness": 1.0
+   }
+  ]
+ },
+ {
+  "experiment": "pasal_dense",
+  "n_scored": 16,
+  "n_failed": 0,
+  "faithfulness": 0.921,
+  "per_question": [
+   {
+    "id": "c003",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c010",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c011",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c013",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c014",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c015",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c017",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c018",
+    "faithfulness": 0.3333333333333333
+   },
+   {
+    "id": "c019",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c020",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c021",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c022",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c026",
+    "faithfulness": 0.4
+   },
+   {
+    "id": "c029",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c032",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c033",
+    "faithfulness": 1.0
+   }
+  ]
+ },
+ {
+  "experiment": "pasal_breadcrumb",
+  "n_scored": 16,
+  "n_failed": 0,
+  "faithfulness": 0.938,
+  "per_question": [
+   {
+    "id": "c003",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c010",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c011",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c013",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c014",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c015",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c017",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c018",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c019",
+    "faithfulness": 0.5714285714285714
+   },
+   {
+    "id": "c020",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c021",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c022",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c026",
+    "faithfulness": 0.42857142857142855
+   },
+   {
+    "id": "c029",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c032",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c033",
+    "faithfulness": 1.0
+   }
+  ]
+ },
+ {
+  "experiment": "pasal_hybrid",
+  "n_scored": 13,
+  "n_failed": 0,
+  "faithfulness": 0.969,
+  "per_question": [
+   {
+    "id": "c003",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c010",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c011",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c013",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c015",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c017",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c018",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c021",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c022",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c026",
+    "faithfulness": 0.6
+   },
+   {
+    "id": "c029",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c032",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c033",
+    "faithfulness": 1.0
+   }
+  ]
+ }
+]
