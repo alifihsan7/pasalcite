@@ -31,6 +31,8 @@ class Retrieval(_Strict):
 
 class LLM(_Strict):
     model: str | None = None
+    temperature: float = 0.0
+    judge_model: str | None = None
 
 
 class Experiment(_Strict):

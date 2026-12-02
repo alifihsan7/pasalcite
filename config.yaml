@@ -14,7 +14,9 @@ defaults:
     top_k: 5              # chunks handed to the LLM in M4
     rrf_k: 60             # hybrid only, RRF constant from Cormack et al. 2009
   llm:
-    model: null           # M4, served through 9router
+    model: cx/gpt-6.1-sol        # served through 9router (ChatGPT subscription), chosen by the author
+    temperature: 0.0
+    judge_model: cx/gpt-6.1-sol  # grades answers against gold_answer
 
 # Each experiment only lists what differs from defaults.
 experiments:
