@@ -79,3 +79,35 @@ these numbers.
   pasal strategy in the top 5 but found by fixed chunks at rank 3: one embedding for a 10-ayat pasal blurs
   a single ayat. Candidate fix if more dev questions show the same pattern (test is only for the final run): split pasal longer than ~400 words by ayat, keep the
   pasal_id on every piece.
+
+## Generation (M4)
+
+- **LLM**: `cx/gpt-6.1-sol` through 9router (ChatGPT subscription), chosen by the author; temperature 0;
+  every response cached on disk, so a rerun gives the same answers and costs nothing. The router adds its
+  own ~2,500-token system prompt that we cannot see or change: a known limitation.
+- **Output**: JSON `{answer, citations[{pasal_id, ayat}], abstain}`. Citations must be one of the
+  `[Sumber: ...]` labels in the context, so they can be scored exactly; free-text citations would need fuzzy
+  matching that hides errors.
+- **Abstention**: the prompt tells the model to answer only from the context and to abstain instead of
+  guessing. `no_retrieval` gets the same rules plus the list of the 5 regulations, so its unanswerable
+  questions are defined the same way (closed world).
+- **Answer correctness**: an LLM judge (same model) compares the answer with `gold_answer` and the text of
+  the gold pasal. The first judge saw only the gold answer and marked correct answers wrong (equivalent
+  terms, and in c033 an extra fact that was right per PP 20/2026 Pasal II huruf f and missing from the gold
+  answer). Fixes, both made on dev: the judge now also reads the gold pasal, and c033's gold answer was
+  corrected. RAGAS (faithfulness to the retrieved context) is not run yet.
+
+## Generation results on dev (M4)
+
+`results/generation_dev.md`: 17 answerable + 3 unanswerable dev questions; same caveat on sample size.
+
+- **Retrieval helps, but less than expected**: no_retrieval already answers 0.65 correctly (the model knows
+  Indonesian tax law), but its citations are worse (F1 0.53 vs 0.73) and it made up one pasal_id.
+- **pasal_breadcrumb is best** on answer accuracy (0.82) and citation recall (0.85), with 1 false abstention.
+- **Wrong answers mostly come from retrieval**: when PP 55 Pasal 56 (the 0,5% rate) or UU PPh Pasal 7 ayat
+  (2a) (the Rp500 juta exemption) is not in the top 5, the model either abstains or computes without the
+  exemption. It does not invent the missing rule.
+- **Hybrid hurts end to end** (false abstain 0.24 vs 0.06), although its recall@10 is the best: BM25 pulls
+  UU PPh Pasal 17/25 ("Pajak Penghasilan" everywhere) into the top 5 and pushes Pasal 56 out. The LLM only
+  sees the top 5, so recall@5 is the retrieval number that matters.
+- **Abstention on unanswerable**: 3/3 in every config, too few questions to say anything yet.

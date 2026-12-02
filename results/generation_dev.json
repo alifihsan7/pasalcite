@@ -1,0 +1,3851 @@
+[
+ {
+  "experiment": "no_retrieval",
+  "n_answerable": 17,
+  "n_unanswerable": 3,
+  "metrics": {
+   "answer_acc": 0.647,
+   "cite_p": 0.52,
+   "cite_r": 0.559,
+   "cite_f1": 0.529,
+   "ayat_r": 0.438,
+   "false_abstain": 0.353,
+   "abstain_acc": 1.0,
+   "invalid_cite": 0.05,
+   "parse_error": 0.0
+  },
+  "config": {
+   "name": "no_retrieval",
+   "chunking": {
+    "strategy": "pasal",
+    "size": 200,
+    "overlap": 40,
+    "breadcrumb": false
+   },
+   "embedding": {
+    "model": "BAAI/bge-m3"
+   },
+   "retrieval": {
+    "mode": "none",
+    "top_k": 5,
+    "rrf_k": 60
+   },
+   "llm": {
+    "model": "cx/gpt-6.1-sol",
+    "temperature": 0.0,
+    "judge_model": "cx/gpt-6.1-sol"
+   }
+  },
+  "per_question": [
+   {
+    "id": "c003",
+    "type": "factual",
+    "answer": "Tarif PPh final untuk UMKM yang memenuhi ketentuan penghasilan dari usaha dengan peredaran bruto tertentu adalah 0,5%.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c007",
+    "type": "factual",
+    "answer": "Kalau NPWP kamu diterbitkan secara jabatan, kewajiban perpajakan dimulai sejak kamu memenuhi persyaratan subjektif dan objektif sebagai wajib pajak, tetapi paling lama 5 tahun sebelum NPWP diterbitkan. Jadi, tidak otomatis mundur 5 tahun: tetap dilihat sejak kapan persyaratan tersebut terpenuhi.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:2",
+      "ayat": "4a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c010",
+    "type": "factual",
+    "answer": "Sanksi bunga karena terlambat membayar atau menyetor pajak dikenakan maksimal 24 bulan. Bagian dari bulan dihitung penuh sebagai 1 bulan.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c011",
+    "type": "factual",
+    "answer": "Tarif umum PPh bagi wajib pajak badan dalam negeri adalah 22% dari penghasilan kena pajak, berlaku mulai tahun pajak 2022.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "1b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c013",
+    "type": "factual",
+    "answer": "Tanggungan keluarga dalam penghitungan PTKP maksimal 3 orang untuk setiap keluarga. Tanggungan tersebut meliputi anggota keluarga sedarah dan semenda dalam garis keturunan lurus serta anak angkat yang menjadi tanggungan sepenuhnya.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c014",
+    "type": "factual",
+    "answer": "Saya belum dapat memastikan tahun omzet yang menjadi acuan batas Rp4,8 miliar maupun apakah omzet dari luar negeri ikut dihitung berdasarkan peraturan yang tersedia, termasuk perubahan dalam PP 20/2026. Karena itu, saya tidak akan menebak ketentuannya.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c015",
+    "type": "factual",
+    "answer": "Tidak. BUT tidak dapat menggunakan PPh final 0,5% karena skema tersebut diperuntukkan bagi Wajib Pajak dalam negeri dengan peredaran bruto tertentu. Sementara itu, orang pribadi atau badan luar negeri yang menjalankan usaha atau kegiatan melalui BUT di Indonesia termasuk subjek pajak luar negeri.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "UU-PPh:2",
+      "ayat": "4"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 1.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c017",
+    "type": "factual",
+    "answer": "Kalau honor itu lo terima sebagai peserta seminar, lo dipotong PPh Pasal 21 sebagai Peserta Kegiatan, bukan sebagai Bukan Pegawai. Ini untuk posisi lo sebagai peserta, ya, bukan pembicara atau narasumber.",
+    "citations": [
+     {
+      "pasal_id": "PMK-168-2023:3",
+      "ayat": null
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c018",
+    "type": "factual",
+    "answer": "Saya tidak dapat memastikan apakah CV Anda masih boleh memakai tarif PPh final. Ketentuan peralihan PP 20/2026 untuk CV yang masih dalam jangka waktu PPh final belum dapat saya verifikasi dari peraturan yang tersedia, jadi saya tidak akan menebak.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c019",
+    "type": "calculation",
+    "answer": "Kalau Anda memenuhi syarat menggunakan skema PPh final untuk usaha dengan omzet tertentu, bagian omzet sampai Rp500 juta setahun tidak dikenai PPh. Sisanya dikenai tarif final 0,5%. Hitungannya: omzet kena pajak = Rp800.000.000 − Rp500.000.000 = Rp300.000.000. PPh final = 0,5% × Rp300.000.000 = Rp1.500.000 untuk setahun.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:60",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 0.5,
+    "cite_f1": 0.5,
+    "false_abstain": 0.0,
+    "ayat_r": 0.5,
+    "correct": 1.0
+   },
+   {
+    "id": "c020",
+    "type": "calculation",
+    "answer": "Saya belum dapat memastikan PPh finalnya karena isi perubahan dalam PP 20/2026 tidak tersedia untuk saya verifikasi. Tanpa memastikan ketentuan yang berlaku bagi PT perorangan, saya tidak dapat menghitung pajaknya hanya dari omzet Rp800 juta tanpa menebak.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c021",
+    "type": "calculation",
+    "answer": "Kalau usaha Anda termasuk skema PPh final UMKM, PPh finalnya Rp0. Untuk orang pribadi, bagian omzet usaha sampai Rp500 juta dalam satu tahun pajak tidak dikenai PPh. Hitungannya: omzet yang dikenai pajak = maksimum(Rp400 juta − Rp500 juta, Rp0) = Rp0. PPh final = 0,5% × Rp0 = Rp0.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "PP-55-2022:60",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.3333333333333333,
+    "cite_r": 1.0,
+    "cite_f1": 0.5,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c022",
+    "type": "calculation",
+    "answer": "Untuk status kawin dengan 2 anak yang menjadi tanggungan sepenuhnya (K/2), tanpa penggabungan penghasilan istri, PTKP setahun dihitung sebagai berikut: Rp54.000.000 untuk diri Wajib Pajak + Rp4.500.000 tambahan karena kawin + (2 × Rp4.500.000) untuk dua anak tanggungan = Rp67.500.000 setahun.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c026",
+    "type": "calculation",
+    "answer": "Jika yang dimaksud adalah telat membayar PPh kurang bayar SPT Tahunan, dengan suku bunga acuan 6% perhitungannya: tarif bunga bulanan = (6% + 5%)/12 = 0,916666…%. Keterlambatan 2 bulan 10 hari dihitung 3 bulan karena bagian bulan dihitung penuh 1 bulan. Sanksi bunga = Rp10.000.000 × (11%/12) × 3 = Rp275.000. Ini perhitungan berdasarkan suku bunga acuan yang kamu berikan; tarif yang berlaku mengikuti penetapan Menteri Keuangan.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2c"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.5,
+    "correct": 1.0
+   },
+   {
+    "id": "c029",
+    "type": "multi-pasal",
+    "answer": "Saya belum dapat memastikan apakah omzet Rp3 miliar boleh memilih tarif normal dan apa konsekuensinya. Teks perubahan PP 20/2026 tidak tersedia untuk saya verifikasi, sehingga ketentuan yang berlaku tidak dapat dipastikan dari peraturan yang tersedia tanpa menebak.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c032",
+    "type": "multi-pasal",
+    "answer": "Saya belum dapat memastikan apakah tarif final 0,5% masih boleh digunakan pada 2025 dan 2026 setelah jangka waktu Anda habis pada 2024. Teks ketentuan perubahan dalam PP 20/2026 tidak tersedia untuk saya verifikasi, sehingga saya tidak akan menebak dampaknya terhadap kedua tahun pajak tersebut.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c033",
+    "type": "multi-pasal",
+    "answer": "Saya belum bisa memastikan apakah PT perorangan untuk praktik dokter dapat menggunakan PPh final 0,5%, karena ketentuan PP 20/2026 yang mengubah PP 55/2022 tidak tersedia untuk saya verifikasi. Saya tidak akan menebak berdasarkan ketentuan sebelum perubahan.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c034",
+    "type": "unanswerable",
+    "answer": "Tarif PPN yang berlaku sekarang tidak diatur dalam peraturan yang tersedia, sehingga saya tidak dapat menentukannya berdasarkan sumber yang dibatasi tersebut.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c037",
+    "type": "unanswerable",
+    "answer": "Tarif pajak kendaraan bermotor untuk motor baru tidak diatur dalam peraturan yang tersedia, sehingga saya tidak dapat menentukan persentasenya.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c039",
+    "type": "unanswerable",
+    "answer": "Tarif dan mekanisme pajak khusus atas jual beli aset kripto tidak diatur dalam peraturan yang tersedia, sehingga saya tidak dapat menentukan besaran pajaknya berdasarkan peraturan tersebut.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   }
+  ]
+ },
+ {
+  "experiment": "fixed_dense",
+  "n_answerable": 17,
+  "n_unanswerable": 3,
+  "metrics": {
+   "answer_acc": 0.706,
+   "cite_p": 0.618,
+   "cite_r": 0.588,
+   "cite_f1": 0.598,
+   "ayat_r": 0.438,
+   "false_abstain": 0.235,
+   "abstain_acc": 1.0,
+   "invalid_cite": 0.0,
+   "parse_error": 0.0
+  },
+  "config": {
+   "name": "fixed_dense",
+   "chunking": {
+    "strategy": "fixed",
+    "size": 200,
+    "overlap": 40,
+    "breadcrumb": false
+   },
+   "embedding": {
+    "model": "BAAI/bge-m3"
+   },
+   "retrieval": {
+    "mode": "dense",
+    "top_k": 5,
+    "rrf_k": 60
+   },
+   "llm": {
+    "model": "cx/gpt-6.1-sol",
+    "temperature": 0.0,
+    "judge_model": "cx/gpt-6.1-sol"
+   }
+  },
+  "per_question": [
+   {
+    "id": "c003",
+    "type": "factual",
+    "answer": "Tarif PPh final untuk UMKM yang memenuhi ketentuan sebagai Wajib Pajak dalam negeri dengan peredaran bruto tertentu adalah 0,5% atas penghasilan dari usaha. Tarif ini tidak berlaku untuk penghasilan orang pribadi dari jasa sehubungan dengan pekerjaan bebas.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:65",
+      "PP-55-2022:64",
+      "PP-55-2022:63"
+     ],
+     [
+      "PP-55-2022:56",
+      "PP-55-2022:55"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-20-2026:II"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c007",
+    "type": "factual",
+    "answer": "Kalau NPWP kamu diterbitkan secara jabatan, kewajiban perpajakan dimulai sejak kamu memenuhi persyaratan subjektif dan objektif sesuai ketentuan perpajakan, paling lama 5 tahun sebelum NPWP diterbitkan. Jadi, bukan otomatis mundur 5 tahun; awal kewajibannya mengikuti kapan persyaratan tersebut terpenuhi, dengan batas mundur maksimal 5 tahun.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:2",
+      "ayat": "4a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PMK-168-2023:1",
+      "PMK-168-2023:2"
+     ],
+     [
+      "PMK-168-2023:24",
+      "PMK-168-2023:25"
+     ],
+     [
+      "UU-KUP:2"
+     ],
+     [
+      "PMK-168-2023:18"
+     ],
+     [
+      "PP-55-2022:73"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c010",
+    "type": "factual",
+    "answer": "Sanksi bunga karena terlambat membayar pajak dikenakan paling lama 24 bulan. Bagian dari bulan dihitung penuh sebagai 1 bulan.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9",
+      "UU-KUP:28"
+     ],
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-KUP:7",
+      "UU-KUP:9"
+     ],
+     [
+      "UU-KUP:3",
+      "UU-KUP:7"
+     ],
+     [
+      "PMK-168-2023:1",
+      "PMK-168-2023:2"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c011",
+    "type": "factual",
+    "answer": "Tarif PPh bagi Wajib Pajak badan dalam negeri adalah 22% atas Penghasilan Kena Pajak, berlaku mulai tahun pajak 2022.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "1b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:65",
+      "PP-55-2022:64",
+      "PP-55-2022:63"
+     ],
+     [
+      "UU-PPh:17",
+      "UU-PPh:21"
+     ],
+     [
+      "UU-PPh:17",
+      "UU-PPh:14"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c013",
+    "type": "factual",
+    "answer": "PTKP untuk tanggungan keluarga dihitung maksimal 3 orang untuk setiap keluarga, dengan tambahan Rp4.500.000 per orang. Tanggungan tersebut meliputi anggota keluarga sedarah dan semenda dalam garis keturunan lurus serta anak angkat yang menjadi tanggungan sepenuhnya.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:7",
+      "UU-PPh:14"
+     ],
+     [
+      "PP-55-2022:6",
+      "PP-55-2022:7"
+     ],
+     [
+      "PMK-168-2023:10",
+      "PMK-168-2023:9"
+     ],
+     [
+      "PMK-168-2023:10",
+      "PMK-168-2023:11"
+     ],
+     [
+      "PMK-168-2023:9",
+      "PMK-168-2023:10"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c014",
+    "type": "factual",
+    "answer": "Potongan peraturan yang tersedia belum cukup untuk menjawab kedua hal tersebut. UU PPh Pasal 14 ayat (2) hanya menyebut peredaran bruto dalam 1 tahun kurang dari Rp4,8 miliar untuk penggunaan Norma Penghitungan Penghasilan Neto, tanpa menjelaskan tahun acuan yang Anda tanyakan. Potongan yang tersedia juga tidak mengatur apakah omzet dari luar negeri ikut dihitung dalam batas Rp4,8 miliar.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:14",
+      "UU-PPh:7"
+     ],
+     [
+      "UU-PPh:7",
+      "UU-PPh:14"
+     ],
+     [
+      "PP-55-2022:60",
+      "PP-55-2022:58"
+     ],
+     [
+      "PP-55-2022:60",
+      "PP-55-2022:61"
+     ],
+     [
+      "UU-PPh:17"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c015",
+    "type": "factual",
+    "answer": "Tidak. PPh final 0,5% dalam Pasal 56 ditujukan untuk penghasilan usaha Wajib Pajak dalam negeri yang memiliki peredaran bruto tertentu. Untuk bentuk usaha tetap (BUT), Pasal 17 menetapkan tarif PPh sebesar 22% yang berlaku mulai tahun pajak 2022, bukan tarif final 0,5% tersebut.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "1b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56",
+      "PP-55-2022:55"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:69",
+      "PP-55-2022:68"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c017",
+    "type": "factual",
+    "answer": "Kalau kamu menerima honor sebagai peserta seminar, PPh 21-nya dipotong sebagai Peserta Kegiatan. Dasar pemotongannya adalah seluruh penghasilan bruto yang pembayarannya bersifat utuh dan tidak dipecah. PPh 21 dihitung dengan mengalikan dasar tersebut dengan tarif Pasal 17 ayat (1) huruf a UU PPh.",
+    "citations": [
+     {
+      "pasal_id": "PMK-168-2023:12",
+      "ayat": "6"
+     },
+     {
+      "pasal_id": "PMK-168-2023:16",
+      "ayat": "4"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PMK-168-2023:12"
+     ],
+     [
+      "PMK-168-2023:16"
+     ],
+     [
+      "PMK-168-2023:7",
+      "PMK-168-2023:6"
+     ],
+     [
+      "UU-PPh:21",
+      "UU-PPh:17"
+     ],
+     [
+      "PMK-168-2023:13",
+      "PMK-168-2023:12",
+      "PMK-168-2023:14"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c018",
+    "type": "factual",
+    "answer": "Ya, CV (persekutuan komanditer) yang jangka waktu PPh final berdasarkan PP 55/2022 belum berakhir saat PP 20/2026 berlaku masih dapat menggunakan PPh final sampai jangka waktu tersebut berakhir, sepanjang tetap memenuhi kriteria untuk dikenai PPh final berdasarkan PP 55/2022.",
+    "citations": [
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1e"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c019",
+    "type": "calculation",
+    "answer": "Kalau penghasilan jualan online kamu termasuk penghasilan usaha yang dikenai PPh final, hitungannya:\n1. Omzet setahun: Rp800.000.000.\n2. Bagian omzet orang pribadi yang tidak dikenai PPh: Rp500.000.000 setahun.\n3. Omzet yang dikenai PPh final: Rp800.000.000 − Rp500.000.000 = Rp300.000.000.\n4. PPh final: 0,5% × Rp300.000.000 = Rp1.500.000.\nJadi, PPh final setahun kamu sebesar Rp1.500.000.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:61",
+      "PP-55-2022:62",
+      "PP-55-2022:60"
+     ],
+     [
+      "PP-55-2022:65",
+      "PP-55-2022:64",
+      "PP-55-2022:63"
+     ],
+     [
+      "PP-55-2022:56",
+      "PP-55-2022:55"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "UU-PPh:7",
+      "UU-PPh:14"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c020",
+    "type": "calculation",
+    "answer": "Jika PT perorangan kamu memenuhi ketentuan dan tidak termasuk pengecualian Pasal 57 ayat (2), omzet Rp800 juta setahun masih di bawah batas Rp4,8 miliar sehingga dapat dikenai PPh final 0,5%. Perhitungannya: 0,5% × Rp800.000.000 = Rp4.000.000. Jadi, PPh finalnya Rp4 juta setahun. Pengecualian tersebut antara lain jika memilih tarif umum atau PT perorangan didirikan oleh orang pribadi berkeahlian khusus untuk menyerahkan jasa sejenis pekerjaan bebas.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:61",
+      "PP-55-2022:62",
+      "PP-55-2022:60"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:56",
+      "PP-55-2022:55"
+     ],
+     [
+      "PP-55-2022:65",
+      "PP-55-2022:64",
+      "PP-55-2022:63"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 0.5,
+    "cite_f1": 0.5,
+    "false_abstain": 0.0,
+    "ayat_r": 0.5,
+    "correct": 1.0
+   },
+   {
+    "id": "c021",
+    "type": "calculation",
+    "answer": "Besarnya PPh final untuk orang pribadi dengan omzet Rp400 juta belum dapat ditentukan dari potongan peraturan yang tersedia, karena ketentuan dasar penghitungan dan batas omzet orang pribadi yang tidak dikenai PPh final tidak tercantum.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:61",
+      "PP-55-2022:62",
+      "PP-55-2022:60"
+     ],
+     [
+      "PP-55-2022:65",
+      "PP-55-2022:64",
+      "PP-55-2022:63"
+     ],
+     [
+      "PP-55-2022:56",
+      "PP-55-2022:55"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c022",
+    "type": "calculation",
+    "answer": "Dengan asumsi kedua anak menjadi tanggungan sepenuhnya dan status tersebut sudah berlaku pada awal tahun pajak, total PTKP setahun adalah Rp54.000.000 (diri Wajib Pajak) + Rp4.500.000 (tambahan karena kawin) + (2 × Rp4.500.000 untuk anak tanggungan) = Rp67.500.000. Perhitungan ini tidak mencakup tambahan PTKP untuk istri yang penghasilannya digabung dengan penghasilan suami.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:7",
+      "UU-PPh:14"
+     ],
+     [
+      "PMK-168-2023:10",
+      "PMK-168-2023:11"
+     ],
+     [
+      "UU-PPh:4",
+      "UU-PPh:7"
+     ],
+     [
+      "PMK-168-2023:10",
+      "PMK-168-2023:9"
+     ],
+     [
+      "PMK-168-2023:12",
+      "PMK-168-2023:11"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c026",
+    "type": "calculation",
+    "answer": "Bagian bulan dihitung penuh 1 bulan, jadi keterlambatan 2 bulan 10 hari dihitung 3 bulan. Dengan suku bunga acuan 6%, tarif bunga per bulan = (6% + 5%) ÷ 12 = 0,916666…%. Sanksi bunga = Rp10.000.000 × (11% ÷ 12) × 3 = Rp275.000. Untuk kurang bayar SPT Tahunan, keterlambatan dihitung sejak berakhirnya batas waktu penyampaian SPT Tahunan sampai tanggal pembayaran.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2c"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9",
+      "UU-KUP:28"
+     ],
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-KUP:7",
+      "UU-KUP:9"
+     ],
+     [
+      "PMK-168-2023:10",
+      "PMK-168-2023:9"
+     ],
+     [
+      "UU-PPh:25"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.5,
+    "correct": 1.0
+   },
+   {
+    "id": "c029",
+    "type": "multi-pasal",
+    "answer": "Informasi mengenai apakah omzet Rp3 miliar boleh memilih tarif normal alih-alih tarif final, beserta syarat dan konsekuensinya, tidak diatur dalam potongan peraturan yang tersedia. Karena itu, pilihan tersebut belum dapat dipastikan dari konteks ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PMK-168-2023:14",
+      "PMK-168-2023:15",
+      "PMK-168-2023:13"
+     ],
+     [
+      "PP-55-2022:36",
+      "PP-55-2022:35"
+     ],
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "PP-55-2022:56",
+      "PP-55-2022:55"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c032",
+    "type": "multi-pasal",
+    "answer": "Ya, kamu masih boleh menggunakan skema PPh final untuk Tahun Pajak 2025 dan 2026 jika jangka waktu PPh final kamu sebagai wajib pajak orang pribadi berakhir pada Tahun Pajak 2024, sepanjang kamu tetap memenuhi kriteria PPh final berdasarkan PP 55 Tahun 2022. Namun, potongan peraturan yang tersedia tidak mencantumkan besaran tarifnya, sehingga tarif 0,5% tidak dapat dipastikan dari konteks ini.",
+    "citations": [
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:69",
+      "PP-55-2022:68"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 0.5,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c033",
+    "type": "multi-pasal",
+    "answer": "Belum bisa dipastikan dari potongan peraturan yang tersedia. Ketentuan lengkap tentang kriteria PT perorangan yang menjalankan praktik dokter agar dapat memakai PPh final 0,5% tidak tersedia dalam konteks, jadi status PT kamu tidak bisa ditentukan hanya dari potongan ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56",
+      "PP-55-2022:55"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69",
+      "PP-55-2022:68"
+     ],
+     [
+      "PP-20-2026:II"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c034",
+    "type": "unanswerable",
+    "answer": "Tarif PPN yang berlaku sekarang tidak diatur dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:65",
+      "PP-55-2022:64",
+      "PP-55-2022:63"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "UU-PPh:17",
+      "UU-PPh:14"
+     ],
+     [
+      "PMK-168-2023:16",
+      "PMK-168-2023:17"
+     ],
+     [
+      "UU-PPh:17",
+      "UU-PPh:21"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c037",
+    "type": "unanswerable",
+    "answer": "Tarif pajak kendaraan bermotor untuk motor baru tidak diatur dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "UU-PPh:17",
+      "UU-PPh:14"
+     ],
+     [
+      "PP-55-2022:65",
+      "PP-55-2022:64",
+      "PP-55-2022:63"
+     ],
+     [
+      "UU-PPh:17",
+      "UU-PPh:21"
+     ],
+     [
+      "UU-PPh:25"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c039",
+    "type": "unanswerable",
+    "answer": "Tarif pajak atas keuntungan jual beli aset kripto tidak diatur dalam potongan peraturan yang tersedia, sehingga besar pajaknya tidak dapat ditentukan dari konteks ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:17",
+      "PP-55-2022:18"
+     ],
+     [
+      "UU-PPh:17",
+      "UU-PPh:14"
+     ],
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "PP-55-2022:60",
+      "PP-55-2022:61"
+     ],
+     [
+      "PP-55-2022:70",
+      "PP-55-2022:69"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   }
+  ]
+ },
+ {
+  "experiment": "pasal_dense",
+  "n_answerable": 17,
+  "n_unanswerable": 3,
+  "metrics": {
+   "answer_acc": 0.765,
+   "cite_p": 0.676,
+   "cite_r": 0.765,
+   "cite_f1": 0.696,
+   "ayat_r": 0.734,
+   "false_abstain": 0.059,
+   "abstain_acc": 1.0,
+   "invalid_cite": 0.0,
+   "parse_error": 0.0
+  },
+  "config": {
+   "name": "pasal_dense",
+   "chunking": {
+    "strategy": "pasal",
+    "size": 200,
+    "overlap": 40,
+    "breadcrumb": false
+   },
+   "embedding": {
+    "model": "BAAI/bge-m3"
+   },
+   "retrieval": {
+    "mode": "dense",
+    "top_k": 5,
+    "rrf_k": 60
+   },
+   "llm": {
+    "model": "cx/gpt-6.1-sol",
+    "temperature": 0.0,
+    "judge_model": "cx/gpt-6.1-sol"
+   }
+  },
+  "per_question": [
+   {
+    "id": "c003",
+    "type": "factual",
+    "answer": "Tarif PPh final atas penghasilan usaha UMKM yang memenuhi ketentuan peredaran bruto tertentu adalah 0,5%. Tarif ini tidak berlaku untuk penghasilan orang pribadi dari jasa sehubungan dengan pekerjaan bebas.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-20-2026:II"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c007",
+    "type": "factual",
+    "answer": "Batas waktu penghitungan mundur kewajiban pajak untuk NPWP yang diterbitkan secara jabatan tidak diatur dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "PMK-168-2023:18"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "PMK-168-2023:21"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c010",
+    "type": "factual",
+    "answer": "Sanksi bunga karena terlambat membayar pajak dikenakan paling lama 24 bulan. Bagian dari bulan dihitung penuh sebagai 1 bulan.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-KUP:7"
+     ],
+     [
+      "UU-PPh:25"
+     ],
+     [
+      "PP-55-2022:11"
+     ],
+     [
+      "PMK-168-2023:21"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c011",
+    "type": "factual",
+    "answer": "Tarif PPh bagi Wajib Pajak badan dalam negeri adalah 22% atas Penghasilan Kena Pajak, mulai Tahun Pajak 2022. Khusus perseroan terbuka yang sedikitnya 40% saham disetornya diperdagangkan di bursa efek Indonesia dan memenuhi persyaratan tertentu, tarif dapat lebih rendah 3 poin persentase, sehingga menjadi 22% − 3% = 19%.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "2b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "PP-55-2022:65"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:61"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c013",
+    "type": "factual",
+    "answer": "PTKP untuk tanggungan keluarga dihitung maksimal 3 orang untuk setiap keluarga, dengan tambahan Rp4.500.000 per orang per tahun. Tanggungan tersebut harus merupakan anggota keluarga sedarah atau semenda dalam garis keturunan lurus, atau anak angkat, yang menjadi tanggungan sepenuhnya.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PMK-168-2023:9"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PMK-168-2023:11"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c014",
+    "type": "factual",
+    "answer": "Untuk mengecek batas omzet Rp4,8 miliar dalam skema PPh atas usaha dengan peredaran bruto tertentu, yang dipakai adalah total peredaran bruto selama 1 tahun dari tahun pajak terakhir sebelum tahun pajak yang bersangkutan. Omzet dari luar negeri ikut dihitung, termasuk seluruh omzet usaha dan jasa sehubungan dengan pekerjaan bebas, baik yang dikenai PPh final maupun nonfinal. Nilainya dihitung sebelum dikurangi potongan penjualan, potongan tunai, dan/atau potongan sejenis.\n\nJika omzet pada tahun pajak berjalan kemudian melebihi Rp4,8 miliar, penghasilan usaha tetap dikenai tarif sebagaimana dimaksud dalam Pasal 56 ayat (2) sampai akhir tahun pajak tersebut. Pada tahun-tahun pajak berikutnya, penghasilan usaha dikenai PPh berdasarkan tarif Pasal 17 sesuai ketentuan untuk orang pribadi atau badan.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:58",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:61",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:61",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:14"
+     ],
+     [
+      "PP-55-2022:61"
+     ],
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-55-2022:58"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c015",
+    "type": "factual",
+    "answer": "Tidak. Bentuk usaha tetap (BUT) secara tegas dikecualikan dari Wajib Pajak yang dapat dikenai PPh final 0,5% berdasarkan ketentuan ini.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:60"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c017",
+    "type": "factual",
+    "answer": "Kalau kamu menerima honor sebagai peserta seminar, kamu dipotong PPh 21 sebagai Peserta Kegiatan. Peserta seminar termasuk kategori tersebut. PPh 21-nya dihitung menggunakan tarif Pasal 17 ayat (1) huruf a UU Pajak Penghasilan dikalikan dasar pengenaan dan pemotongan untuk Peserta Kegiatan.",
+    "citations": [
+     {
+      "pasal_id": "PMK-168-2023:3",
+      "ayat": "3"
+     },
+     {
+      "pasal_id": "PMK-168-2023:16",
+      "ayat": "4"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PMK-168-2023:3"
+     ],
+     [
+      "PMK-168-2023:18"
+     ],
+     [
+      "PMK-168-2023:16"
+     ],
+     [
+      "PMK-168-2023:7"
+     ],
+     [
+      "PMK-168-2023:2"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c018",
+    "type": "factual",
+    "answer": "Ya, CV (persekutuan komanditer) yang jangka waktu pengenaan PPh final berdasarkan PP 55/2022 belum berakhir saat PP 20/2026 mulai berlaku masih dapat dikenai PPh final sampai jangka waktu tersebut berakhir, sepanjang tetap memenuhi kriteria PPh final berdasarkan PP 55/2022.",
+    "citations": [
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1e"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PMK-168-2023:15"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c019",
+    "type": "calculation",
+    "answer": "Kalau penghasilan jualan online kamu memenuhi kriteria PPh final dan tidak termasuk pengecualian, tarifnya 0,5%. Omzet Rp800 juta masih di bawah batas Rp4,8 miliar setahun untuk wajib pajak orang pribadi.\n\nBerdasarkan omzet dan tarif dalam potongan peraturan yang tersedia, hitungannya: Rp800.000.000 × 0,5% = Rp4.000.000 setahun.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:61"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-20-2026:II"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 0.5,
+    "cite_f1": 0.5,
+    "false_abstain": 0.0,
+    "ayat_r": 0.5,
+    "correct": 0.0
+   },
+   {
+    "id": "c020",
+    "type": "calculation",
+    "answer": "Jika PT perorangan kamu didirikan oleh 1 orang, merupakan Wajib Pajak dalam negeri, dan tidak termasuk pengecualian Pasal 57 ayat (2), omzet Rp800 juta setahun masih di bawah batas Rp4,8 miliar sehingga dapat dikenai PPh final 0,5%.\n\nPerhitungannya: 0,5% × Rp800.000.000 = Rp4.000.000 setahun.\n\nCatatan: skema ini tidak berlaku, antara lain, jika PT perorangan didirikan oleh orang pribadi berkeahlian khusus dan menyerahkan jasa sejenis pekerjaan bebas, atau jika memilih menggunakan tarif umum.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:61"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "UU-PPh:17"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 0.5,
+    "cite_f1": 0.5,
+    "false_abstain": 0.0,
+    "ayat_r": 0.5,
+    "correct": 1.0
+   },
+   {
+    "id": "c021",
+    "type": "calculation",
+    "answer": "Jika omzet Rp400 juta tersebut berasal dari usaha yang memenuhi kriteria PPh final dan bukan jasa pekerjaan bebas, tarif PPh finalnya 0,5%. Omzet tersebut berada di bawah batas Rp4,8 miliar setahun untuk wajib pajak orang pribadi.\n\nPerhitungan: Rp400.000.000 × 0,5% = Rp2.000.000.\n\nJadi, dengan syarat tersebut, PPh finalnya Rp2 juta. Penghasilan orang pribadi dari jasa pekerjaan bebas tidak termasuk penghasilan yang dikenai PPh final ini.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:61"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c022",
+    "type": "calculation",
+    "answer": "Dengan asumsi status menikah dan 2 anak yang menjadi tanggungan sepenuhnya sudah berlaku pada awal tahun pajak, serta tidak ada penghasilan istri yang digabung, total PTKP setahun adalah Rp54.000.000 (diri sendiri) + Rp4.500.000 (status kawin) + (2 × Rp4.500.000 untuk anak tanggungan) = Rp67.500.000. Jika yang dimaksud adalah karyawati kawin, PTKP pada dasarnya hanya untuk dirinya sendiri, yaitu Rp54.000.000; tambahan status kawin dan tanggungan dapat diberikan jika ada keterangan tertulis dari pemerintah daerah setempat minimal kecamatan bahwa suaminya tidak menerima atau memperoleh penghasilan.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PMK-168-2023:9",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PMK-168-2023:9",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PMK-168-2023:17"
+     ],
+     [
+      "PMK-168-2023:9"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "PP-55-2022:1"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c026",
+    "type": "calculation",
+    "answer": "Bagian bulan dihitung penuh 1 bulan, jadi keterlambatan 2 bulan 10 hari dihitung 3 bulan. Tarif bunga per bulan = (6% + 5%) ÷ 12 = 11% ÷ 12. Sanksi bunga = Rp10.000.000 × (11% ÷ 12) × 3 = Rp275.000.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2c"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-KUP:7"
+     ],
+     [
+      "PP-55-2022:11"
+     ],
+     [
+      "UU-PPh:25"
+     ],
+     [
+      "UU-PPh:17"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c029",
+    "type": "multi-pasal",
+    "answer": "Bisa. Omzet Rp3 miliar masih di bawah batas Rp4,8 miliar setahun, tetapi kamu boleh memilih dikenai PPh dengan tarif normal, bukan PPh final. Untuk wajib pajak orang pribadi, pilihan ini menggunakan tarif Pasal 17 ayat (1) huruf a UU Pajak Penghasilan.\n\nKonsekuensinya:\n1. Kamu wajib menyampaikan pemberitahuan kepada Direktur Jenderal Pajak.\n2. Kamu tidak dikenai skema PPh final tersebut dan untuk tahun-tahun pajak berikutnya tidak dapat kembali menggunakan PPh final berdasarkan PP ini.\n\nJika penghasilanmu berasal dari jasa pekerjaan bebas yang termasuk dalam Pasal 56 ayat (4), penghasilan itu memang dikecualikan dari skema PPh final ini, bukan karena pilihan tarif normal.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "3"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "4"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "4"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PMK-168-2023:14"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:36"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 0.5,
+    "cite_f1": 0.5,
+    "false_abstain": 0.0,
+    "ayat_r": 0.75,
+    "correct": 1.0
+   },
+   {
+    "id": "c032",
+    "type": "multi-pasal",
+    "answer": "Ya, kamu masih dapat melanjutkan penggunaan PPh final untuk Tahun Pajak 2025 dan 2026 jika jangka waktunya berakhir pada Tahun Pajak 2024, sepanjang kamu tetap memenuhi kriteria PPh final berdasarkan PP 55 Tahun 2022. Surat keterangan PPh final juga dinyatakan tetap berlaku untuk 2025 dan 2026 sampai kamu tidak lagi memenuhi kriterianya. Namun, besaran tarif 0,5% tidak dicantumkan dalam potongan peraturan yang tersedia; yang ditegaskan di sini adalah perpanjangan penggunaan skema PPh finalnya.",
+    "citations": [
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1a"
+     },
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1c"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "PMK-168-2023:14"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 0.5,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c033",
+    "type": "multi-pasal",
+    "answer": "Pada dasarnya tidak. PT perorangan yang didirikan oleh orang pribadi berkeahlian khusus dan memberikan jasa sejenis pekerjaan bebas dikecualikan dari skema PPh final 0,5%. Dokter termasuk tenaga ahli yang melakukan pekerjaan bebas, jadi PT perorangan untuk memberikan jasa praktik dokter masuk pengecualian tersebut.\n\nNamun, ada ketentuan peralihan: PT perorangan yang termasuk pengecualian tersebut dan sudah dikenai PPh final berdasarkan PP 55/2022 dapat tetap dikenai PPh final sampai akhir Tahun Pajak 2026. Jadi, perlu dibedakan apakah PT kamu sudah menggunakan skema tersebut sebelumnya atau baru hendak menggunakannya.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "4"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1f"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "UU-PPh:17"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c034",
+    "type": "unanswerable",
+    "answer": "Tarif PPN yang berlaku sekarang tidak diatur dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "PP-55-2022:70"
+     ],
+     [
+      "PMK-168-2023:18"
+     ],
+     [
+      "PMK-168-2023:1"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c037",
+    "type": "unanswerable",
+    "answer": "Tarif pajak kendaraan bermotor untuk motor baru tidak diatur dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "PMK-168-2023:12"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c039",
+    "type": "unanswerable",
+    "answer": "Besaran pajak atas keuntungan jual beli aset kripto tidak diatur secara spesifik dalam potongan peraturan yang tersedia, sehingga tarifnya tidak dapat ditentukan berdasarkan konteks ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-55-2022:39"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   }
+  ]
+ },
+ {
+  "experiment": "pasal_breadcrumb",
+  "n_answerable": 17,
+  "n_unanswerable": 3,
+  "metrics": {
+   "answer_acc": 0.824,
+   "cite_p": 0.676,
+   "cite_r": 0.853,
+   "cite_f1": 0.729,
+   "ayat_r": 0.703,
+   "false_abstain": 0.059,
+   "abstain_acc": 1.0,
+   "invalid_cite": 0.0,
+   "parse_error": 0.0
+  },
+  "config": {
+   "name": "pasal_breadcrumb",
+   "chunking": {
+    "strategy": "pasal",
+    "size": 200,
+    "overlap": 40,
+    "breadcrumb": true
+   },
+   "embedding": {
+    "model": "BAAI/bge-m3"
+   },
+   "retrieval": {
+    "mode": "dense",
+    "top_k": 5,
+    "rrf_k": 60
+   },
+   "llm": {
+    "model": "cx/gpt-6.1-sol",
+    "temperature": 0.0,
+    "judge_model": "cx/gpt-6.1-sol"
+   }
+  },
+  "per_question": [
+   {
+    "id": "c003",
+    "type": "factual",
+    "answer": "Tarif PPh final untuk UMKM yang memenuhi ketentuan adalah 0,5% atas penghasilan dari usaha. Ketentuan ini berlaku bagi wajib pajak orang pribadi serta badan berbentuk perseroan perorangan yang didirikan oleh satu orang dan koperasi, dengan peredaran bruto tidak melebihi Rp4,8 miliar dalam satu tahun pajak, sepanjang tidak termasuk dalam pengecualian. Penghasilan orang pribadi dari jasa sehubungan dengan pekerjaan bebas tidak termasuk penghasilan yang dikenai PPh final ini.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c007",
+    "type": "factual",
+    "answer": "Batas waktu penghitungan mundur kewajiban pajak untuk NPWP yang diterbitkan secara jabatan tidak diatur dalam potongan peraturan yang tersedia, sehingga tidak dapat ditentukan dari konteks ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "PMK-168-2023:1"
+     ],
+     [
+      "PMK-168-2023:18"
+     ],
+     [
+      "PMK-168-2023:24"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c010",
+    "type": "factual",
+    "answer": "Sanksi bunga karena terlambat membayar atau menyetor pajak dikenakan paling lama 24 bulan. Bagian dari bulan dihitung penuh sebagai 1 bulan. Ketentuan ini juga berlaku untuk keterlambatan pembayaran kekurangan pajak berdasarkan SPT Tahunan PPh setelah batas waktu penyampaian SPT Tahunan.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-KUP:7"
+     ],
+     [
+      "UU-PPh:25"
+     ],
+     [
+      "PMK-168-2023:21"
+     ],
+     [
+      "PP-55-2022:41"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c011",
+    "type": "factual",
+    "answer": "Tarif PPh bagi Wajib Pajak badan dalam negeri adalah 22% dari Penghasilan Kena Pajak, berlaku mulai Tahun Pajak 2022. Khusus perseroan terbuka yang memenuhi ketentuan, tarif dapat lebih rendah 3 poin persentase: 22% − 3% = 19%. Syaratnya antara lain paling sedikit 40% saham disetor diperdagangkan di bursa efek Indonesia, dimiliki paling sedikit 300 pihak dengan kepemilikan masing-masing kurang dari 5%, memenuhi ketentuan tersebut paling singkat 183 hari kalender dalam satu Tahun Pajak, dan menyampaikan laporan kepada Direktorat Jenderal Pajak.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "1b"
+     },
+     {
+      "pasal_id": "PP-55-2022:65",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:65",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:65"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:7"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c013",
+    "type": "factual",
+    "answer": "Tambahan PTKP untuk tanggungan keluarga diberikan paling banyak untuk 3 orang dalam setiap keluarga, sebesar Rp4.500.000 per orang per tahun. Tanggungan harus merupakan anggota keluarga sedarah atau semenda dalam garis keturunan lurus, serta anak angkat, yang menjadi tanggungan sepenuhnya.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PMK-168-2023:9"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "PMK-168-2023:11"
+     ],
+     [
+      "UU-PPh:4"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c014",
+    "type": "factual",
+    "answer": "Untuk mengecek batas omzet Rp4,8 miliar, yang dipakai adalah total peredaran bruto selama 1 tahun pada Tahun Pajak terakhir sebelum Tahun Pajak yang bersangkutan. Omzet dari luar negeri ikut dihitung. Total tersebut mencakup penghasilan dari usaha dan jasa sehubungan dengan pekerjaan bebas, baik yang dikenai PPh final maupun nonfinal, dan dihitung sebelum dikurangi potongan penjualan, potongan tunai, atau potongan sejenis.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:58",
+      "ayat": "1"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "UU-PPh:14"
+     ],
+     [
+      "PP-55-2022:61"
+     ],
+     [
+      "PP-55-2022:9"
+     ],
+     [
+      "PP-55-2022:58"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c015",
+    "type": "factual",
+    "answer": "Tidak. Bentuk usaha tetap (BUT) secara tegas dikecualikan dari Wajib Pajak yang dapat dikenai PPh final 0,5% dalam ketentuan ini.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:20"
+     ],
+     [
+      "PP-55-2022:19"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c017",
+    "type": "factual",
+    "answer": "Kalau lo menerima honor sebagai peserta seminar, lo dipotong PPh 21 sebagai Peserta Kegiatan. Peserta seminar secara tegas termasuk dalam kategori tersebut.",
+    "citations": [
+     {
+      "pasal_id": "PMK-168-2023:3",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PMK-168-2023:3",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PMK-168-2023:18"
+     ],
+     [
+      "PMK-168-2023:7"
+     ],
+     [
+      "UU-PPh:21"
+     ],
+     [
+      "PMK-168-2023:16"
+     ],
+     [
+      "PMK-168-2023:3"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c018",
+    "type": "factual",
+    "answer": "Ya, CV (persekutuan komanditer) yang jangka waktu PPh finalnya belum berakhir saat PP 20/2026 berlaku masih dapat menggunakan PPh final sampai jangka waktu tersebut berakhir, sepanjang tetap memenuhi kriteria PPh final berdasarkan PP 55/2022. Tarif PPh finalnya sebesar 0,5%.",
+    "citations": [
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1e"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:71"
+     ],
+     [
+      "PP-55-2022:63"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c019",
+    "type": "calculation",
+    "answer": "Jika usaha jualan online kamu memenuhi ketentuan PPh final dan tidak termasuk pengecualian Pasal 57 ayat (2), perhitungannya:\n1. Omzet setahun: Rp800.000.000, masih di bawah batas Rp4.800.000.000.\n2. Bagian omzet orang pribadi yang tidak dikenai PPh: Rp500.000.000 setahun.\n3. Omzet yang dikenai PPh final: Rp800.000.000 − Rp500.000.000 = Rp300.000.000.\n4. PPh final: 0,5% × Rp300.000.000 = Rp1.500.000.\nJadi, PPh final yang harus kamu bayar untuk setahun adalah Rp1.500.000, dengan asumsi tersebut.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-55-2022:61"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.6666666666666666,
+    "cite_r": 1.0,
+    "cite_f1": 0.8,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c020",
+    "type": "calculation",
+    "answer": "Jika PT peroranganmu didirikan oleh 1 orang dan tidak termasuk pengecualian dalam Pasal 57 ayat (2), omzet Rp800 juta setahun memenuhi batas omzet paling banyak Rp4,8 miliar untuk dikenai PPh final 0,5%.\n\nPerhitungan: 0,5% × Rp800.000.000 = Rp4.000.000 setahun.\n\nBagian omzet Rp500 juta yang tidak dikenai PPh hanya berlaku bagi wajib pajak orang pribadi, bukan PT perorangan, sehingga tidak dikurangkan dalam hitungan ini.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:61"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "UU-PPh:17"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.6666666666666666,
+    "cite_r": 1.0,
+    "cite_f1": 0.8,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c021",
+    "type": "calculation",
+    "answer": "Jika penghasilanmu berasal dari usaha yang memenuhi ketentuan PPh final, bukan jasa pekerjaan bebas, dan kamu tidak termasuk pengecualian Pasal 57 ayat (2), omzet Rp400 juta masih di bawah batas Rp4,8 miliar setahun. Tarif PPh finalnya 0,5%. Perhitungan: Rp400.000.000 × 0,5% = Rp2.000.000. Jadi, dengan syarat tersebut, PPh final atas omzet tahun ini adalah Rp2.000.000.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:61"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c022",
+    "type": "calculation",
+    "answer": "Dengan asumsi status menikah dan 2 anak yang menjadi tanggungan sepenuhnya sudah ada pada awal tahun pajak, serta tidak ada penghasilan istri yang digabung, total PTKP setahun adalah Rp54.000.000 untuk diri sendiri + Rp4.500.000 tambahan karena menikah + (2 × Rp4.500.000) untuk anak tanggungan = Rp67.500.000. Khusus karyawati kawin, PTKP umumnya hanya untuk dirinya sendiri; tambahan status kawin dan tanggungan berlaku jika menunjukkan keterangan tertulis dari pemerintah daerah setempat serendah-rendahnya kecamatan bahwa suami tidak menerima atau memperoleh penghasilan.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PMK-168-2023:9",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PMK-168-2023:9",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PMK-168-2023:17"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "PMK-168-2023:9"
+     ],
+     [
+      "PMK-168-2023:11"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c026",
+    "type": "calculation",
+    "answer": "Bagian bulan dihitung penuh 1 bulan, jadi keterlambatan 2 bulan 10 hari dihitung 3 bulan. Dengan suku bunga acuan 6%, tarif bunga per bulan = (6% + 5%) ÷ 12 = 0,916666…%. Sanksi bunga = Rp10.000.000 × 0,916666…% × 3 = Rp275.000. Untuk kurang bayar SPT Tahunan, keterlambatan dihitung sejak berakhirnya batas waktu penyampaian SPT Tahunan sampai tanggal pembayaran.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2c"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-KUP:7"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "UU-PPh:25"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.5,
+    "correct": 1.0
+   },
+   {
+    "id": "c029",
+    "type": "multi-pasal",
+    "answer": "Bisa. Jika kamu wajib pajak orang pribadi, omzet Rp3 miliar masih di bawah batas Rp4,8 miliar setahun, tetapi kamu boleh memilih tarif normal Pasal 17, bukan PPh final 0,5%.\n\nKonsekuensinya:\n1. Wajib menyampaikan pemberitahuan kepada Direktur Jenderal Pajak. Tata cara pemberitahuannya tidak dijelaskan dalam potongan peraturan yang tersedia.\n2. Untuk tahun-tahun pajak berikutnya, kamu tidak dapat kembali menggunakan PPh final berdasarkan PP ini.\n3. Pajak dihitung menggunakan tarif progresif atas Penghasilan Kena Pajak, bukan langsung atas omzet: sampai Rp60 juta sebesar 5%; bagian di atas Rp60 juta–Rp250 juta sebesar 15%; bagian di atas Rp250 juta–Rp500 juta sebesar 25%; bagian di atas Rp500 juta–Rp5 miliar sebesar 30%; dan bagian di atas Rp5 miliar sebesar 35%. Jadi, omzet Rp3 miliar saja belum cukup untuk menghitung jumlah pajaknya.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "3"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "4"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "5"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "1a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PMK-168-2023:14"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.6666666666666666,
+    "cite_r": 1.0,
+    "cite_f1": 0.8,
+    "false_abstain": 0.0,
+    "ayat_r": 0.75,
+    "correct": 1.0
+   },
+   {
+    "id": "c032",
+    "type": "multi-pasal",
+    "answer": "Ya, masih boleh untuk Tahun Pajak 2025 dan 2026, sepanjang kamu masih memenuhi kriteria untuk dikenai PPh final berdasarkan PP 55/2022. Pasal II secara khusus memperbolehkan wajib pajak orang pribadi yang masa pengenaan PPh finalnya berakhir pada Tahun Pajak 2024 untuk tetap dikenai PPh final pada kedua tahun tersebut. Namun, angka tarif 0,5% tidak disebutkan dalam potongan peraturan yang tersedia, sehingga yang dapat dipastikan dari konteks ini adalah perpanjangan penggunaan skema PPh finalnya.",
+    "citations": [
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PMK-168-2023:14"
+     ],
+     [
+      "PP-55-2022:64"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 0.5,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c033",
+    "type": "multi-pasal",
+    "answer": "Pada dasarnya tidak, jika PT perorangan itu Anda dirikan untuk menyerahkan jasa praktik dokter. Dokter termasuk pekerjaan bebas, dan perseroan perorangan yang didirikan oleh orang pribadi berkeahlian khusus untuk menyerahkan jasa sejenis pekerjaan bebas dikecualikan dari skema PPh final 0,5%.\n\nNamun, ada ketentuan peralihan: jika PT Anda termasuk yang sebelumnya dikenai PPh final berdasarkan PP 55/2022 dan masuk kategori tersebut, PT dapat tetap dikenai PPh final sampai akhir Tahun Pajak 2026. Jadi, perlu dipastikan apakah PT Anda sudah menggunakan skema tersebut berdasarkan ketentuan sebelumnya; pengecualian peralihan ini bukan izin umum bagi setiap PT perorangan praktik dokter.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "4"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1f"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-20-2026:II"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c034",
+    "type": "unanswerable",
+    "answer": "Tarif PPN yang berlaku sekarang tidak diatur dalam potongan peraturan yang tersedia, sehingga tidak dapat ditentukan berdasarkan konteks ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-55-2022:70"
+     ],
+     [
+      "PMK-168-2023:24"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c037",
+    "type": "unanswerable",
+    "answer": "Tarif pajak kendaraan bermotor untuk motor baru tidak diatur dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "UU-PPh:25"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c039",
+    "type": "unanswerable",
+    "answer": "Tarif pajak atas keuntungan jual beli aset kripto tidak diatur dalam potongan peraturan yang tersedia, sehingga besar pajaknya tidak dapat ditentukan berdasarkan konteks ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "PP-55-2022:6"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:70"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   }
+  ]
+ },
+ {
+  "experiment": "pasal_hybrid",
+  "n_answerable": 17,
+  "n_unanswerable": 3,
+  "metrics": {
+   "answer_acc": 0.765,
+   "cite_p": 0.578,
+   "cite_r": 0.765,
+   "cite_f1": 0.637,
+   "ayat_r": 0.516,
+   "false_abstain": 0.235,
+   "abstain_acc": 1.0,
+   "invalid_cite": 0.0,
+   "parse_error": 0.0
+  },
+  "config": {
+   "name": "pasal_hybrid",
+   "chunking": {
+    "strategy": "pasal",
+    "size": 200,
+    "overlap": 40,
+    "breadcrumb": true
+   },
+   "embedding": {
+    "model": "BAAI/bge-m3"
+   },
+   "retrieval": {
+    "mode": "hybrid",
+    "top_k": 5,
+    "rrf_k": 60
+   },
+   "llm": {
+    "model": "cx/gpt-6.1-sol",
+    "temperature": 0.0,
+    "judge_model": "cx/gpt-6.1-sol"
+   }
+  },
+  "per_question": [
+   {
+    "id": "c003",
+    "type": "factual",
+    "answer": "Tarif PPh final untuk UMKM yang memenuhi ketentuan adalah 0,5%. Ketentuan ini berlaku bagi wajib pajak orang pribadi serta badan berbentuk perseroan perorangan yang didirikan oleh satu orang dan koperasi, dengan peredaran bruto tidak melebihi Rp4,8 miliar dalam satu tahun pajak, sepanjang tidak termasuk pengecualian. Penghasilan orang pribadi dari jasa pekerjaan bebas tidak termasuk penghasilan yang dikenai PPh final ini.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PMK-168-2023:14"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c007",
+    "type": "factual",
+    "answer": "Ketentuan mengenai seberapa jauh kewajiban pajak dapat dihitung mundur jika NPWP diterbitkan secara jabatan tidak diatur dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "PMK-168-2023:18"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:73"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c010",
+    "type": "factual",
+    "answer": "Sanksi bunga karena terlambat membayar atau menyetor pajak dikenakan paling lama 24 bulan. Bagian dari bulan dihitung penuh sebagai 1 bulan.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-KUP:7"
+     ],
+     [
+      "UU-PPh:25"
+     ],
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "PMK-168-2023:21"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c011",
+    "type": "factual",
+    "answer": "Tarif PPh bagi Wajib Pajak badan dalam negeri adalah 22% atas Penghasilan Kena Pajak, mulai tahun pajak 2022. Khusus perseroan terbuka yang memenuhi persyaratan, tarif dapat lebih rendah 3 poin persentase, yaitu 22% − 3% = 19%. Persyaratannya mencakup paling sedikit 40% saham disetor diperdagangkan di bursa efek Indonesia, dimiliki paling sedikit 300 pihak dengan kepemilikan masing-masing kurang dari 5%, dipenuhi paling singkat 183 hari kalender dalam satu tahun pajak, serta dilaporkan kepada Direktorat Jenderal Pajak. Pihak yang dihitung tersebut tidak termasuk perseroan yang membeli kembali sahamnya dan/atau pihak yang memiliki hubungan istimewa dengan perseroan.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:65",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:65",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:65",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "PP-55-2022:65"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c013",
+    "type": "factual",
+    "answer": "PTKP untuk tanggungan keluarga dihitung maksimal 3 orang untuk setiap keluarga, dengan tambahan Rp4.500.000 per orang per tahun. Tanggungan tersebut mencakup keluarga sedarah dan keluarga semenda dalam garis keturunan lurus serta anak angkat yang menjadi tanggungan sepenuhnya.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1d"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PMK-168-2023:9"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PMK-168-2023:7"
+     ],
+     [
+      "PMK-168-2023:18"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c014",
+    "type": "factual",
+    "answer": "Potongan peraturan yang tersedia belum mengatur secara lengkap omzet tahun mana yang menjadi acuan untuk mengecek kelayakan batas Rp4,8 miliar, maupun apakah omzet dari luar negeri ikut dihitung. Karena itu, kedua hal tersebut belum dapat dipastikan dari peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:14"
+     ],
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "PP-55-2022:34"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-55-2022:61"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c015",
+    "type": "factual",
+    "answer": "Tidak. Bentuk usaha tetap (BUT) secara tegas dikecualikan dari Wajib Pajak yang dapat dikenai PPh final 0,5% berdasarkan PP 55/2022.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2d"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:17"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c017",
+    "type": "factual",
+    "answer": "Kalau kamu menerima honor sebagai peserta seminar, kamu dipotong PPh 21 sebagai Peserta Kegiatan, bukan sebagai Bukan Pegawai. Peserta seminar termasuk kategori Peserta Kegiatan, dan honorarium peserta kegiatan termasuk penghasilan yang dipotong PPh 21.",
+    "citations": [
+     {
+      "pasal_id": "PMK-168-2023:3",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PMK-168-2023:3",
+      "ayat": "3"
+     },
+     {
+      "pasal_id": "PMK-168-2023:5",
+      "ayat": null
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:21"
+     ],
+     [
+      "PMK-168-2023:3"
+     ],
+     [
+      "PMK-168-2023:16"
+     ],
+     [
+      "PMK-168-2023:5"
+     ],
+     [
+      "PMK-168-2023:2"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c018",
+    "type": "factual",
+    "answer": "Ya, CV kamu masih bisa memakai PPh final dengan tarif 0,5% sampai jangka waktu pengenaan PPh final yang sedang berjalan berakhir, sepanjang tetap memenuhi kriteria PPh final berdasarkan PP 55/2022. Ketentuan peralihan PP 20/2026 secara khusus memperbolehkan CV yang jangka waktu PPh finalnya belum berakhir untuk melanjutkan sampai akhir jangka waktu tersebut.",
+    "citations": [
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1e"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:71"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:56"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c019",
+    "type": "calculation",
+    "answer": "PPh final untuk omzet Rp800 juta setahun belum dapat dihitung dari potongan peraturan yang tersedia karena tarif PPh finalnya tidak dicantumkan.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:25"
+     ],
+     [
+      "PMK-168-2023:10"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c020",
+    "type": "calculation",
+    "answer": "PPh final untuk PT perorangan dengan omzet Rp800 juta setahun belum dapat dihitung karena besaran tarif PPh final tidak dicantumkan dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-55-2022:61"
+     ],
+     [
+      "PP-20-2026:II"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c021",
+    "type": "calculation",
+    "answer": "Kalau omzet Rp400 juta tersebut berasal dari usaha yang memenuhi kriteria PPh final, PPh finalnya Rp0. Untuk wajib pajak orang pribadi, bagian omzet sampai dengan Rp500 juta dalam satu tahun pajak tidak dikenai PPh. Perhitungannya: omzet yang dikenai PPh final = maksimal (Rp400.000.000 − Rp500.000.000, Rp0) = Rp0; PPh final = 0,5% × Rp0 = Rp0. Ketentuan ini tidak berlaku untuk penghasilan orang pribadi dari jasa sehubungan dengan pekerjaan bebas.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:56"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.3333333333333333,
+    "cite_r": 1.0,
+    "cite_f1": 0.5,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c022",
+    "type": "calculation",
+    "answer": "Dengan asumsi status menikah dan 2 anak yang menjadi tanggungan sepenuhnya sudah berlaku pada awal tahun pajak, serta tidak ada tambahan PTKP untuk penghasilan istri yang digabung, total PTKP setahun adalah Rp67.500.000. Perhitungannya: Rp54.000.000 untuk diri sendiri + Rp4.500.000 karena kawin + (2 × Rp4.500.000) untuk dua anak tanggungan = Rp67.500.000.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PMK-168-2023:9"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "PMK-168-2023:11"
+     ],
+     [
+      "PMK-168-2023:1"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c026",
+    "type": "calculation",
+    "answer": "Bagian bulan dihitung penuh 1 bulan, jadi keterlambatan 2 bulan 10 hari dihitung 3 bulan. Tarif bunga per bulan = (6% + 5%) ÷ 12 = 0,916666…%. Sanksi bunga = Rp10.000.000 × (11% ÷ 12) × 3 = Rp275.000. Untuk kurang bayar SPT Tahunan, masa keterlambatan dihitung sejak berakhirnya batas waktu penyampaian SPT Tahunan sampai tanggal pembayaran.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2c"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "UU-KUP:7"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "UU-KUP:3"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.5,
+    "correct": 1.0
+   },
+   {
+    "id": "c029",
+    "type": "multi-pasal",
+    "answer": "Bisa. Dengan omzet Rp3 miliar, kamu boleh memilih dikenai PPh berdasarkan tarif normal, bukan PPh final. Konsekuensinya:\n1. Kamu wajib menyampaikan pemberitahuan kepada Direktur Jenderal Pajak. Tata cara pemberitahuannya diatur dalam Peraturan Menteri, tetapi rinciannya tidak tersedia dalam konteks ini.\n2. Untuk tahun-tahun pajak berikutnya, kamu tidak dapat kembali menggunakan PPh final berdasarkan PP ini.\n3. Jika kamu wajib pajak orang pribadi dalam negeri, tarif normal diterapkan atas Penghasilan Kena Pajak, bukan langsung atas omzet Rp3 miliar. Tarifnya berlapis: sampai Rp60 juta sebesar 5%; bagian di atas Rp60 juta–Rp250 juta sebesar 15%; di atas Rp250 juta–Rp500 juta sebesar 25%; di atas Rp500 juta–Rp5 miliar sebesar 30%; dan di atas Rp5 miliar sebesar 35%.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "3"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "4"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "5"
+     },
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "1a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PMK-168-2023:14"
+     ],
+     [
+      "PP-55-2022:61"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.75,
+    "correct": 1.0
+   },
+   {
+    "id": "c032",
+    "type": "multi-pasal",
+    "answer": "Ya, masih boleh untuk Tahun Pajak 2025 dan 2026, sepanjang kamu tetap memenuhi kriteria untuk dikenai PPh final berdasarkan PP 55/2022. Pasal II ayat 1 huruf a angka 1 PP 20/2026 memberikan perpanjangan tersebut bagi wajib pajak orang pribadi yang jangka waktu PPh finalnya berakhir pada Tahun Pajak 2024. Tarif PPh finalnya sebesar 0,5%.",
+    "citations": [
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1a"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "UU-PPh:25"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c033",
+    "type": "multi-pasal",
+    "answer": "Pada prinsipnya, tidak bisa jika PT perorangan itu Anda dirikan sebagai dokter untuk menyerahkan jasa praktik kedokteran. Perseroan perorangan yang didirikan oleh orang pribadi berkeahlian khusus dan menyerahkan jasa sejenis pekerjaan bebas dikecualikan dari skema PPh final 0,5%; dokter termasuk pekerjaan bebas tersebut.\n\nNamun, ada ketentuan peralihan: jika PT perorangan tersebut sudah dikenai PPh final berdasarkan PP 55/2022, PT tersebut dapat tetap dikenai PPh final berdasarkan ketentuan peralihan sampai akhir Tahun Pajak 2026. Jadi, perlu dipastikan apakah PT Anda sebelumnya sudah menggunakan skema tersebut.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2b"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "4a"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1f"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "UU-PPh:17"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c034",
+    "type": "unanswerable",
+    "answer": "Tarif PPN yang berlaku sekarang tidak diatur dalam potongan peraturan yang tersedia, sehingga tidak dapat ditentukan berdasarkan konteks ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:70"
+     ],
+     [
+      "PMK-168-2023:13"
+     ],
+     [
+      "PP-55-2022:61"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c037",
+    "type": "unanswerable",
+    "answer": "Tarif pajak kendaraan bermotor untuk motor baru tidak diatur dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "UU-PPh:25"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "PMK-168-2023:14"
+     ],
+     [
+      "PP-55-2022:65"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c039",
+    "type": "unanswerable",
+    "answer": "Tarif pajak atas keuntungan jual beli aset kripto tidak diatur secara spesifik dalam potongan peraturan yang tersedia, sehingga besar pajaknya tidak dapat ditentukan berdasarkan konteks ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:6"
+     ],
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PMK-168-2023:9"
+     ]
+    ],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   }
+  ]
+ }
+]
