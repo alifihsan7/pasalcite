@@ -1,18 +1,18 @@
 # Every experiment parameter lives in this file. Change a value, rerun, compare results/.
-# null = not decided yet; it gets filled at the milestone noted next to it.
+# Why each value was picked: docs/decisions.md
 
 defaults:
   chunking:
     strategy: pasal       # fixed | pasal
-    size: null            # M3, fixed only (tokens)
-    overlap: null         # M3, fixed only (tokens)
+    size: 200             # fixed only, in words (~ median pasal length, 160 words)
+    overlap: 40           # fixed only, in words (20%)
     breadcrumb: false     # prepend "regulation > bab > pasal" header to each chunk
   embedding:
-    model: null           # M3
+    model: BAAI/bge-m3    # multilingual, 8192-token input, so long pasal are not truncated
   retrieval:
     mode: dense           # none | dense | hybrid
-    top_k: null           # M3
-    rrf_k: null           # M3, hybrid only
+    top_k: 5              # chunks handed to the LLM in M4
+    rrf_k: 60             # hybrid only, RRF constant from Cormack et al. 2009
   llm:
     model: null           # M4, served through 9router
 
