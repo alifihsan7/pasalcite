@@ -1,6 +1,6 @@
 UV ?= uv
 
-.PHONY: install test up down logs health catalog corpus
+.PHONY: install test up down logs health catalog corpus eval-check eval-split
 
 install:
 	$(UV) sync
@@ -27,3 +27,11 @@ catalog:
 # official PDFs in data/raw/official -> data/verification/pasal.csv (verified rows are never overwritten)
 corpus:
 	$(UV) run python -m pasalcite.data export
+
+# validate eval/questions.jsonl and print its composition
+eval-check:
+	$(UV) run python -m pasalcite.evalset check
+
+# give new questions a dev/test split (existing splits never move), then validate
+eval-split:
+	$(UV) run python -m pasalcite.evalset split
