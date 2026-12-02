@@ -61,3 +61,20 @@ the longest pasal are embedded in full. Vectors are cached on disk by text hash 
 - A gold pasal is retrieved at k if any of the top-k chunks contains part of it. This is lenient to fixed
   chunks (a chunk with only a few words of the gold pasal still counts); `words@5` reports the context cost.
 - hit@k, recall@k (share of gold pasal found), MRR@10. Unanswerable questions are scored in M4.
+
+## Retrieval results on dev (M3)
+
+From `results/retrieval_dev.md`, 17 answerable dev questions (all Claude-drafted). One question moves a
+hit/recall number by ~0.06, so only differences of 2+ questions are worth reading; nothing was tuned on
+these numbers.
+
+- **Pasal beats fixed** on recall@10 (0.94 vs 0.85) and hit@5 (0.88 vs 0.82), at ~1.7x the context words.
+- **Breadcrumb** raises recall@5 (0.76 -> 0.85): questions that need UU PPh Pasal 7 next to PP 55 find it
+  once the chunk names its law. It lowers hit@1 (0.53 -> 0.41): UU PPh Pasal 17 and PP 55 transitional pasal
+  now share "Pajak Penghasilan" headers and push the gold pasal to rank 2-3.
+- **Hybrid** gives the best recall@10 (0.97), and is the only one that finds UU PPh Pasal 7 ayat (2a) for
+  "omzet Rp400 juta" in the top 5.
+- **Known miss**: UU KUP Pasal 2 ayat (4a) ("NPWP secara jabatan ... dihitung mundur") is missed by every
+  pasal strategy in the top 5 but found by fixed chunks at rank 3: one embedding for a 10-ayat pasal blurs
+  a single ayat. Candidate fix if test confirms it: split pasal longer than ~400 words by ayat, keep the
+  pasal_id on every piece.
