@@ -256,7 +256,7 @@ CONSOLIDATED = [
     (UU_PPH, "17", "UU-7-2021", "[7T] Tahun 1983"),
     (UU_PPH, "21", "UU-36-2008", None),
     (UU_PPH, "25", "UU-36-2008", None),
-    (UU_KUP, "2", "UU-28-2007", None),
+    (UU_KUP, "2", "UU-7-2021", "6 Tahun 1983"),  # HPP: ayat (1a) NIK as NPWP, (5) deleted, (10) added
     (UU_KUP, "3", "UU-28-2007", None),
     (UU_KUP, "7", "UU-28-2007", None),
     (UU_KUP, "9", "PERPPU-2-2022", "6 Tahun 1983"),
