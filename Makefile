@@ -1,6 +1,6 @@
 UV ?= uv
 
-.PHONY: install test up down logs health catalog corpus eval-check eval-split
+.PHONY: install test up down logs health catalog corpus eval-check eval-split eval-retrieval
 
 install:
 	$(UV) sync
@@ -35,3 +35,8 @@ eval-check:
 # give new questions a dev/test split (existing splits never move), then validate
 eval-split:
 	$(UV) run python -m pasalcite.evalset split
+
+# retrieval metrics for every retrieval experiment -> results/retrieval_<split>.md (SPLIT=dev|test)
+SPLIT ?= dev
+eval-retrieval:
+	$(UV) run python -m pasalcite.retrieval_eval $(SPLIT)
