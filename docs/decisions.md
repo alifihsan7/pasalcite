@@ -165,6 +165,30 @@ these numbers.
   that M4 got wrong. Its faithfulness also fell (1.0 -> 0.4), so the overall faithfulness is flat. Prompt
   changes move single answers; with 17 questions, only the calculation subset is a real signal here.
 
+## Dev rerun after the corpus update
+
+The second verification batch corrected the text of UU PPh Pasal 4 and Pasal 25, so dev was run again
+before the test run (`results/*_dev.*`, 2026-12-03). The numbers in the sections above are from before.
+
+| | recall@5 | answer_acc | cite_f1 | faithfulness |
+|---|---|---|---|---|
+| fixed_dense | 0.71 -> 0.72 | 0.71 -> 0.65 | 0.60 -> 0.60 | 0.86 -> 0.88 |
+| pasal_dense | 0.76 -> 0.76 | 0.76 -> 0.76 | 0.70 -> 0.72 | 0.92 -> 0.93 |
+| pasal_breadcrumb | 0.85 -> 0.91 | 0.82 -> 0.88 | 0.73 -> 0.76 | 0.94 -> 0.93 |
+| pasal_hybrid | 0.82 -> 0.82 | 0.76 -> 0.76 | 0.64 -> 0.63 | 0.97 -> 0.97 |
+| pasal_calc | 0.85 -> 0.91 | 0.94 -> 0.94 | 0.81 -> 0.81 | 0.94 -> 0.93 |
+
+- **c021 (omzet Rp400 juta) is now right without the calculator.** With the corrected text, UU PPh Pasal 4
+  drops out of the breadcrumb top 5 and Pasal 7 (the Rp500 juta exemption) comes in. So the M5 finding
+  "calculator fixes c021" no longer separates the two configs. On dev, `pasal_calc` and `pasal_breadcrumb`
+  now differ in correctness only on c032, the prompt effect noted in M5. What the calculator still adds on
+  dev is cleaner citations (c011, c022, c029) and traceable numbers for RAGAS.
+- **fixed_dense loses c015** (false abstention): the chunk with UU PPh Pasal 17 fell out of its top 5.
+- **Answers change when only the order of the context changes.** Several answers were rewritten although the
+  same 5 chunks were retrieved in a different order, and most still scored the same. That is the noise floor
+  for a single question on this model.
+- Nothing was tuned on these numbers. The test run uses this corpus and these configs as they are.
+
 ## API and UI (M6)
 
 - **Config served**: `pasal_calc`, the best on dev. It is an env var, so the API can serve any experiment.
