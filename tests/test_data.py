@@ -28,6 +28,9 @@ def test_clean_removes_page_break_and_fixes_ocr():
     assert "(2) Ayat dua" in text  # "{21" -> "(2)"
     assert "Pasal 20\n" in text  # "2O" -> "20"
     assert clean("x\nPasal II\ny") == "x\nPasal II\ny"  # roman numerals are not OCR digits
+    assert clean("tanah danlatau bangunan, danf atau Pasal24 2O tahun 3O% Rp2.5OO.OO0,O0 6,25o/o lOo/o") == \
+        "tanah dan/atau bangunan, dan/atau Pasal 24 20 tahun 30% Rp2.500.000,00 6,25% 10%"
+    assert clean("OLEH OO PPh 21 BAB II") == "OLEH OO PPh 21 BAB II"  # no digit in the token, left alone
     assert clean("negara.\nIt\njdih.kemenkeu.go.id\n(1)\n(2)\n- 5 -\nBAB II") == "negara.\nBAB II"
     assert text.count("(3) Kepada") == 1  # catchword dropped with the page break
 

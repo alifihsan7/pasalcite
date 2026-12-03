@@ -97,6 +97,11 @@ def fix_ocr(text: str) -> str:
     text = re.sub(r"(?m)^[({]\s*(\d)[1lI)}](?=\s)", r"(\1)", text)  # (21 / {21 -> (2); "(21)" is left alone
     text = re.sub(r"(?m)^[({]\s*(\d{1,2}[a-z])[1lI)}]", r"(\1)", text)  # (2a1 -> (2a)
     text = re.sub(r"ayat \((\d)[1lI](?=\s|dan|,)", r"ayat (\1)", text)
+    text = re.sub(r"\bdan[lf] ?atau\b", "dan/atau", text)  # danlatau, danf atau
+    text = re.sub(r"\bPasal(?=\d)", "Pasal ", text)  # Pasal24
+    # O inside a number: 2O, 3O%, Rp2.5OO.OO0.0OO,O0; the token must hold a real digit and no letters
+    text = re.sub(r"(?:(?<=Rp)|(?<![\w.,]))(?=[\dO.,]*\d)[\dO][\dO.,]*[\dO](?![\w])", lambda m: m.group(0).replace("O", "0"), text)
+    text = re.sub(r"\b([\dlO]+(?:,\d+)?)o/o", lambda m: m.group(1).translate(_OCR_DIGITS) + "%", text)  # 5o/o, lOo/o
     return text
 
 
