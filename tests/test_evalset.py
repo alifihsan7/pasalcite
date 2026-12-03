@@ -43,6 +43,14 @@ def test_missing_ayat_is_only_a_warning():
     assert errors == [] and "ayat (5)" in warnings[0]
 
 
+def test_new_question_close_to_a_dev_question_is_flagged():
+    dev = q("d1", split="dev").model_copy(update={"question": "Tarif PPh final untuk UMKM sekarang berapa persen?"})
+    close = q("n1").model_copy(update={"question": "Berapa persen tarif PPh final buat UMKM ya?"})
+    other = q("n2").model_copy(update={"question": "PTKP setahun kalau gw lajang berapa?"})
+    errors, warnings = validate([dev, close, other], CORPUS)
+    assert errors == [] and len(warnings) == 1 and "n1: close to dev question d1" in warnings[0]
+
+
 def test_split_is_stratified_and_never_moves_existing_questions():
     qs = [q(f"f{i}") for i in range(60)] + [q(f"c{i}", "calculation") for i in range(25)]
     qs += [q(f"u{i}", "unanswerable", ()) for i in range(15)]

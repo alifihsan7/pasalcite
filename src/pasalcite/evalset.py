@@ -7,6 +7,7 @@ so adding questions later cannot move a test question into dev.
 
 import csv
 import random
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -58,6 +59,23 @@ def load_corpus(path: Path = VERIFY_CSV) -> dict[str, dict]:
         return {r["pasal_id"]: r for r in csv.DictReader(f)}
 
 
+# Content-word overlap (Jaccard) at which a new question probably paraphrases a dev one. Calibrated on the
+# first 39 questions: dev/test pairs max 0.33, paraphrases of a dev question 0.69-1.0.
+SIMILAR = 0.5
+STOPWORDS = set("gw gue saya aku lo kamu yang dan di ke dari untuk buat atau itu ini ya sih nih kalau kalo apa "
+                "berapa bisa nggak ga gak tidak harus sudah udah sama dengan pakai pake kena jadi ada mau juga "
+                "sekarang saat apakah gimana bagaimana".split())
+
+
+def content_words(text: str) -> set[str]:
+    return {t for t in re.findall(r"\w+", text.lower()) if t not in STOPWORDS and len(t) > 1}
+
+
+def similarity(a: str, b: str) -> float:
+    wa, wb = content_words(a), content_words(b)
+    return len(wa & wb) / len(wa | wb) if wa | wb else 0.0
+
+
 def validate(questions: list[Question], corpus: dict[str, dict]) -> tuple[list[str], list[str]]:
     """Returns (errors, warnings). Errors break the rules of the eval set; warnings need a human look."""
     errors, warnings = [], []
@@ -85,6 +103,15 @@ def validate(questions: list[Question], corpus: dict[str, dict]) -> tuple[list[s
             elif c.ayat and f"({c.ayat})" not in row["text"]:
                 # OCR can drop ayat markers, so this is only a hint
                 warnings.append(f"{q.id}: ayat ({c.ayat}) not found in the text of {c.pasal_id}")
+
+    # dev questions were looked at while building the system; a test question close to one is not unseen
+    dev = [q for q in questions if q.split == "dev"]
+    for q in questions:
+        if q.split == "dev":
+            continue
+        score, near = max(((similarity(q.question, d.question), d.id) for d in dev), default=(0.0, None))
+        if score >= SIMILAR:
+            warnings.append(f"{q.id}: close to dev question {near} (overlap {score:.2f}); rewrite or drop it")
     return errors, warnings
 
 
