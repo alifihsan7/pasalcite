@@ -13,7 +13,7 @@ Sekitar 60 soal. Total eval set jadi sekitar 100.
 | `factual` | ~20 | satu fakta dari satu pasal: tarif, batas, jangka waktu, siapa yang termasuk |
 | `calculation` | ~12 | ada angka yang harus dihitung; tulis langkahnya di `gold_answer` |
 | `multi-pasal` | ~14 | butuh 2 pasal atau lebih, misalnya tarif dari satu pasal dan pengecualian dari pasal lain |
-| `unanswerable` | ~14 | pertanyaan pajak yang wajar, tapi jawabannya **tidak ada** di 5 peraturan korpus |
+| `unanswerable` | ~14 | pertanyaan pajak yang wajar, tapi jawabannya **tidak ada** di peraturan korpus |
 
 Sebagian kecil soal lo akan masuk dev, karena `make eval-split` membagi per tipe supaya proporsi dev dan
 test sama. Itu memang disengaja.

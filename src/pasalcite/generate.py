@@ -12,7 +12,8 @@ from pasalcite.config import Experiment
 from pasalcite.llm import chat
 from pasalcite.retrieval import Chunk
 
-ID_FORMAT = "PP-55-2022:<n>, PP-20-2026:<n>, UU-PPh:<n>, UU-KUP:<n>, PMK-168-2023:<n>"
+ID_FORMAT = ("PP-55-2022:<n>, PP-20-2026:<n>, PP-34-2017:<n>, PP-58-2023:<n>, UU-PPh:<n>, UU-KUP:<n>, UU-PPN:<n>, "
+             "PMK-168-2023:<n>, PMK-68-2010:<n>")
 
 RULES = """Balas HANYA dengan JSON:
 {"answer": "...", "citations": [{"pasal_id": "PP-55-2022:56", "ayat": "2"}], "abstain": false}
@@ -28,8 +29,9 @@ pasal_id di citations harus persis salah satu ID pada label [Sumber: ...] di KON
 {RULES}"""
 
 SYSTEM_NO_RETRIEVAL = f"""Kamu asisten pajak Indonesia untuk freelancer dan UMKM.
-Jawab hanya berdasarkan 5 peraturan ini: PP 55/2022 (sebagaimana diubah PP 20/2026), PP 20/2026,
-UU PPh, UU KUP, dan PMK 168/2023. Kalau pertanyaannya tidak diatur di peraturan tersebut, abstain.
+Jawab hanya berdasarkan peraturan ini: PP 55/2022 (sebagaimana diubah PP 20/2026), PP 20/2026, PP 34/2017,
+PP 58/2023, UU PPh, UU KUP, UU PPN, PMK 168/2023, dan PMK 68/2010 (sebagaimana diubah PMK 197/2013).
+Kalau pertanyaannya tidak diatur di peraturan tersebut, abstain.
 Tulis pasal_id dengan format: {ID_FORMAT}.
 {RULES}"""
 
