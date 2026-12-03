@@ -1,0 +1,12 @@
+.venv/
+.git/
+models/
+data/raw/
+data/cache/
+qdrant_storage/
+results/
+eval/
+.env
+**/__pycache__/
+.pytest_cache/
+.claude/

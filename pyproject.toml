@@ -12,6 +12,7 @@ dependencies = [
     "duckdb>=2.0.1",
     "pypdf>=7.2.0",
     "sentence-transformers>=6.3.0",
+    "torch>=2.15.0",  # direct dep only so the Linux CPU index below applies
     "qdrant-client>=1.20.0",
     "rank-bm25>=0.2.2",
     "ragas>=0.4.4",
@@ -24,3 +25,12 @@ dev = ["pytest>=8.3"]
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+# Linux (the Docker image) gets the CPU-only torch build: PyPI's Linux wheel pulls ~4 GB of CUDA libraries
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

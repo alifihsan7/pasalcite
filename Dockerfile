@@ -8,6 +8,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 COPY README.md config.yaml ./
 COPY src ./src
+COPY data/verification ./data/verification
 RUN uv sync --frozen --no-dev
 
 EXPOSE 8000
