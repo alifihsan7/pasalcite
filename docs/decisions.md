@@ -164,3 +164,19 @@ these numbers.
 - The other +1 correct answer (c032) did not use the calculator: the longer system prompt changed an answer
   that M4 got wrong. Its faithfulness also fell (1.0 -> 0.4), so the overall faithfulness is flat. Prompt
   changes move single answers; with 17 questions, only the calculation subset is a real signal here.
+
+## API and UI (M6)
+
+- **Config served**: `pasal_calc`, the best on dev. It is an env var, so the API can serve any experiment.
+- **`POST /ask`** returns the answer, `abstain`, calculator steps, and each citation with its ayat text, the
+  full pasal and a `verified` flag (the UI marks text that was not checked by hand). A cited pasal_id that is
+  not in the corpus comes back as `found: false` instead of being dropped, so a made-up citation is visible.
+- **UI**: one static HTML page served by FastAPI, no frontend framework or build step. The answer is set
+  with `textContent`, never as HTML, so model output cannot inject markup.
+- **Startup**: the index is built before the server accepts requests (~20 s in Docker, ~2 min on the
+  Windows dev machine, mostly loading bge-m3), so the first question is not slow.
+- **Concurrency**: one retriever per process behind a lock; the LLM call, which takes ~10 s, is outside
+  the lock. Enough for a demo; a real deployment would run several workers.
+- **Docker**: bge-m3 is mounted from `models/` instead of baked into the image. Linux gets the CPU-only
+  torch build (`tool.uv.sources`), which keeps ~4 GB of CUDA libraries out of the image (2.4 GB total).
+- **Left out**: auth, streaming, chat history, cloud deploy (out of scope).

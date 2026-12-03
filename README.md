@@ -10,9 +10,21 @@ Work in progress. Full write-up, results table and related work land at the end 
 cp .env.example .env   # fill in LLM_BASE_URL and LLM_API_KEY
 make install           # uv sync
 make test
-make up                # qdrant + api
+make up                # qdrant + api, then open http://localhost:8000
 make health
 ```
+
+`make up` needs the bge-m3 weights in `models/bge-m3/` (mounted into the container, ~2 GB):
+`hf download BAAI/bge-m3 --local-dir models/bge-m3`. The API indexes the corpus at startup (~20 s in
+Docker), then answers with the `pasal_calc` configuration (`PASALCITE_EXPERIMENT` to change it).
+
+```bash
+curl -X POST localhost:8000/ask -H 'Content-Type: application/json' \
+  -d '{"question": "Omzet gw Rp900 juta setahun, orang pribadi. PPh finalnya berapa?"}'
+```
+
+The reply has the answer, each cited pasal with the cited ayat and the full text, any calculator steps,
+and `abstain: true` when the corpus does not cover the question.
 
 All experiment parameters live in [config.yaml](config.yaml).
 
