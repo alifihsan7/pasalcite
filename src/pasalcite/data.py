@@ -175,6 +175,7 @@ def split_pasal(text: str) -> list[dict]:
         num = (m := _HEADING.match(line)) and re.sub(
             r"^[\dOolIL]+", lambda d: d.group(0).translate(_OCR_DIGITS), m.group(1).replace(" ", "")
         )
+        num = num and re.sub(r"(?<=\d)T$", "7", num)  # OCR "Pasal2T" is Pasal 27; inserted pasal use A, B, C
         if num and _is_heading(pasal_key(num), last, cur_prev):
             last = pasal_key(num)
             units.append({"pasal": num, "bab": bab, "lines": []})
@@ -346,7 +347,8 @@ def export_csv(units: list[dict], path: Path = VERIFY_CSV) -> dict:
         if prev and prev["verified"].strip().lower() == "true":
             rows.append(prev)
         else:
-            rows.append({**u, "notes": (prev["notes"] if prev else "") or u["notes"]})
+            kept_note = prev["notes"] if prev and not prev["notes"].startswith("PARSER:") else ""  # PARSER notes are regenerated
+            rows.append({**u, "notes": kept_note or u["notes"]})
         seen.add(u["pasal_id"])
     kept = [r for pid, r in old.items() if pid not in seen and r["verified"].strip().lower() == "true"]
     rows += kept

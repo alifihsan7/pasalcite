@@ -16,8 +16,8 @@ BASE = (
 def test_ocr_heading_variants_and_fuzzy_header():
     from pasalcite.data import is_header
 
-    units = split_pasal(clean("BABI\nUMUM\nPasal l\nSatu.\nPasal 1 1\nSebelas.\nFRES IDEN\nPasal12\nDua belas.\nPasal L3\nTiga belas.\n"))
-    assert [u["pasal"] for u in units] == ["1", "11", "12", "13"]
+    units = split_pasal(clean("BABI\nUMUM\nPasal l\nSatu.\nPasal 1 1\nSebelas.\nFRES IDEN\nPasal12\nDua belas.\nPasal L3\nTiga belas.\nPasal 16\nEnam belas.\nPasal1T\nTujuh belas.\n"))
+    assert [u["pasal"] for u in units] == ["1", "11", "12", "13", "16", "17"]
     assert units[0]["bab"] == "BAB I UMUM"
     assert is_header("FRES IDEN") and is_header("FFIESIDEN") and not is_header("PRESIDEN REPUBLIK INDONESIA,")
 
@@ -104,3 +104,10 @@ def test_export_csv_never_overwrites_verified_rows(tmp_path):
     assert out["b"]["text"] == "parser v2" and out["b"]["notes"] == "cek angka"  # regenerated, notes kept
     assert "c" in out  # verified orphan is never dropped
     assert stats == {"rows": 3, "new": 0, "dropped_unverified": 0, "kept_verified_orphans": 1}
+
+
+def test_export_csv_drops_stale_parser_notes(tmp_path):
+    path = tmp_path / "pasal.csv"
+    export_csv([{**_unit("a", "merged"), "notes": "PARSER: judul Pasal 2 tidak terdeteksi"}], path)
+    export_csv([_unit("a", "split")], path)  # the parser now finds the heading
+    assert next(csv.DictReader(path.open(encoding="utf-8-sig")))["notes"] == ""
