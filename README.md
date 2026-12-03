@@ -1,7 +1,11 @@
 # PasalCite
 
+[![test](https://github.com/alifihsan7/pasalcite/actions/workflows/test.yml/badge.svg)](https://github.com/alifihsan7/pasalcite/actions/workflows/test.yml)
+
 RAG for Indonesian tax questions from freelancers and UMKM that cites the exact pasal behind every answer,
 and declines when the regulations it holds do not answer the question.
+
+![PasalCite answering "omzet Rp300 juta, kena PPh?" with Rp0 and citing UU PPh Pasal 7 ayat (2a), the cited ayat highlighted](docs/img/ui.png)
 
 The project is an experiment: does chunking regulations by pasal beat fixed-size chunks, and do a
 breadcrumb header, hybrid BM25 + dense retrieval and a calculator tool help on top of that? It was measured
@@ -47,6 +51,16 @@ What the test shows:
 How the configs were chosen and the dev results are in [docs/decisions.md](docs/decisions.md).
 
 ## How it works
+
+```mermaid
+flowchart LR
+    Q[Question] --> R["Retrieve top 5 pasal<br/>bge-m3 in Qdrant, optional BM25 + RRF"]
+    R --> L["LLM answers in JSON<br/>from the retrieved pasal only"]
+    L -. optional .-> C["Calculator<br/>PPh final, PTKP, Pasal 17, bunga"]
+    C -.-> L
+    L --> A["Answer + cited pasal and ayat"]
+    L --> X["Abstain: not in the corpus"]
+```
 
 1. **Corpus**: 109 pasal from five regulations, one row per pasal with its in-force text
    ([data/verification/pasal.csv](data/verification/pasal.csv)).
