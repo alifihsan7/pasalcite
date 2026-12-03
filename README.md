@@ -12,7 +12,7 @@ on Claude-written questions and on 40 real questions taken from a public tax for
 ## Results
 
 Final test run, once, on 59 questions (`results/*_test.md`), on corpus v1 (git tag `v1.0`, 109 pasal). The
-current corpus v2 adds UU PPh Pasal 2, 6, 8 and 9 and has not been tested. "Claude" questions were drafted by Claude from
+current corpus v2 (134 pasal: more UU PPh pasal, PPN, PPh final sewa, TER) has not been tested. "Claude" questions were drafted by Claude from
 the regulation text; "real" questions are taken from the [Ortax forum](https://forum.ortax.org/) by a fixed
 protocol ([eval/real/PROTOCOL.md](eval/real/PROTOCOL.md)). Every question and gold answer was reviewed by
 the author.
@@ -44,8 +44,9 @@ What the test shows:
   answerable real questions right from what the model already knows. But it answers half of the questions
   the corpus cannot answer, and it cites pasal that are not in the corpus (invalid citations 0.48).
   With retrieval, invalid citations are 0 and 89-96% of unanswerable real questions are declined.
-- **Most real questions are outside the corpus**: 27 of 40 (68%) ask about rules the five regulations do
-  not contain (KLU codes, SPT form fields, tax residency, family taxation under UU PPh Pasal 8, which v2 adds).
+- **Most real questions are outside the corpus**: 27 of 40 (68%) ask about rules the five v1 regulations
+  do not contain (KLU codes, SPT form fields, tax residency, family taxation under UU PPh Pasal 8; v2 adds the
+  last two).
 
 How the configs were chosen and the dev results are in [docs/decisions.md](docs/decisions.md).
 
@@ -61,7 +62,7 @@ flowchart LR
     L --> X["Abstain: not in the corpus"]
 ```
 
-1. **Corpus**: 114 pasal from five regulations, one row per pasal with its in-force text
+1. **Corpus**: 134 pasal from nine regulations, one row per pasal with its in-force text
    ([data/verification/pasal.csv](data/verification/pasal.csv)).
 2. **Chunking** (`chunking` in [config.yaml](config.yaml)): fixed 200-word chunks with 40 words overlap, or
    one chunk per pasal, optionally with a `regulation > BAB > Pasal` header.
@@ -69,7 +70,7 @@ flowchart LR
    with BM25 by Reciprocal Rank Fusion (k=60). The top 5 chunks go to the LLM.
 4. **Generation**: the LLM answers in JSON with `citations` that must be one of the retrieved pasal labels,
    or sets `abstain: true`. With the calculator on, it can ask code to compute PPh final 0,5%, PTKP,
-   Pasal 17 brackets or late-payment interest, each tied to its pasal.
+   Pasal 17 brackets, late-payment interest or PPh 21 with the TER rates of PP 58/2023, each tied to its pasal.
 5. **Evaluation**: answer accuracy by an LLM judge that sees the gold answer and the gold pasal text,
    citation precision/recall at pasal and ayat level, abstention, and RAGAS faithfulness.
 
@@ -89,7 +90,7 @@ flowchart LR
 - **One model for answers and judging.** The same model (`cx/gpt-6.1-sol` through a ChatGPT-subscription
   router, temperature 0) writes and grades answers. The router adds a system prompt that cannot be seen or
   changed.
-- **Gold answers only use verified pasal.** 18 of 114 pasal are checked by hand against the official
+- **Gold answers only use verified pasal.** 18 of 134 pasal are checked by hand against the official
   source. Some real-question answers are more specific in unverified pasal: in r032 and r037 the system
   answered from PP 55 Pasal 61 and Pasal 9 and was marked wrong against a narrower gold answer. The gold for
   r032 is incomplete (Pasal 61 keeps the 0,5% rate until the end of the year the Rp4,8 miliar limit is
@@ -106,11 +107,11 @@ flowchart LR
   from before the fix and were not rerun.
 - **RAGAS faithfulness only scores answered questions**, so a config that abstains more can score higher.
   It is 0.90-1.00 on test for every config.
-- **Corpus scope.** Five regulations, no TER rate tables (they are in PP 58/2023). Most real questions fall outside
-  it. The experiments ran on 109 pasal: PP 55 Pasal 27 was merged into Pasal 26 by an OCR heading error
+- **Corpus scope.** The v1 corpus had five regulations, and most real questions fell outside it. The experiments ran on 109 pasal: PP 55 Pasal 27 was merged into Pasal 26 by an OCR heading error
   and was split out after the test run. It is not gold for any question. OCR errors in 17 unverified pasal
-  (dan/atau, O in numbers, o/o for %) were also fixed after the test run. Corpus v2 (UU PPh Pasal 2, 6, 8,
-  9) came after the test run too; see [docs/decisions.md](docs/decisions.md).
+  (dan/atau, O in numbers, o/o for %) were also fixed after the test run. Corpus v2 came after the test run
+  too and is not verified or tested; see [docs/decisions.md](docs/decisions.md). Norma percentages
+  (PER-17/PJ/2015) are still missing: the official copies on pajak.go.id were offline when v2 was built.
 
 ## Quickstart
 
@@ -156,8 +157,12 @@ line up with the article text, which breaks per-pasal chunking. The dataset is s
 | PP 55/2022 | consolidated with PP 20/2026 (Pasal 20A inserted, 56-58 replaced, 59 deleted) |
 | PP 20/2026 Pasal II | transitional rule, kept as its own unit |
 | PMK 168/2023 | batang tubuh only; the lampiran (forms and worked examples) is not included, and the TER rate tables are in PP 58/2023, not in the corpus |
-| UU PPh Pasal 2, 4, 6, 7, 8, 9, 14, 17, 21, 25 | latest amended text (UU 36/2008, UU 7/2021, Perppu 2/2022); 2, 6, 8, 9 added in v2 |
+| UU PPh Pasal 2, 4, 6, 7, 8, 9, 14, 17, 21, 23, 25 | latest amended text (UU 36/2008, UU 7/2021, Perppu 2/2022); 2, 6, 8, 9, 23 added in v2 |
 | UU KUP Pasal 2, 3, 7, 9, 28 | latest amended text (UU 28/2007, UU 7/2021, Perppu 2/2022) |
+| UU PPN Pasal 3A, 4, 4A, 7, 9A | v2; latest amended text (UU 42/2009, UU 7/2021) |
+| PMK 68/2010 Pasal 1, 4 | v2; as amended by PMK 197/2013 (PPN small-business limit Rp4,8 miliar) |
+| PP 34/2017 | v2; PPh final on renting out land and buildings |
+| PP 58/2023 | v2; TER for PPh 21. The lampiran rate tables are parsed into [data/ter.json](data/ter.json) for the calculator |
 
 PDFs go in `data/raw/official/` (not committed), then `make corpus` writes
 [data/verification/pasal.csv](data/verification/pasal.csv).

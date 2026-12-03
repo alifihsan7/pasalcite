@@ -256,7 +256,7 @@ seeing these numbers.
   torch build (`tool.uv.sources`), which keeps ~4 GB of CUDA libraries out of the image (2.4 GB total).
 - **Left out**: auth, streaming, chat history, cloud deploy (out of scope).
 
-## Corpus v2: UU PPh Pasal 2, 6, 8, 9 (after the v1 test run)
+## Corpus v2, phase 1: UU PPh Pasal 2, 6, 8, 9 (after the v1 test run)
 
 All results above are corpus v1 (git tag `v1.0`). v2 adds the four UU PPh pasal that real questions asked
 about most and v1 lacked: Pasal 2 (subjek pajak, residency), 6 (deductible costs), 8 (family taxation),
@@ -282,3 +282,33 @@ about most and v1 lacked: Pasal 2 (subjek pajak, residency), 6 (deductible costs
 - **Not tested.** The test split is final for v1. Several real test questions labeled unanswerable in v1
   are about v2 pasal (r001, r002, r004, r005, r014, r016, r019, r036 on family taxation and residency), so
   measuring v2 needs those labels reviewed against v2, or new questions.
+
+## Corpus v2, phases 2-4: TER, PPN, PPh final sewa (after the v1 test run)
+
+134 pasal from nine regulations. Sources are official BPK PDFs, downloaded with the author's approval.
+
+- **Added**: UU PPh Pasal 23; UU PPN Pasal 3A and 4 (UU 42/2009) and 4A, 7, 9A (HPP); PMK 68/2010 Pasal 1
+  and 4 as amended by PMK 197/2013 (PPN small-business limit Rp4,8 miliar, duty to register as PKP);
+  PP 34/2017 (PPh final 10% on rent, 7 pasal); PP 58/2023 (TER, 5 pasal). All unverified; known OCR and
+  layout problems are in the `notes` column (UU PPN 4A ayat numbering, PP 34 Pasal 3/4/7, PP 58 Pasal 5).
+- **Footer**: Berita Negara PDFs (PMK 197) print "www.djpp.kemenkumham.go.id" and "2013, No.1521 2" on every
+  page; `clean` drops those lines. No existing pasal changed.
+- **Phase 2 (norma, PER-17/PJ/2015) skipped.** It is a Dirjen regulation, not on BPK, and every official
+  pajak.go.id link (main text and lampiran) returned 404 on 2026-12-03 after the site was restructured. Only
+  third-party copies were left, and the corpus only uses official sources.
+- **TER tables** (`pasalcite.ter`): the lampiran digits OCR badly ("o,250/o", "RpIO.TOO.OOO,OO"), so values
+  are read from the amounts and rates written in words, with OCR-tolerant matching (exact word, two joined
+  words like "tigajuta", or a same-length typo like "tqjuh"). Columns come out of order on some pages, so
+  bounds and rates are read as two ordered lists. The parse fails unless every row starts where the previous
+  one ended, both lists strictly increase, and their counts match. Result: A 44 rows, B 40, C 41, daily 2,
+  the row counts of the PP. One amount had unreadable words and was taken from its digits; continuity
+  confirms it. The parser first read "seratus dua puluh lima" as 1025 and "tigajuta" as "tiga"; both were
+  caught by the continuity check.
+- **`pph21_ter` calculator**: category from the PTKP status as in PP 58 Pasal 2 ayat (4) (dependants capped
+  at 3), bruto x rate, rounded to whole rupiah; the daily table stops at Rp2,5 juta, above which it refuses.
+- **Prompt and UI** list the nine regulations. This changes the `no_retrieval` prompt for v2 runs.
+- **Retrieval on dev** with 134 pasal (v1 -> v2): recall@5 `pasal_dense` 0.77 -> 0.71, `pasal_breadcrumb`
+  0.91 -> 0.82, `pasal_hybrid` 0.82 -> 0.82, `fixed_dense` 0.72 -> 0.66. c014 (Rp4,8 miliar limit of the
+  PPh final scheme, PP 55 Pasal 58) loses its gold to PMK 68/2010 Pasal 1 and 4, the PPN small-business limit,
+  which uses the same Rp4,8 miliar figure. c029 loses PP 55 Pasal 57 to PP 58 Pasal 2. A wider corpus brings
+  real near-duplicates, so v2 needs its own eval before any claim about it.
