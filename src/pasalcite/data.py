@@ -244,6 +244,7 @@ def roman_pasal(text: str, numeral: str) -> str:
 
 UU_PPH = "UU PPh"
 UU_KUP = "UU KUP"
+UU_PPN = "UU PPN"
 TITLES = {
     "PP 55/2022": "Peraturan Pemerintah Nomor 55 Tahun 2022 tentang Penyesuaian Pengaturan di Bidang Pajak Penghasilan"
     " sebagaimana diubah dengan PP Nomor 20 Tahun 2026",
@@ -253,6 +254,8 @@ TITLES = {
     UU_PPH: "Undang-Undang Nomor 7 Tahun 1983 tentang Pajak Penghasilan sebagaimana telah beberapa kali diubah",
     UU_KUP: "Undang-Undang Nomor 6 Tahun 1983 tentang Ketentuan Umum dan Tata Cara Perpajakan"
     " sebagaimana telah beberapa kali diubah",
+    UU_PPN: "Undang-Undang Nomor 8 Tahun 1983 tentang Pajak Pertambahan Nilai Barang dan Jasa dan Pajak Penjualan"
+    " atas Barang Mewah sebagaimana telah beberapa kali diubah",
 }
 # (regulation, pasal, source pdf, omnibus segment or None). Latest amending source per pasal, mapped 2026-12-02;
 # UU PPh 2, 6, 8, 9 added for corpus v2 on 2026-12-03, after the v1 test run.
@@ -266,12 +269,16 @@ CONSOLIDATED = [
     (UU_PPH, "14", "UU-36-2008", None),
     (UU_PPH, "17", "UU-7-2021", "[7T] Tahun 1983"),
     (UU_PPH, "21", "UU-36-2008", None),
+    (UU_PPH, "23", "UU-36-2008", None),  # v2
     (UU_PPH, "25", "UU-36-2008", None),
     (UU_KUP, "2", "UU-7-2021", "6 Tahun 1983"),  # HPP: ayat (1a) NIK as NPWP, (5) deleted, (10) added
     (UU_KUP, "3", "UU-28-2007", None),
     (UU_KUP, "7", "UU-28-2007", None),
     (UU_KUP, "9", "PERPPU-2-2022", "6 Tahun 1983"),
     (UU_KUP, "28", "UU-28-2007", None),
+    (UU_PPN, "4A", "UU-7-2021", "8 Tahun 1983"),  # v2; ayat (1) "Dihapus." sits in a column, see notes
+    (UU_PPN, "7", "UU-7-2021", "8 Tahun 1983"),  # v2: tarif 11%/12%
+    (UU_PPN, "9A", "UU-7-2021", "8 Tahun 1983"),  # v2: PPN besaran tertentu for small PKP
 ]
 SOURCE_LABEL = {
     "UU-7-2021": "UU 7/2021 (HPP)",
