@@ -1,6 +1,6 @@
 """M6: HTTP API and a one-page UI over the best dev configuration.
 
-    uvicorn pasalcite.api:app            # PASALCITE_EXPERIMENT picks the config (default pasal_calc)
+    uvicorn pasalcite.api:app            # PASALCITE_EXPERIMENT picks the config (default pasal_dense)
 """
 
 import logging
@@ -25,7 +25,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 log = logging.getLogger("pasalcite")
 
 QDRANT_URL = os.environ.get("QDRANT_URL", "http://localhost:6333")
-EXPERIMENT = os.environ.get("PASALCITE_EXPERIMENT", "pasal_calc")
+EXPERIMENT = os.environ.get("PASALCITE_EXPERIMENT", "pasal_dense")
 INDEX_HTML = Path(__file__).parent / "static" / "index.html"
 
 @asynccontextmanager

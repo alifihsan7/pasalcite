@@ -227,7 +227,9 @@ seeing these numbers.
 
 ## API and UI (M6)
 
-- **Config served**: `pasal_calc`, the best on dev. It is an env var, so the API can serve any experiment.
+- **Config served**: `pasal_dense`, the best on test. It was `pasal_calc` (best on dev) until the test
+  run; switching the served config does not change any eval number. It is an env var, so the API can serve
+  any experiment.
 - **`POST /ask`** returns the answer, `abstain`, calculator steps, and each citation with its ayat text, the
   full pasal and a `verified` flag (the UI marks text that was not checked by hand). A cited pasal_id that is
   not in the corpus comes back as `found: false` instead of being dropped, so a made-up citation is visible.

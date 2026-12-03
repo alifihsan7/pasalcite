@@ -92,7 +92,7 @@ How the configs were chosen and the dev results are in [docs/decisions.md](docs/
 - **RAGAS faithfulness only scores answered questions**, so a config that abstains more can score higher.
   It is 0.90-1.00 on test for every config.
 - **Corpus scope.** Five regulations, PMK 168/2023 without its TER tables. Most real questions fall outside
-  it. The API serves `pasal_calc` by default (`PASALCITE_EXPERIMENT`), chosen on dev before the test run.
+  it.
 
 ## Quickstart
 
@@ -106,7 +106,8 @@ make health
 
 `make up` needs the bge-m3 weights in `models/bge-m3/` (mounted into the container, ~2 GB):
 `hf download BAAI/bge-m3 --local-dir models/bge-m3`. The API indexes the corpus at startup (~20 s in
-Docker), then answers with the `pasal_calc` configuration (`PASALCITE_EXPERIMENT` to change it).
+Docker), then answers with the `pasal_dense` configuration, the best on test (`PASALCITE_EXPERIMENT` to
+change it, e.g. `pasal_calc` for the calculator).
 
 ```bash
 curl -X POST localhost:8000/ask -H 'Content-Type: application/json' \
