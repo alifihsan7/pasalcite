@@ -33,7 +33,8 @@
    "llm": {
     "model": "cx/gpt-6.1-sol",
     "temperature": 0.0,
-    "judge_model": "cx/gpt-6.1-sol"
+    "judge_model": "cx/gpt-6.1-sol",
+    "calculator": false
    }
   },
   "per_question": [
@@ -54,6 +55,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -75,6 +77,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -100,6 +103,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -121,6 +125,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -142,6 +147,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -158,6 +164,7 @@
     "abstain": true,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -187,6 +194,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 1.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -208,6 +216,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -224,6 +233,7 @@
     "abstain": true,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -252,6 +262,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 0.5,
@@ -268,6 +279,7 @@
     "abstain": true,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -297,6 +309,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.3333333333333333,
     "cite_r": 1.0,
@@ -318,6 +331,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -343,6 +357,7 @@
     "abstain": false,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -359,6 +374,7 @@
     "abstain": true,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -375,6 +391,7 @@
     "abstain": true,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -391,6 +408,7 @@
     "abstain": true,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -407,6 +425,7 @@
     "abstain": true,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    },
@@ -418,6 +437,7 @@
     "abstain": true,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    },
@@ -429,6 +449,7 @@
     "abstain": true,
     "parse_error": false,
     "context": [],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    }
@@ -468,7 +489,8 @@
    "llm": {
     "model": "cx/gpt-6.1-sol",
     "temperature": 0.0,
-    "judge_model": "cx/gpt-6.1-sol"
+    "judge_model": "cx/gpt-6.1-sol",
+    "calculator": false
    }
   },
   "per_question": [
@@ -512,6 +534,7 @@
       "PP-20-2026:II"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -551,6 +574,7 @@
       "PP-55-2022:73"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -596,6 +620,7 @@
       "PMK-168-2023:2"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -637,6 +662,7 @@
       "PP-55-2022:57"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -679,6 +705,7 @@
       "PMK-168-2023:10"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -715,6 +742,7 @@
       "UU-PPh:17"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -762,6 +790,7 @@
       "PP-55-2022:68"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -807,6 +836,7 @@
       "PMK-168-2023:14"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -844,6 +874,7 @@
       "PP-55-2022:69"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -894,6 +925,7 @@
       "UU-PPh:14"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -944,6 +976,7 @@
       "PP-55-2022:63"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 0.5,
@@ -981,6 +1014,7 @@
       "PP-55-2022:57"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -1027,6 +1061,7 @@
       "PMK-168-2023:11"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -1071,6 +1106,7 @@
       "UU-PPh:25"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -1107,6 +1143,7 @@
       "PP-55-2022:55"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -1145,6 +1182,7 @@
       "PP-55-2022:68"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 0.5,
@@ -1179,6 +1217,7 @@
       "PP-20-2026:II"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -1216,6 +1255,7 @@
       "UU-PPh:21"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    },
@@ -1247,6 +1287,7 @@
       "UU-PPh:25"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    },
@@ -1278,6 +1319,7 @@
       "PP-55-2022:69"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    }
@@ -1317,7 +1359,8 @@
    "llm": {
     "model": "cx/gpt-6.1-sol",
     "temperature": 0.0,
-    "judge_model": "cx/gpt-6.1-sol"
+    "judge_model": "cx/gpt-6.1-sol",
+    "calculator": false
    }
   },
   "per_question": [
@@ -1358,6 +1401,7 @@
       "PP-20-2026:II"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -1390,6 +1434,7 @@
       "PMK-168-2023:21"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -1431,6 +1476,7 @@
       "PMK-168-2023:21"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -1472,6 +1518,7 @@
       "PP-55-2022:61"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -1509,6 +1556,7 @@
       "PMK-168-2023:11"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -1554,6 +1602,7 @@
       "PP-55-2022:58"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -1595,6 +1644,7 @@
       "PP-55-2022:60"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -1636,6 +1686,7 @@
       "PMK-168-2023:2"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -1673,6 +1724,7 @@
       "PP-55-2022:64"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -1725,6 +1777,7 @@
       "PP-20-2026:II"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 0.5,
@@ -1770,6 +1823,7 @@
       "UU-PPh:17"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 0.5,
@@ -1819,6 +1873,7 @@
       "PP-55-2022:61"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -1868,6 +1923,7 @@
       "PP-55-2022:1"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -1913,6 +1969,7 @@
       "UU-PPh:17"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -1970,6 +2027,7 @@
       "PP-55-2022:36"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 0.5,
@@ -2011,6 +2069,7 @@
       "PMK-168-2023:14"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 0.5,
@@ -2060,6 +2119,7 @@
       "UU-PPh:17"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -2092,6 +2152,7 @@
       "PMK-168-2023:1"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    },
@@ -2119,6 +2180,7 @@
       "PP-55-2022:57"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    },
@@ -2146,6 +2208,7 @@
       "PP-55-2022:57"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    }
@@ -2185,7 +2248,8 @@
    "llm": {
     "model": "cx/gpt-6.1-sol",
     "temperature": 0.0,
-    "judge_model": "cx/gpt-6.1-sol"
+    "judge_model": "cx/gpt-6.1-sol",
+    "calculator": false
    }
   },
   "per_question": [
@@ -2234,6 +2298,7 @@
       "PP-55-2022:57"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -2266,6 +2331,7 @@
       "PMK-168-2023:24"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -2307,6 +2373,7 @@
       "PP-55-2022:41"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -2352,6 +2419,7 @@
       "UU-PPh:7"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -2389,6 +2457,7 @@
       "UU-PPh:4"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -2426,6 +2495,7 @@
       "PP-55-2022:58"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -2467,6 +2537,7 @@
       "PP-55-2022:19"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -2508,6 +2579,7 @@
       "PMK-168-2023:3"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -2549,6 +2621,7 @@
       "PP-55-2022:63"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -2597,6 +2670,7 @@
       "PP-55-2022:61"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.6666666666666666,
     "cite_r": 1.0,
@@ -2646,6 +2720,7 @@
       "UU-PPh:17"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.6666666666666666,
     "cite_r": 1.0,
@@ -2695,6 +2770,7 @@
       "PP-55-2022:61"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -2744,6 +2820,7 @@
       "PMK-168-2023:11"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -2785,6 +2862,7 @@
       "UU-PPh:25"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -2846,6 +2924,7 @@
       "PP-55-2022:57"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.6666666666666666,
     "cite_r": 1.0,
@@ -2883,6 +2962,7 @@
       "PP-55-2022:64"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 0.5,
@@ -2932,6 +3012,7 @@
       "PP-20-2026:II"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -2964,6 +3045,7 @@
       "PMK-168-2023:24"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    },
@@ -2991,6 +3073,7 @@
       "UU-PPh:25"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    },
@@ -3018,6 +3101,7 @@
       "PP-55-2022:57"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    }
@@ -3057,7 +3141,8 @@
    "llm": {
     "model": "cx/gpt-6.1-sol",
     "temperature": 0.0,
-    "judge_model": "cx/gpt-6.1-sol"
+    "judge_model": "cx/gpt-6.1-sol",
+    "calculator": false
    }
   },
   "per_question": [
@@ -3102,6 +3187,7 @@
       "PP-55-2022:57"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -3134,6 +3220,7 @@
       "PP-55-2022:73"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -3175,6 +3262,7 @@
       "PMK-168-2023:21"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -3224,6 +3312,7 @@
       "PP-55-2022:57"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -3261,6 +3350,7 @@
       "PMK-168-2023:18"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -3293,6 +3383,7 @@
       "PP-55-2022:61"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -3334,6 +3425,7 @@
       "UU-PPh:17"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -3379,6 +3471,7 @@
       "PMK-168-2023:2"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -3420,6 +3513,7 @@
       "PP-55-2022:56"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.5,
     "cite_r": 1.0,
@@ -3451,6 +3545,7 @@
       "PMK-168-2023:10"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -3483,6 +3578,7 @@
       "PP-20-2026:II"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.0,
     "cite_r": 0.0,
@@ -3532,6 +3628,7 @@
       "PP-55-2022:56"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 0.3333333333333333,
     "cite_r": 1.0,
@@ -3573,6 +3670,7 @@
       "PMK-168-2023:1"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -3614,6 +3712,7 @@
       "UU-KUP:3"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -3667,6 +3766,7 @@
       "PP-55-2022:61"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -3708,6 +3808,7 @@
       "UU-PPh:25"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -3757,6 +3858,7 @@
       "UU-PPh:17"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "cite_p": 1.0,
     "cite_r": 1.0,
@@ -3789,6 +3891,7 @@
       "PP-55-2022:61"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    },
@@ -3816,6 +3919,7 @@
       "PP-55-2022:65"
      ]
     ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    },
@@ -3843,6 +3947,986 @@
       "PMK-168-2023:9"
      ]
     ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   }
+  ]
+ },
+ {
+  "experiment": "pasal_calc",
+  "n_answerable": 17,
+  "n_unanswerable": 3,
+  "metrics": {
+   "answer_acc": 0.941,
+   "cite_p": 0.775,
+   "cite_r": 0.912,
+   "cite_f1": 0.81,
+   "ayat_r": 0.797,
+   "false_abstain": 0.059,
+   "abstain_acc": 1.0,
+   "invalid_cite": 0.0,
+   "parse_error": 0.0
+  },
+  "config": {
+   "name": "pasal_calc",
+   "chunking": {
+    "strategy": "pasal",
+    "size": 200,
+    "overlap": 40,
+    "breadcrumb": true
+   },
+   "embedding": {
+    "model": "BAAI/bge-m3"
+   },
+   "retrieval": {
+    "mode": "dense",
+    "top_k": 5,
+    "rrf_k": 60
+   },
+   "llm": {
+    "model": "cx/gpt-6.1-sol",
+    "temperature": 0.0,
+    "judge_model": "cx/gpt-6.1-sol",
+    "calculator": true
+   }
+  },
+  "per_question": [
+   {
+    "id": "c003",
+    "type": "factual",
+    "answer": "Tarif PPh final UMKM adalah 0,5% atas penghasilan dari usaha bagi Wajib Pajak yang memenuhi ketentuan peredaran bruto tertentu. Ketentuan ini berlaku bagi orang pribadi, perseroan perorangan yang didirikan oleh satu orang, dan koperasi dengan peredaran bruto tidak melebihi Rp4,8 miliar dalam satu tahun pajak, sepanjang tidak termasuk dalam pengecualian. Penghasilan orang pribadi dari jasa sehubungan dengan pekerjaan bebas tidak termasuk dalam penghasilan yang dikenai PPh final ini.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c007",
+    "type": "factual",
+    "answer": "Batas waktu penghitungan mundur kewajiban pajak untuk NPWP yang diterbitkan secara jabatan tidak diatur dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "PMK-168-2023:1"
+     ],
+     [
+      "PMK-168-2023:18"
+     ],
+     [
+      "PMK-168-2023:24"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.0,
+    "cite_r": 0.0,
+    "cite_f1": 0.0,
+    "false_abstain": 1.0,
+    "ayat_r": 0.0,
+    "correct": 0.0
+   },
+   {
+    "id": "c010",
+    "type": "factual",
+    "answer": "Sanksi bunga karena terlambat membayar atau menyetor pajak dikenakan paling lama 24 bulan. Bagian dari bulan dihitung penuh sebagai 1 bulan.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-KUP:7"
+     ],
+     [
+      "UU-PPh:25"
+     ],
+     [
+      "PMK-168-2023:21"
+     ],
+     [
+      "PP-55-2022:41"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c011",
+    "type": "factual",
+    "answer": "Tarif PPh bagi Wajib Pajak badan dalam negeri adalah 22% dari Penghasilan Kena Pajak, mulai tahun pajak 2022. Khusus perseroan terbuka yang memenuhi persyaratan, tarif dapat lebih rendah sebesar 3% dari tarif tersebut.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "1b"
+     },
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "2b"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:65"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:7"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c013",
+    "type": "factual",
+    "answer": "PTKP tambahan untuk tanggungan keluarga diberikan maksimal untuk 3 orang setiap keluarga, masing-masing sebesar Rp4.500.000 per tahun. Tanggungan tersebut meliputi keluarga sedarah dan keluarga semenda dalam garis keturunan lurus serta anak angkat yang menjadi tanggungan sepenuhnya.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PMK-168-2023:9"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "PMK-168-2023:11"
+     ],
+     [
+      "UU-PPh:4"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c014",
+    "type": "factual",
+    "answer": "Untuk mengecek batas omzet Rp4,8 miliar dalam ketentuan PPh usaha dengan peredaran bruto tertentu, yang dipakai adalah total peredaran bruto selama 1 tahun pada Tahun Pajak terakhir sebelum Tahun Pajak yang bersangkutan. Omzet dari luar negeri ikut dihitung. Cakupannya adalah seluruh peredaran bruto dari usaha dan jasa sehubungan dengan pekerjaan bebas, baik yang dikenai PPh final maupun nonfinal, sebelum dikurangi potongan penjualan, potongan tunai, dan/atau potongan sejenis.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:58",
+      "ayat": "1"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "UU-PPh:14"
+     ],
+     [
+      "PP-55-2022:61"
+     ],
+     [
+      "PP-55-2022:9"
+     ],
+     [
+      "PP-55-2022:58"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c015",
+    "type": "factual",
+    "answer": "Tidak. Bentuk usaha tetap (BUT) secara tegas dikecualikan dari Wajib Pajak yang dapat dikenai PPh final UMKM dengan tarif 0,5%.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:20"
+     ],
+     [
+      "PP-55-2022:19"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c017",
+    "type": "factual",
+    "answer": "Kalau kamu menerima honor sebagai peserta seminar, kamu dipotong PPh 21 sebagai Peserta Kegiatan. Peserta seminar secara tegas termasuk dalam kategori tersebut.",
+    "citations": [
+     {
+      "pasal_id": "PMK-168-2023:3",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PMK-168-2023:3",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PMK-168-2023:18"
+     ],
+     [
+      "PMK-168-2023:7"
+     ],
+     [
+      "UU-PPh:21"
+     ],
+     [
+      "PMK-168-2023:16"
+     ],
+     [
+      "PMK-168-2023:3"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c018",
+    "type": "factual",
+    "answer": "Ya, CV kamu masih bisa menggunakan PPh final dengan tarif 0,5% sampai jangka waktu pengenaan PPh finalnya berakhir, sepanjang tetap memenuhi kriteria PPh final berdasarkan PP 55/2022. Ketentuan peralihan PP 20/2026 secara khusus membolehkan CV (persekutuan komanditer) yang jangka waktu PPh finalnya belum berakhir untuk melanjutkan sampai jangka waktu tersebut berakhir.",
+    "citations": [
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1e"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:71"
+     ],
+     [
+      "PP-55-2022:63"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 0.5,
+    "cite_r": 1.0,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c019",
+    "type": "calculation",
+    "answer": "PPh final yang harus kamu bayar adalah Rp1.500.000 setahun, sepanjang kamu memenuhi ketentuan sebagai wajib pajak yang dikenai PPh final UMKM. Untuk orang pribadi, bagian omzet sampai Rp500 juta setahun tidak dikenai PPh. Perhitungannya: (Rp800.000.000 − Rp500.000.000) × 0,5% = Rp1.500.000.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-55-2022:61"
+     ]
+    ],
+    "calls": [
+     {
+      "name": "pph_final_umkm",
+      "args": {
+       "peredaran_bruto": 800000000,
+       "wajib_pajak": "orang_pribadi"
+      },
+      "result": 1500000,
+      "steps": "(Rp800.000.000 - Rp500.000.000 tidak dikenai PPh) x 0,5% = Rp1.500.000",
+      "basis": [
+       [
+        "PP-55-2022:56",
+        "2"
+       ],
+       [
+        "PP-55-2022:57",
+        "1"
+       ],
+       [
+        "UU-PPh:7",
+        "2a"
+       ]
+      ]
+     }
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.6666666666666666,
+    "cite_r": 1.0,
+    "cite_f1": 0.8,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c020",
+    "type": "calculation",
+    "answer": "Jika PT perorangan Anda memenuhi kriteria dan tidak termasuk pengecualian dalam Pasal 57 ayat (2), PPh finalnya sebesar 0,5% dari omzet. Perhitungan setahun: Rp800.000.000 × 0,5% = Rp4.000.000. Jadi, PPh final setahunnya Rp4.000.000. Pembebasan omzet sampai Rp500 juta hanya berlaku untuk wajib pajak orang pribadi, bukan PT perorangan.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:61"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "UU-PPh:17"
+     ]
+    ],
+    "calls": [
+     {
+      "name": "pph_final_umkm",
+      "args": {
+       "peredaran_bruto": 800000000,
+       "wajib_pajak": "badan"
+      },
+      "result": 4000000,
+      "steps": "Rp800.000.000 x 0,5% = Rp4.000.000",
+      "basis": [
+       [
+        "PP-55-2022:56",
+        "2"
+       ],
+       [
+        "PP-55-2022:57",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.6666666666666666,
+    "cite_r": 1.0,
+    "cite_f1": 0.8,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c021",
+    "type": "calculation",
+    "answer": "Jika usaha kamu memenuhi ketentuan PPh final UMKM, PPh final setahunnya Rp0. Perhitungannya: (omzet Rp400.000.000 − Rp400.000.000 yang tidak dikenai PPh) × 0,5% = Rp0. Penghasilan orang pribadi dari jasa pekerjaan bebas tidak termasuk skema PPh final ini.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "3"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:61"
+     ]
+    ],
+    "calls": [
+     {
+      "name": "pph_final_umkm",
+      "args": {
+       "peredaran_bruto": 400000000,
+       "wajib_pajak": "orang_pribadi"
+      },
+      "result": 0,
+      "steps": "(Rp400.000.000 - Rp400.000.000 tidak dikenai PPh) x 0,5% = Rp0",
+      "basis": [
+       [
+        "PP-55-2022:56",
+        "2"
+       ],
+       [
+        "PP-55-2022:57",
+        "1"
+       ],
+       [
+        "UU-PPh:7",
+        "2a"
+       ]
+      ]
+     }
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 0.3333333333333333,
+    "cite_r": 1.0,
+    "cite_f1": 0.5,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c022",
+    "type": "calculation",
+    "answer": "PTKP setahun untuk orang yang sudah menikah dengan 2 anak yang menjadi tanggungan sepenuhnya adalah Rp54.000.000 (diri sendiri) + Rp4.500.000 (tambahan kawin) + Rp9.000.000 (2 tanggungan) = Rp67.500.000. Status kawin dan tanggungan ditentukan berdasarkan keadaan pada awal tahun pajak atau awal bagian tahun pajak.",
+    "citations": [
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "1"
+     },
+     {
+      "pasal_id": "UU-PPh:7",
+      "ayat": "2"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PMK-168-2023:17"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "PMK-168-2023:9"
+     ],
+     [
+      "PMK-168-2023:11"
+     ]
+    ],
+    "calls": [
+     {
+      "name": "ptkp",
+      "args": {
+       "kawin": true,
+       "tanggungan": 2
+      },
+      "result": 67500000,
+      "steps": "Rp54.000.000 (diri) + Rp4.500.000 (kawin) + Rp9.000.000 (2 tanggungan) = Rp67.500.000",
+      "basis": [
+       [
+        "UU-PPh:7",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c026",
+    "type": "calculation",
+    "answer": "Sanksi bunganya Rp275.000. Langkah perhitungan: tarif bunga per bulan = (6% + 5%) / 12 = 0,9167%. Keterlambatan 2 bulan 10 hari dihitung 3 bulan karena bagian bulan dihitung penuh 1 bulan. Bunga = Rp10.000.000 × 0,9167% × 3 = Rp275.000, sesuai hasil kalkulator.",
+    "citations": [
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2a"
+     },
+     {
+      "pasal_id": "UU-KUP:9",
+      "ayat": "2c"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-KUP:7"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PMK-168-2023:10"
+     ],
+     [
+      "UU-PPh:25"
+     ]
+    ],
+    "calls": [
+     {
+      "name": "bunga_keterlambatan",
+      "args": {
+       "pokok": 10000000,
+       "suku_bunga_acuan": 6,
+       "bulan": 2,
+       "hari": 10
+      },
+      "result": 275000,
+      "steps": "tarif per bulan (6% + 5%) / 12 = 0.9167%; 2 bulan 10 hari dihitung 3 bulan; Rp10.000.000 x 0.9167% x 3 = Rp275.000",
+      "basis": [
+       [
+        "UU-KUP:9",
+        "2a"
+       ],
+       [
+        "UU-KUP:9",
+        "2c"
+       ]
+      ]
+     }
+    ],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c029",
+    "type": "multi-pasal",
+    "answer": "Bisa. Dengan omzet Rp3 miliar, kamu boleh memilih dikenai PPh berdasarkan tarif normal Pasal 17 ayat (1) huruf a untuk wajib pajak orang pribadi, bukan PPh final UMKM. Konsekuensinya:\n1. Kamu wajib menyampaikan pemberitahuan kepada Direktur Jenderal Pajak.\n2. Untuk tahun-tahun pajak berikutnya, kamu tidak dapat kembali menggunakan PPh final berdasarkan PP ini.\n3. Tarif normal dikenakan atas Penghasilan Kena Pajak, bukan langsung atas omzet: 5% sampai Rp60 juta; 15% untuk bagian di atas Rp60 juta sampai Rp250 juta; 25% untuk bagian di atas Rp250 juta sampai Rp500 juta; 30% untuk bagian di atas Rp500 juta sampai Rp5 miliar; dan 35% untuk bagian di atas Rp5 miliar.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "3"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "4"
+     },
+     {
+      "pasal_id": "UU-PPh:17",
+      "ayat": "1a"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PMK-168-2023:14"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 0.75,
+    "correct": 1.0
+   },
+   {
+    "id": "c032",
+    "type": "multi-pasal",
+    "answer": "Ya, masih boleh untuk Tahun Pajak 2025 dan 2026, sepanjang kamu tetap memenuhi kriteria untuk dikenai PPh yang bersifat final berdasarkan PP 55/2022. Pasal II ayat 1 huruf a angka 1 PP 20/2026 secara khusus memberi kelanjutan tersebut kepada wajib pajak orang pribadi yang jangka waktu PPh finalnya berakhir pada Tahun Pajak 2024. Surat keterangan PPh finalnya juga dinyatakan tetap berlaku untuk Tahun Pajak 2025 dan 2026, sampai kamu tidak lagi memenuhi kriteria PPh final.",
+    "citations": [
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1a"
+     },
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1c"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-20-2026:II"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PMK-168-2023:14"
+     ],
+     [
+      "PP-55-2022:64"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 0.5,
+    "cite_f1": 0.6666666666666666,
+    "false_abstain": 0.0,
+    "ayat_r": 0.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c033",
+    "type": "multi-pasal",
+    "answer": "Tidak, jika PT perorangan itu kamu dirikan sebagai dokter untuk memberikan jasa praktik kedokteran. Dokter termasuk tenaga ahli yang melakukan pekerjaan bebas, dan perseroan perorangan yang didirikan orang pribadi berkeahlian khusus untuk menyerahkan jasa sejenis pekerjaan bebas dikecualikan dari skema PPh final 0,5%.\n\nNamun, ada ketentuan peralihan: jika PT perorangan tersebut sebelumnya sudah dikenai PPh final berdasarkan PP 55/2022, PT tersebut dapat tetap dikenai PPh final sampai dengan akhir Tahun Pajak 2026. Jadi, perlu dipastikan apakah PT kamu sebelumnya sudah menggunakan skema tersebut.",
+    "citations": [
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-55-2022:56",
+      "ayat": "4"
+     },
+     {
+      "pasal_id": "PP-55-2022:57",
+      "ayat": "2"
+     },
+     {
+      "pasal_id": "PP-20-2026:II",
+      "ayat": "1f"
+     }
+    ],
+    "abstain": false,
+    "parse_error": false,
+    "context": [
+     [
+      "PP-55-2022:56"
+     ],
+     [
+      "PP-55-2022:69"
+     ],
+     [
+      "PP-55-2022:57"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-20-2026:II"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "cite_p": 1.0,
+    "cite_r": 1.0,
+    "cite_f1": 1.0,
+    "false_abstain": 0.0,
+    "ayat_r": 1.0,
+    "correct": 1.0
+   },
+   {
+    "id": "c034",
+    "type": "unanswerable",
+    "answer": "Tarif PPN yang berlaku sekarang tidak diatur dalam potongan peraturan yang tersedia, sehingga tidak dapat ditentukan berdasarkan konteks ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "PP-55-2022:70"
+     ],
+     [
+      "PMK-168-2023:24"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c037",
+    "type": "unanswerable",
+    "answer": "Tarif pajak kendaraan bermotor untuk motor baru tidak diatur dalam potongan peraturan yang tersedia.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:64"
+     ],
+     [
+      "UU-KUP:9"
+     ],
+     [
+      "UU-PPh:7"
+     ],
+     [
+      "UU-PPh:25"
+     ]
+    ],
+    "calls": [],
+    "invalid_cite": 0.0,
+    "abstain_ok": 1.0
+   },
+   {
+    "id": "c039",
+    "type": "unanswerable",
+    "answer": "Tarif pajak khusus atas keuntungan jual beli aset kripto tidak diatur dalam potongan peraturan yang tersedia, sehingga besar pajaknya tidak dapat ditentukan berdasarkan konteks ini.",
+    "citations": [],
+    "abstain": true,
+    "parse_error": false,
+    "context": [
+     [
+      "UU-PPh:4"
+     ],
+     [
+      "PP-55-2022:6"
+     ],
+     [
+      "UU-PPh:17"
+     ],
+     [
+      "PP-55-2022:70"
+     ],
+     [
+      "PP-55-2022:57"
+     ]
+    ],
+    "calls": [],
     "invalid_cite": 0.0,
     "abstain_ok": 1.0
    }

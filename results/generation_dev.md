@@ -7,3 +7,4 @@ Generation on dev (17 answerable, 3 unanswerable), LLM cx/gpt-6.1-sol
 | pasal_dense | 0.765 | 0.676 | 0.765 | 0.696 | 0.734 | 1 | 0.059 | 0 |
 | pasal_breadcrumb | 0.824 | 0.676 | 0.853 | 0.729 | 0.703 | 1 | 0.059 | 0 |
 | pasal_hybrid | 0.765 | 0.578 | 0.765 | 0.637 | 0.516 | 1 | 0.235 | 0 |
+| pasal_calc | 0.941 | 0.775 | 0.912 | 0.81 | 0.797 | 1 | 0.059 | 0 |

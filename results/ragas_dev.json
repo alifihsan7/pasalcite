@@ -262,5 +262,77 @@
     "faithfulness": 1.0
    }
   ]
+ },
+ {
+  "experiment": "pasal_calc",
+  "n_scored": 16,
+  "n_failed": 0,
+  "faithfulness": 0.936,
+  "per_question": [
+   {
+    "id": "c003",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c010",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c011",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c013",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c014",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c015",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c017",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c018",
+    "faithfulness": 0.75
+   },
+   {
+    "id": "c019",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c020",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c021",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c022",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c026",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c029",
+    "faithfulness": 1.0
+   },
+   {
+    "id": "c032",
+    "faithfulness": 0.4
+   },
+   {
+    "id": "c033",
+    "faithfulness": 0.8333333333333334
+   }
+  ]
  }
 ]

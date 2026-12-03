@@ -128,3 +128,39 @@ these numbers.
   (2) everyday terms the regulation does not use ("CV" for persekutuan komanditer, "UMKM" for Wajib Pajak
   dengan peredaran bruto tertentu). Both lower faithfulness without a wrong fact. The calculator tool (M5)
   would move the arithmetic out of the free text.
+
+## Calculator (M5)
+
+| option | for | against |
+|---|---|---|
+| **LLM picks a calculation, code computes** | exact arithmetic; each rule tied to a verified pasal + ayat | only covers the rules that were coded |
+| native tool calling | standard API | 9router's support for it is unknown; JSON mode already works |
+| let the LLM do the math (M4) | nothing to build | correct on dev, but RAGAS cannot trace computed numbers to the context |
+
+- Four calculators in `src/pasalcite/calculator.py`: PPh final 0,5% with the Rp500 juta exemption for
+  individuals (PP 55 Pasal 56-57, UU PPh Pasal 7 ayat 2a), PTKP (UU PPh Pasal 7 ayat 1), Pasal 17 brackets
+  with rounding and partial year (ayat 1, 4, 5), late-payment interest (UU KUP Pasal 9 ayat 2a, 2c).
+  Unit tests use amounts that are not in the eval set.
+- Protocol, one round: the model either answers or replies `{"calls": [...]}`; code runs the calls and sends
+  back the steps and result with their legal basis; the model writes the final JSON answer. Bad names or
+  arguments go back as an error message instead of crashing.
+- The basis pasal may be cited even if retrieval missed them. This is honest (the rule in code comes from
+  that pasal) but it means `pasal_calc` citation numbers are not a pure retrieval comparison.
+- RAGAS gets the calculator output as extra context, because the model saw it.
+
+## Calculator results on dev (M5)
+
+`pasal_calc` = `pasal_breadcrumb` + calculator. 17 answerable dev questions, 5 of them calculations.
+
+| | answer_acc | cite_f1 | faithfulness |
+|---|---|---|---|
+| pasal_breadcrumb | 0.82 | 0.73 | 0.94 |
+| pasal_calc | 0.94 | 0.81 | 0.94 |
+
+- The model called the calculator on all 5 calculation questions and on nothing else, always with the right
+  arguments. Calculation accuracy 4/5 -> 5/5: c021 (omzet Rp400 juta) was wrong before and is now Rp0.
+- Faithfulness on calculations goes up where M4 was low (c019 0.57 -> 1.0, c026 0.43 -> 1.0): the computed
+  numbers are now in the context. This confirms the M4 reading that those low scores were not hallucinations.
+- The other +1 correct answer (c032) did not use the calculator: the longer system prompt changed an answer
+  that M4 got wrong. Its faithfulness also fell (1.0 -> 0.4), so the overall faithfulness is flat. Prompt
+  changes move single answers; with 17 questions, only the calculation subset is a real signal here.
