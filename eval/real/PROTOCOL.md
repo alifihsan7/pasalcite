@@ -5,8 +5,13 @@ Claude wrote, picked by fixed rules so it cannot be cherry-picked toward what th
 
 ## Sources and order
 
-1. Reddit r/finansial, search `pajak`, sorted by **new**, read top to bottom.
-2. If fewer than 40 questions qualify, Reddit r/indonesia with the same search and order.
+1. [Ortax forum](https://forum.ortax.org/), topic **PPh Orang Pribadi**, in the forum's default order on
+   the day of reading (2026-12-03), read top to bottom. Pinned threads are skipped.
+2. If fewer than 40 questions qualify, the topic **PPh Pasal 21** in the same way.
+
+The first version of this protocol named Reddit r/finansial. Reddit turned out to be blocked in the browser
+used for collection, so the source was changed to Ortax before any question from either site was read.
+Only the forum's topic names were seen when choosing.
 
 Posts are taken in listing order. A post is never skipped for being hard, long or out of the corpus.
 
