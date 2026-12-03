@@ -1,9 +1,9 @@
 [
  {
   "experiment": "fixed_dense",
-  "n_scored": 13,
+  "n_scored": 12,
   "n_failed": 0,
-  "faithfulness": 0.856,
+  "faithfulness": 0.88,
   "per_question": [
    {
     "id": "c003",
@@ -26,10 +26,6 @@
     "faithfulness": 1.0
    },
    {
-    "id": "c015",
-    "faithfulness": 0.8
-   },
-   {
     "id": "c017",
     "faithfulness": 1.0
    },
@@ -39,7 +35,7 @@
    },
    {
     "id": "c019",
-    "faithfulness": 0.5
+    "faithfulness": 1.0
    },
    {
     "id": "c020",
@@ -51,7 +47,7 @@
    },
    {
     "id": "c026",
-    "faithfulness": 0.5
+    "faithfulness": 0.2222222222222222
    },
    {
     "id": "c032",
@@ -63,7 +59,7 @@
   "experiment": "pasal_dense",
   "n_scored": 16,
   "n_failed": 0,
-  "faithfulness": 0.921,
+  "faithfulness": 0.927,
   "per_question": [
    {
     "id": "c003",
@@ -115,7 +111,7 @@
    },
    {
     "id": "c026",
-    "faithfulness": 0.4
+    "faithfulness": 0.5
    },
    {
     "id": "c029",
@@ -135,7 +131,7 @@
   "experiment": "pasal_breadcrumb",
   "n_scored": 16,
   "n_failed": 0,
-  "faithfulness": 0.938,
+  "faithfulness": 0.934,
   "per_question": [
    {
     "id": "c003",
@@ -187,7 +183,7 @@
    },
    {
     "id": "c026",
-    "faithfulness": 0.42857142857142855
+    "faithfulness": 0.375
    },
    {
     "id": "c029",
@@ -267,7 +263,7 @@
   "experiment": "pasal_calc",
   "n_scored": 16,
   "n_failed": 0,
-  "faithfulness": 0.936,
+  "faithfulness": 0.928,
   "per_question": [
    {
     "id": "c003",
@@ -287,7 +283,7 @@
    },
    {
     "id": "c014",
-    "faithfulness": 1.0
+    "faithfulness": 0.8571428571428571
    },
    {
     "id": "c015",
