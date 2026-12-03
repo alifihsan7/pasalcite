@@ -60,7 +60,7 @@ flowchart LR
     L --> X["Abstain: not in the corpus"]
 ```
 
-1. **Corpus**: 109 pasal from five regulations, one row per pasal with its in-force text
+1. **Corpus**: 110 pasal from five regulations, one row per pasal with its in-force text
    ([data/verification/pasal.csv](data/verification/pasal.csv)).
 2. **Chunking** (`chunking` in [config.yaml](config.yaml)): fixed 200-word chunks with 40 words overlap, or
    one chunk per pasal, optionally with a `regulation > BAB > Pasal` header.
@@ -88,7 +88,7 @@ flowchart LR
 - **One model for answers and judging.** The same model (`cx/gpt-6.1-sol` through a ChatGPT-subscription
   router, temperature 0) writes and grades answers. The router adds a system prompt that cannot be seen or
   changed.
-- **Gold answers only use verified pasal.** 18 of 109 pasal are checked by hand against the official
+- **Gold answers only use verified pasal.** 18 of 110 pasal are checked by hand against the official
   source. Some real-question answers are more specific in unverified pasal: in r032 and r037 the system
   answered from PP 55 Pasal 61 and Pasal 9 and was marked wrong against a narrower gold answer. The gold for
   r032 is incomplete (Pasal 61 keeps the 0,5% rate until the end of the year the Rp4,8 miliar limit is
@@ -106,7 +106,8 @@ flowchart LR
 - **RAGAS faithfulness only scores answered questions**, so a config that abstains more can score higher.
   It is 0.90-1.00 on test for every config.
 - **Corpus scope.** Five regulations, PMK 168/2023 without its TER tables. Most real questions fall outside
-  it.
+  it. The experiments ran on 109 pasal: PP 55 Pasal 27 was merged into Pasal 26 by an OCR heading error
+  and was split out after the test run. It is not gold for any question.
 
 ## Quickstart
 

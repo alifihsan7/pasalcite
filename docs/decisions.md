@@ -8,7 +8,8 @@ Options considered for each core choice, what was picked and why. Numbers come f
 - **Amendments**: one consolidated, in-force text per pasal (PP 55/2022 + PP 20/2026; UU PPh and UU KUP pasal
   taken from the latest amending law). No original-and-amendment pairs, so retrieval never has to pick between
   two versions of the same pasal.
-- **Indexing scope**: all 109 pasal are indexed; only verified pasal can be gold citations.
+- **Indexing scope**: all 110 pasal are indexed; only verified pasal can be gold citations. All experiments ran
+  on 109: PP 55 Pasal 27 was merged into Pasal 26 until after the test run (see Test results).
 
 ## Eval set (M2)
 
@@ -227,6 +228,10 @@ seeing these numbers.
   rounds (`CALC_ROUNDS`), and a model still asking for the calculator after that abstains instead of
   returning nothing. Run alone after the fix, r011 answers Rp53.250.000 with two calls. The test split was
   not rerun.
+- **PP 55 Pasal 27 split out after the test run.** OCR read its heading as "Pasal2T", so its text sat at
+  the end of Pasal 26 in every run (dev and test), flagged with a `PARSER:` note. The parser now reads a
+  trailing T after a digit as 7, and the corpus has 110 pasal. Neither pasal is gold for any question; on
+  test, Pasal 26 was retrieved once (`fixed_dense`, as context) and never cited. Not rerun.
 - **Faithfulness** is 0.90-1.00 everywhere; it only scores answered questions, so it rewards abstaining.
 
 ## API and UI (M6)
