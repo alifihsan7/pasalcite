@@ -38,6 +38,10 @@ def test_rules_are_enforced():
         assert expected in text
 
 
+def test_real_source_is_accepted():
+    assert Question.model_validate(q("r1").model_dump() | {"source": "real"}).source == "real"
+
+
 def test_missing_ayat_is_only_a_warning():
     errors, warnings = validate([q("1", cites=(("A:1", "5"),))], CORPUS)
     assert errors == [] and "ayat (5)" in warnings[0]

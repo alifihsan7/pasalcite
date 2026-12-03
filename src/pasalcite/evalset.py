@@ -37,7 +37,8 @@ class Question(BaseModel):
     gold_answer: str
     gold_citations: list[Citation]
     type: QType
-    source: Literal["user", "claude"]  # who wrote the first draft; every question is reviewed by the user
+    # who wrote the first draft ("real": a public forum question, see eval/real/PROTOCOL.md); all reviewed by the user
+    source: Literal["user", "claude", "real"]
     split: Literal["dev", "test"] | None = None
 
 
