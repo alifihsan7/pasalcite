@@ -1,11 +1,14 @@
 """M5: tax arithmetic in code, so the LLM only picks the calculation and its inputs.
 
-Every rule is taken from a verified pasal; `basis` lists the pasal_id + ayat it comes from, so the answer
+Every rule is taken from a pasal in the corpus (all verified except pph21_ter: PP 58/2023 is corpus v2 and
+not yet checked by hand); `basis` lists the pasal_id + ayat it comes from, so the answer
 can cite them. Amounts are whole rupiah; Fraction keeps the math exact and rounding happens once, at the end.
 """
 
 from fractions import Fraction
 from math import floor
+
+from pasalcite import ter
 
 JUTA = 1_000_000
 
@@ -96,6 +99,26 @@ def bunga_keterlambatan(pokok: int, suku_bunga_acuan: float, bulan: int, hari: i
     return {"result": bunga, "steps": steps, "basis": [("UU-KUP:9", "2a"), ("UU-KUP:9", "2c")]}
 
 
+def pph21_ter(penghasilan_bruto: int, kawin: bool = False, tanggungan: int = 0, harian: bool = False) -> dict:
+    """PPh 21 withheld with the TER rate: bruto x rate. Monthly rate category from the PTKP status at the start of
+    the year (A: TK/0, TK/1, K/0; B: TK/2, TK/3, K/1, K/2; C: K/3); daily rate for daily paid workers."""
+    bruto, n = int(penghasilan_bruto), min(int(tanggungan), 3)
+    tables = ter.load()
+    if harian:
+        if bruto > tables["harian"][-1][0]:
+            raise ValueError("penghasilan harian di atas Rp2.500.000 tidak memakai TER harian")
+        rows, label, basis = tables["harian"], "TER harian", [("PP-58-2023:2", "6")]
+    else:
+        kategori = "A" if (not kawin and n <= 1) or (kawin and n == 0) else "C" if kawin and n == 3 else "B"
+        status = f"{'K' if kawin else 'TK'}/{n}"
+        rows, label = tables[f"bulanan_{kategori}"], f"status {status} -> TER bulanan kategori {kategori}"
+        basis = [("PP-58-2023:2", "4"), ("PP-58-2023:2", "5")]
+    rate = next(Fraction(r) for upper, r in rows if upper is None or bruto <= upper)
+    pajak = _round(Fraction(bruto) * rate / 100)
+    persen = f"{float(rate):g}".replace(".", ",")
+    return {"result": pajak, "steps": f"{label}; {rupiah(bruto)} x {persen}% = {rupiah(pajak)}", "basis": basis}
+
+
 CALCULATORS = {
     "pph_final_umkm": (pph_final_umkm, "pph_final_umkm(peredaran_bruto, wajib_pajak='orang_pribadi'|'badan'): "
                        "PPh final 0,5% UMKM setahun, termasuk bebas Rp500 juta untuk orang pribadi"),
@@ -104,6 +127,8 @@ CALCULATORS = {
                     "Penghasilan Kena Pajak setahun; hari diisi kalau hanya sebagian tahun pajak"),
     "bunga_keterlambatan": (bunga_keterlambatan, "bunga_keterlambatan(pokok, suku_bunga_acuan, bulan, hari=0): "
                             "sanksi bunga telat bayar; suku_bunga_acuan dalam persen"),
+    "pph21_ter": (pph21_ter, "pph21_ter(penghasilan_bruto, kawin=false, tanggungan=0, harian=false): PPh 21 yang "
+                  "dipotong dengan tarif efektif (TER) PP 58/2023; bulanan, atau harian kalau harian=true"),
 }
 
 

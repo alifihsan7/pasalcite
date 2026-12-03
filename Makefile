@@ -27,6 +27,7 @@ catalog:
 # official PDFs in data/raw/official -> data/verification/pasal.csv (verified rows are never overwritten)
 corpus:
 	$(UV) run python -m pasalcite.data export
+	$(UV) run python -m pasalcite.ter build
 
 # validate eval/questions.jsonl and print its composition
 eval-check:

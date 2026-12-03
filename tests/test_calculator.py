@@ -37,3 +37,15 @@ def test_run_reports_errors_instead_of_raising():
     assert "error" in run("nope", {})
     assert "error" in run("ptkp", {"anak": 2})
     assert render(run("ptkp", {"kawin": True})).endswith("Hasil: Rp58.500.000")
+
+
+def test_pph21_ter_categories_and_daily():
+    from pasalcite.calculator import pph21_ter
+
+    out = pph21_ter(10_000_000)  # TK/0 -> A: 9,65 juta < x <= 10,05 juta is 2%
+    assert out["result"] == 200_000 and "kategori A" in out["steps"]
+    assert "kategori B" in pph21_ter(10_000_000, kawin=True, tanggungan=1)["steps"]
+    assert "kategori C" in pph21_ter(10_000_000, kawin=True, tanggungan=5)["steps"]  # dependants capped at 3
+    assert pph21_ter(5_400_000)["result"] == 0 and pph21_ter(5_400_001)["result"] == 13_500  # 0,25%
+    assert pph21_ter(2_000_000_000)["result"] == 680_000_000  # top row: 34%
+    assert pph21_ter(500_000, harian=True)["result"] == 2_500  # 0,5%
