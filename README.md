@@ -11,7 +11,8 @@ on Claude-written questions and on 40 real questions taken from a public tax for
 
 ## Results
 
-Final test run, once, on 59 questions (`results/*_test.md`). "Claude" questions were drafted by Claude from
+Final test run, once, on 59 questions (`results/*_test.md`), on corpus v1 (git tag `v1.0`, 109 pasal). The
+current corpus v2 adds UU PPh Pasal 2, 6, 8 and 9 and has not been tested. "Claude" questions were drafted by Claude from
 the regulation text; "real" questions are taken from the [Ortax forum](https://forum.ortax.org/) by a fixed
 protocol ([eval/real/PROTOCOL.md](eval/real/PROTOCOL.md)). Every question and gold answer was reviewed by
 the author.
@@ -44,7 +45,7 @@ What the test shows:
   the corpus cannot answer, and it cites pasal that are not in the corpus (invalid citations 0.48).
   With retrieval, invalid citations are 0 and 89-96% of unanswerable real questions are declined.
 - **Most real questions are outside the corpus**: 27 of 40 (68%) ask about rules the five regulations do
-  not contain (KLU codes, SPT form fields, tax residency, family taxation under UU PPh Pasal 8).
+  not contain (KLU codes, SPT form fields, tax residency, family taxation under UU PPh Pasal 8, which v2 adds).
 
 How the configs were chosen and the dev results are in [docs/decisions.md](docs/decisions.md).
 
@@ -60,7 +61,7 @@ flowchart LR
     L --> X["Abstain: not in the corpus"]
 ```
 
-1. **Corpus**: 110 pasal from five regulations, one row per pasal with its in-force text
+1. **Corpus**: 114 pasal from five regulations, one row per pasal with its in-force text
    ([data/verification/pasal.csv](data/verification/pasal.csv)).
 2. **Chunking** (`chunking` in [config.yaml](config.yaml)): fixed 200-word chunks with 40 words overlap, or
    one chunk per pasal, optionally with a `regulation > BAB > Pasal` header.
@@ -88,7 +89,7 @@ flowchart LR
 - **One model for answers and judging.** The same model (`cx/gpt-6.1-sol` through a ChatGPT-subscription
   router, temperature 0) writes and grades answers. The router adds a system prompt that cannot be seen or
   changed.
-- **Gold answers only use verified pasal.** 18 of 110 pasal are checked by hand against the official
+- **Gold answers only use verified pasal.** 18 of 114 pasal are checked by hand against the official
   source. Some real-question answers are more specific in unverified pasal: in r032 and r037 the system
   answered from PP 55 Pasal 61 and Pasal 9 and was marked wrong against a narrower gold answer. The gold for
   r032 is incomplete (Pasal 61 keeps the 0,5% rate until the end of the year the Rp4,8 miliar limit is
@@ -108,7 +109,8 @@ flowchart LR
 - **Corpus scope.** Five regulations, no TER rate tables (they are in PP 58/2023). Most real questions fall outside
   it. The experiments ran on 109 pasal: PP 55 Pasal 27 was merged into Pasal 26 by an OCR heading error
   and was split out after the test run. It is not gold for any question. OCR errors in 17 unverified pasal
-  (dan/atau, O in numbers, o/o for %) were also fixed after the test run.
+  (dan/atau, O in numbers, o/o for %) were also fixed after the test run. Corpus v2 (UU PPh Pasal 2, 6, 8,
+  9) came after the test run too; see [docs/decisions.md](docs/decisions.md).
 
 ## Quickstart
 
@@ -154,7 +156,7 @@ line up with the article text, which breaks per-pasal chunking. The dataset is s
 | PP 55/2022 | consolidated with PP 20/2026 (Pasal 20A inserted, 56-58 replaced, 59 deleted) |
 | PP 20/2026 Pasal II | transitional rule, kept as its own unit |
 | PMK 168/2023 | batang tubuh only; the lampiran (forms and worked examples) is not included, and the TER rate tables are in PP 58/2023, not in the corpus |
-| UU PPh Pasal 4, 7, 14, 17, 21, 25 | latest amended text (UU 36/2008, UU 7/2021) |
+| UU PPh Pasal 2, 4, 6, 7, 8, 9, 14, 17, 21, 25 | latest amended text (UU 36/2008, UU 7/2021, Perppu 2/2022); 2, 6, 8, 9 added in v2 |
 | UU KUP Pasal 2, 3, 7, 9, 28 | latest amended text (UU 28/2007, UU 7/2021, Perppu 2/2022) |
 
 PDFs go in `data/raw/official/` (not committed), then `make corpus` writes

@@ -255,3 +255,30 @@ seeing these numbers.
 - **Docker**: bge-m3 is mounted from `models/` instead of baked into the image. Linux gets the CPU-only
   torch build (`tool.uv.sources`), which keeps ~4 GB of CUDA libraries out of the image (2.4 GB total).
 - **Left out**: auth, streaming, chat history, cloud deploy (out of scope).
+
+## Corpus v2: UU PPh Pasal 2, 6, 8, 9 (after the v1 test run)
+
+All results above are corpus v1 (git tag `v1.0`). v2 adds the four UU PPh pasal that real questions asked
+about most and v1 lacked: Pasal 2 (subjek pajak, residency), 6 (deductible costs), 8 (family taxation),
+9 (non-deductible costs). 114 pasal.
+
+- **Latest text per pasal**, found by reading the amendment instructions in each amending law: Pasal 2 from
+  Perppu 2/2022 (Cipta Kerja, set as UU 6/2023), Pasal 6 and 9 from UU 7/2021 (HPP), Pasal 8 from
+  UU 36/2008. Each is a full replacement ("sehingga berbunyi"); HPP's instruction names only ayat (1) of
+  Pasal 6 and 9 but its text carries every ayat. No parser change was needed.
+- **Unverified.** OCR typos found so far are in the `notes` column (Pasal 2, 6, 9). They cannot be gold
+  until checked by hand.
+- **Retrieval on dev** (no generation run):
+
+  | config | hit@1 v1 -> v2 | recall@5 v1 -> v2 |
+  |---|---|---|
+  | fixed_dense | 0.53 -> 0.53 | 0.72 -> 0.66 |
+  | pasal_dense | 0.53 -> 0.53 | 0.77 -> 0.77 |
+  | pasal_breadcrumb | 0.41 -> 0.47 | 0.91 -> 0.91 |
+  | pasal_hybrid | 0.41 -> 0.47 | 0.82 -> 0.82 |
+
+  Per-pasal retrieval is unhurt by the extra pasal; fixed chunks lose some recall to the new ones.
+  `results/` still holds the v1 numbers.
+- **Not tested.** The test split is final for v1. Several real test questions labeled unanswerable in v1
+  are about v2 pasal (r001, r002, r004, r005, r014, r016, r019, r036 on family taxation and residency), so
+  measuring v2 needs those labels reviewed against v2, or new questions.
