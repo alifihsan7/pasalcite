@@ -50,7 +50,8 @@ _PAGE_BREAK = re.compile(
     r"\n[^\n]*SK\s*No[^\n]*\n(?:[^\n]*\n){0,6}?[-_\s]*\d{1,4}[-_\s]*(?=\n)"
 )
 _HEADER_LINE = re.compile(
-    r"^\s*(?:REPU\S*\s+INDONES\S*|[-_]\s*\d{1,4}\s*[-_]|SK\s*No\s*\S+(\s*[A-Z])?|(?:\S{0,3}\s)?jdih\.kemenkeu\.go\.id)\s*$"
+    r"^\s*(?:REPU\S*\s+INDONES\S*|[-_]\s*\d{1,4}\s*[-_]|SK\s*No\s*\S+(\s*[A-Z])?|(?:\S{0,3}\s)?jdih\.kemenkeu\.go\.id"
+    r"|www\.djpp\.kemenkumham\.go\.id|\d{4},\s*No\.\s?\d+(?:\s+\d+)?)\s*$"  # Berita Negara footer: "2013, No.1521 2"
 )
 _CATCHWORD = re.compile(r"(\.\s?){3}\s*$|…\s*$")
 
@@ -245,6 +246,7 @@ def roman_pasal(text: str, numeral: str) -> str:
 UU_PPH = "UU PPh"
 UU_KUP = "UU KUP"
 UU_PPN = "UU PPN"
+PMK_68 = "PMK 68/2010"
 TITLES = {
     "PP 55/2022": "Peraturan Pemerintah Nomor 55 Tahun 2022 tentang Penyesuaian Pengaturan di Bidang Pajak Penghasilan"
     " sebagaimana diubah dengan PP Nomor 20 Tahun 2026",
@@ -254,6 +256,12 @@ TITLES = {
     UU_PPH: "Undang-Undang Nomor 7 Tahun 1983 tentang Pajak Penghasilan sebagaimana telah beberapa kali diubah",
     UU_KUP: "Undang-Undang Nomor 6 Tahun 1983 tentang Ketentuan Umum dan Tata Cara Perpajakan"
     " sebagaimana telah beberapa kali diubah",
+    "PP 34/2017": "Peraturan Pemerintah Nomor 34 Tahun 2017 tentang Pajak Penghasilan atas Penghasilan dari Persewaan"
+    " Tanah dan/atau Bangunan",
+    "PP 58/2023": "Peraturan Pemerintah Nomor 58 Tahun 2023 tentang Tarif Pemotongan Pajak Penghasilan Pasal 21 atas"
+    " Penghasilan sehubungan dengan Pekerjaan, Jasa, atau Kegiatan Wajib Pajak Orang Pribadi",
+    PMK_68: "Peraturan Menteri Keuangan Nomor 68/PMK.03/2010 tentang Batasan Pengusaha Kecil Pajak Pertambahan Nilai"
+    " sebagaimana diubah dengan PMK Nomor 197/PMK.03/2013",
     UU_PPN: "Undang-Undang Nomor 8 Tahun 1983 tentang Pajak Pertambahan Nilai Barang dan Jasa dan Pajak Penjualan"
     " atas Barang Mewah sebagaimana telah beberapa kali diubah",
 }
@@ -276,10 +284,16 @@ CONSOLIDATED = [
     (UU_KUP, "7", "UU-28-2007", None),
     (UU_KUP, "9", "PERPPU-2-2022", "6 Tahun 1983"),
     (UU_KUP, "28", "UU-28-2007", None),
+    (UU_PPN, "3A", "UU-42-2009", None),  # v2: kewajiban PKP, pengusaha kecil
+    (UU_PPN, "4", "UU-42-2009", None),  # v2: objek PPN
     (UU_PPN, "4A", "UU-7-2021", "8 Tahun 1983"),  # v2; ayat (1) "Dihapus." sits in a column, see notes
     (UU_PPN, "7", "UU-7-2021", "8 Tahun 1983"),  # v2: tarif 11%/12%
     (UU_PPN, "9A", "UU-7-2021", "8 Tahun 1983"),  # v2: PPN besaran tertentu for small PKP
+    (PMK_68, "1", "PMK-197-2013", None),  # v2: batasan pengusaha kecil Rp4,8 miliar
+    (PMK_68, "4", "PMK-197-2013", None),  # v2: lapor untuk dikukuhkan PKP
 ]
+# whole regulations added in v2, split like PMK 168 (no amendments)
+BASE = [("PP 34/2017", "PP-34-2017"), ("PP 58/2023", "PP-58-2023")]
 SOURCE_LABEL = {
     "UU-7-2021": "UU 7/2021 (HPP)",
     "UU-36-2008": "UU 36/2008",
@@ -288,6 +302,8 @@ SOURCE_LABEL = {
     "PP-20-2026": "PP 20/2026",
     "PP-55-2022": "PP 55/2022",
     "PMK-168-2023": "PMK 168/2023",
+    "UU-42-2009": "UU 42/2009",
+    "PMK-197-2013": "PMK 197/PMK.03/2013",
 }
 
 
@@ -344,6 +360,10 @@ def build_corpus() -> list[dict]:
             text = omnibus_segment(text, segment)
         # bab is left empty: amending laws don't carry the base law's BAB; filled in during verification
         units.append(_unit(regulation, pasal, "", extract_amended(text, pasal), SOURCE_LABEL[stem]))
+    for regulation, stem in BASE:
+        found = split_pasal(_doc(stem))
+        gap_notes(found)
+        units += [{**_unit(regulation, u["pasal"], u["bab"], u["text"], regulation), "notes": u.get("notes", "")} for u in found]
     return units
 
 
