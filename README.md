@@ -105,7 +105,7 @@ flowchart LR
   from before the fix and were not rerun.
 - **RAGAS faithfulness only scores answered questions**, so a config that abstains more can score higher.
   It is 0.90-1.00 on test for every config.
-- **Corpus scope.** Five regulations, PMK 168/2023 without its TER tables. Most real questions fall outside
+- **Corpus scope.** Five regulations, no TER rate tables (they are in PP 58/2023). Most real questions fall outside
   it. The experiments ran on 109 pasal: PP 55 Pasal 27 was merged into Pasal 26 by an OCR heading error
   and was split out after the test run. It is not gold for any question. OCR errors in 17 unverified pasal
   (dan/atau, O in numbers, o/o for %) were also fixed after the test run.
@@ -153,7 +153,7 @@ line up with the article text, which breaks per-pasal chunking. The dataset is s
 |---|---|
 | PP 55/2022 | consolidated with PP 20/2026 (Pasal 20A inserted, 56-58 replaced, 59 deleted) |
 | PP 20/2026 Pasal II | transitional rule, kept as its own unit |
-| PMK 168/2023 | batang tubuh only, lampiran (TER tables) not included |
+| PMK 168/2023 | batang tubuh only; the lampiran (forms and worked examples) is not included, and the TER rate tables are in PP 58/2023, not in the corpus |
 | UU PPh Pasal 4, 7, 14, 17, 21, 25 | latest amended text (UU 36/2008, UU 7/2021) |
 | UU KUP Pasal 2, 3, 7, 9, 28 | latest amended text (UU 28/2007, UU 7/2021, Perppu 2/2022) |
 
