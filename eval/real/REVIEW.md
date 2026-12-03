@@ -146,3 +146,5 @@ Gold answer semua: "Tidak ada di korpus."
 - **r036** Saudara saya kerja untuk perusahaan Singapura dengan kontrak 2 tahun, sering bolak-balik Singapura, Malaysia, Thailand, di tiap negara kurang dari 183 hari. Dia jadi wajib pajak negara mana?
 - **r039** Orang pribadi menjual 20 gram dari 100 gram emas miliknya ke orang pribadi lain. Ada PPh Pasal 22-nya? Pembelinya bisa bikin bukti potong?
 - **r040** Untuk konsultan pajak pakai KLU yang mana, 69200 (jasa akuntansi, pembukuan, konsultasi pajak) atau 85495 (bimbingan belajar dan konseling swasta, yang juga menyebut konsultan pajak)?
+
+All 40 approved by the author on 2026-12-03 and added to `eval/questions.jsonl`.

@@ -69,7 +69,8 @@ being marked verified.
 ```
 
 - `type`: `factual`, `multi-pasal` (2+ different pasal), `calculation`, `unanswerable` (~15%, answer not in the corpus, no citations)
-- `source`: who wrote the first draft (`user` or `claude`); every question is reviewed by hand
+- `source`: who wrote the first draft (`user` or `claude`), or `real` for questions taken from a public tax forum
+  by a fixed protocol ([eval/real/PROTOCOL.md](eval/real/PROTOCOL.md), all test); every question is reviewed by hand
 - `ayat` is optional. Citation metrics are reported per pasal (primary) and per ayat where the gold has one (secondary)
 - [eval/drafts/claude.jsonl](eval/drafts/claude.jsonl) holds candidates drafted by Claude from verified pasal only;
   approved ones are moved into `questions.jsonl` by hand
