@@ -99,8 +99,10 @@ flowchart LR
   to Ortax before any question was read. While reading, two rules were added: company-side questions were
   excluded, and questions about which SPT form field to fill were treated like app questions. For two posts a
   forum reply was seen by accident. All of this is logged in [eval/real/log.md](eval/real/log.md).
-- **Calculator bug.** In r011, `pasal_calc` called the PTKP calculator and then returned an empty answer.
-  It is scored as wrong and was not fixed, because the test run is final.
+- **Calculator bug in the test run.** The calculator allowed one round only. In r011 the model asked for PTKP
+  and then for the Pasal 17 tax on the result, and the second request came back as an empty answer, scored
+  wrong. Fixed after the test run (up to 3 rounds; r011 now gives Rp53.250.000). The test numbers above are
+  from before the fix and were not rerun.
 - **RAGAS faithfulness only scores answered questions**, so a config that abstains more can score higher.
   It is 0.90-1.00 on test for every config.
 - **Corpus scope.** Five regulations, PMK 168/2023 without its TER tables. Most real questions fall outside

@@ -222,7 +222,11 @@ seeing these numbers.
   the gold, and the judge marked it wrong. r032's gold ("no longer final") is incomplete: PP 55 Pasal 61
   keeps the 0,5% until the end of the year the limit is passed. Real-question accuracy is a lower bound.
 - **Calculator bug**: in r011 `pasal_calc` called `ptkp` and then returned an empty answer without
-  abstaining. It is scored wrong and left unfixed, since the test run is final.
+  abstaining. Cause: one calculator round only, and the model's second request (`pph_pasal17` on the PKP)
+  was parsed as the final answer. It is scored wrong in these results. Fixed after the test run: up to 3
+  rounds (`CALC_ROUNDS`), and a model still asking for the calculator after that abstains instead of
+  returning nothing. Run alone after the fix, r011 answers Rp53.250.000 with two calls. The test split was
+  not rerun.
 - **Faithfulness** is 0.90-1.00 everywhere; it only scores answered questions, so it rewards abstaining.
 
 ## API and UI (M6)
