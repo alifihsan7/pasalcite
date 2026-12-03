@@ -189,6 +189,42 @@ before the test run (`results/*_dev.*`, 2026-12-03). The numbers in the sections
   for a single question on this model.
 - Nothing was tuned on these numbers. The test run uses this corpus and these configs as they are.
 
+## Test results (final run, 2026-12-03)
+
+Run once on 59 test questions: 19 drafted by Claude (16 answerable, 3 unanswerable) and 40 real forum
+questions (13 answerable, 27 unanswerable). Tables: `results/{retrieval,generation,ragas}_test.md`, split by
+source in `results/by_source_test.md` (`python -m pasalcite.by_source test`). Nothing was changed after
+seeing these numbers.
+
+| | answer_acc claude | answer_acc real | abstain_acc real | false_abstain real | invalid_cite real |
+|---|---|---|---|---|---|
+| no_retrieval | 0.88 | 0.77 | 0.52 | 0.23 | 0.48 |
+| fixed_dense | 0.63 | 0.23 | 0.93 | 0.54 | 0 |
+| pasal_dense | 0.94 | 0.46 | 0.93 | 0.31 | 0 |
+| pasal_breadcrumb | 0.88 | 0.31 | 0.89 | 0.38 | 0 |
+| pasal_hybrid | 0.88 | 0.38 | 0.96 | 0.46 | 0 |
+| pasal_calc | 0.88 | 0.23 | 0.89 | 0.38 | 0 |
+
+- **Pasal beats fixed chunks** on both sources (answer_acc 0.94 vs 0.63 and 0.46 vs 0.23), the one dev
+  finding that held.
+- **Breadcrumb, hybrid and the calculator did not hold up.** On Claude's test questions they tie with plain
+  pasal_dense or lose 1 question; on real questions pasal_dense is best. The dev ranking (breadcrumb first)
+  came from 17 questions.
+- **Real questions are much harder.** They are long and colloquial, and retrieval recall@5 falls from
+  0.84-0.88 to 0.45-0.59. When the gold pasal is missing the system abstains, as designed: false_abstain
+  0.31-0.54 on real questions.
+- **no_retrieval answers more real questions (0.77) but cannot be trusted**: it answers 48% of the real
+  unanswerable questions instead of abstaining, and its invalid_cite on real questions is 0.48 (cited
+  pasal_id that are not in the corpus).
+  Retrieval trades coverage for answers that stay inside the corpus.
+- **Gold answers on real questions are partly too narrow.** Gold could only use verified pasal. In r032 and
+  r037 the system answered from unverified pasal (PP 55 Pasal 61 and Pasal 9) that are more specific than
+  the gold, and the judge marked it wrong. r032's gold ("no longer final") is incomplete: PP 55 Pasal 61
+  keeps the 0,5% until the end of the year the limit is passed. Real-question accuracy is a lower bound.
+- **Calculator bug**: in r011 `pasal_calc` called `ptkp` and then returned an empty answer without
+  abstaining. It is scored wrong and left unfixed, since the test run is final.
+- **Faithfulness** is 0.90-1.00 everywhere; it only scores answered questions, so it rewards abstaining.
+
 ## API and UI (M6)
 
 - **Config served**: `pasal_calc`, the best on dev. It is an env var, so the API can serve any experiment.
