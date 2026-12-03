@@ -17,6 +17,7 @@ defaults:
     model: cx/gpt-6.1-sol        # served through 9router (ChatGPT subscription), chosen by the author
     temperature: 0.0
     judge_model: cx/gpt-6.1-sol  # grades answers against gold_answer
+    calculator: false            # M5: LLM picks a calculation, code does the arithmetic
 
 # Each experiment only lists what differs from defaults.
 experiments:
@@ -25,3 +26,4 @@ experiments:
   pasal_dense:      {}
   pasal_breadcrumb: { chunking: { breadcrumb: true } }
   pasal_hybrid:     { chunking: { breadcrumb: true }, retrieval: { mode: hybrid } }
+  pasal_calc:       { chunking: { breadcrumb: true }, llm: { calculator: true } }

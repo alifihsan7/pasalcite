@@ -31,3 +31,16 @@ def test_score_citations_and_abstention():
     assert (s["cite_p"], s["cite_r"], s["ayat_r"], s["invalid_cite"]) == (0.5, 0.5, 1.0, 1.0)
     s = score(q("unanswerable", ()), {"citations": [], "abstain": True, "parse_error": False}, {"A:1"})
     assert s["abstain_ok"] == 1.0 and s["invalid_cite"] == 0.0
+
+
+def test_calculator_round_trip(monkeypatch):
+    from pasalcite import generate
+    from pasalcite.config import load_experiment
+
+    replies = iter(['{"calls": [{"name": "ptkp", "args": {"kawin": true}}]}',
+                    '{"answer": "Rp58.500.000", "citations": [{"pasal_id": "UU-PPh:7", "ayat": "1"}], "abstain": false}'])
+    seen = []
+    monkeypatch.setattr(generate, "chat", lambda msgs, *a: seen.append(msgs) or next(replies))
+    out = generate.answer("PTKP kawin?", load_experiment("pasal_calc"), [Chunk(0, "teks", ["UU-PPh:7"], "UU-PPh")])
+    assert out["answer"] == "Rp58.500.000" and out["calls"][0]["result"] == 58_500_000
+    assert "Hasil: Rp58.500.000" in seen[1][-1]["content"]

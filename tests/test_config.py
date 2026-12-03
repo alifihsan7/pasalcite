@@ -6,7 +6,7 @@ from pasalcite.config import list_experiments, load_experiment
 
 def test_all_experiments_in_repo_config_load():
     names = list_experiments()
-    assert names == ["no_retrieval", "fixed_dense", "pasal_dense", "pasal_breadcrumb", "pasal_hybrid"]
+    assert names == ["no_retrieval", "fixed_dense", "pasal_dense", "pasal_breadcrumb", "pasal_hybrid", "pasal_calc"]
     for name in names:
         assert load_experiment(name).name == name
 

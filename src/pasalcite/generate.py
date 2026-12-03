@@ -7,6 +7,7 @@ Citations must use the pasal_id labels shown in the context, so they can be scor
 import json
 import re
 
+from pasalcite import calculator
 from pasalcite.config import Experiment
 from pasalcite.llm import chat
 from pasalcite.retrieval import Chunk
@@ -33,15 +34,35 @@ Tulis pasal_id dengan format: {ID_FORMAT}.
 {RULES}"""
 
 
+CALC_RULES = "KALKULATOR yang tersedia:\n" + "\n".join(f"- {d}" for _, d in calculator.CALCULATORS.values()) + """
+Kalau pertanyaan butuh hitungan yang bisa dikerjakan KALKULATOR, balas dulu HANYA
+{"calls": [{"name": "ptkp", "args": {"kawin": true, "tanggungan": 1}}]}
+lalu tunggu HASIL KALKULATOR. Angka hasil hitungan di answer harus diambil dari HASIL KALKULATOR, jangan
+menghitung sendiri. pasal_id pada "dasar" kalkulator boleh dikutip di citations."""
+
+CALC_FOLLOWUP = "HASIL KALKULATOR:\n{results}\n\nSekarang tulis jawaban akhir dalam format JSON jawaban di atas."
+
+
 def context_block(chunks: list[Chunk]) -> str:
     return "\n\n".join(f"[Sumber: {', '.join(c.pasal_ids)}]\n{c.text}" for c in chunks)
 
 
-def messages(question: str, chunks: list[Chunk] | None) -> list[dict]:
+def messages(question: str, chunks: list[Chunk] | None, with_calculator: bool = False) -> list[dict]:
+    calc = f"\n{CALC_RULES}" if with_calculator else ""
     if chunks is None:
-        return [{"role": "system", "content": SYSTEM_NO_RETRIEVAL}, {"role": "user", "content": question}]
+        return [{"role": "system", "content": SYSTEM_NO_RETRIEVAL + calc}, {"role": "user", "content": question}]
     user = f"KONTEKS:\n{context_block(chunks)}\n\nPERTANYAAN: {question}"
-    return [{"role": "system", "content": SYSTEM_RAG}, {"role": "user", "content": user}]
+    return [{"role": "system", "content": SYSTEM_RAG + calc}, {"role": "user", "content": user}]
+
+
+def requested_calls(raw: str) -> list[dict]:
+    """The {"calls": [...]} request of the first turn, or [] when the model answered directly."""
+    match = re.search(r"\{.*\}", raw, re.S)
+    try:
+        calls = json.loads(match.group(0) if match else raw).get("calls")
+    except (json.JSONDecodeError, AttributeError):
+        return []
+    return [c for c in calls if isinstance(c, dict)][:4] if isinstance(calls, list) else []
 
 
 def parse(raw: str) -> dict:
@@ -63,7 +84,16 @@ def parse(raw: str) -> dict:
 
 def answer(question: str, exp: Experiment, chunks: list[Chunk] | None) -> dict:
     """chunks=None means no retrieval (the model answers from what it knows)."""
-    raw = chat(messages(question, chunks), exp.llm.model, exp.llm.temperature)
+    msgs = messages(question, chunks, exp.llm.calculator)
+    raw = chat(msgs, exp.llm.model, exp.llm.temperature)
+    calls = []
+    if exp.llm.calculator and (requested := requested_calls(raw)):
+        # one round: the model asks, code computes, the model writes the answer from the result
+        calls = [calculator.run(str(c.get("name")), c.get("args") or {}) for c in requested]
+        results = "\n\n".join(calculator.render(c) for c in calls)
+        msgs += [{"role": "assistant", "content": raw}, {"role": "user", "content": CALC_FOLLOWUP.format(results=results)}]
+        raw = chat(msgs, exp.llm.model, exp.llm.temperature)
     out = parse(raw)
     out["context"] = [c.pasal_ids for c in chunks] if chunks else []
+    out["calls"] = calls
     return out

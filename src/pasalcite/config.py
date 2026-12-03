@@ -33,6 +33,7 @@ class LLM(_Strict):
     model: str | None = None
     temperature: float = 0.0
     judge_model: str | None = None
+    calculator: bool = False
 
 
 class Experiment(_Strict):

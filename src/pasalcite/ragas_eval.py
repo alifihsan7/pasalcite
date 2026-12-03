@@ -14,6 +14,7 @@ import math
 import sys
 from statistics import mean
 
+from pasalcite.calculator import render
 from pasalcite.config import load_experiment
 from pasalcite.data import ROOT
 from pasalcite.evalset import load_questions
@@ -60,8 +61,10 @@ def main(split: str) -> None:
             continue
         model = exp.embedding.model
         retriever = Retriever(exp, build_chunks(exp, rows), embedders.setdefault(model, Embedder(model)))
+        # calculator results are part of what the model saw, so they count as context too
         items = [{"id": p["id"], "question": questions[p["id"]].question, "answer": p["answer"],
-                  "contexts": [c.text for c in retriever.search(questions[p["id"]].question)]}
+                  "contexts": [c.text for c in retriever.search(questions[p["id"]].question)]
+                  + [render(c) for c in p.get("calls", [])]}
                  for p in res["per_question"] if not p["abstain"] and p["answer"]]
         scores = asyncio.run(score_all(make_metric(exp.llm.judge_model), items))
         valid = [s for s in scores if not math.isnan(s)]
