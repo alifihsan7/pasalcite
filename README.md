@@ -1,7 +1,5 @@
 # PasalCite
 
-[![test](https://github.com/alifihsan7/pasalcite/actions/workflows/test.yml/badge.svg)](https://github.com/alifihsan7/pasalcite/actions/workflows/test.yml)
-
 RAG for Indonesian tax questions from freelancers and UMKM that cites the exact pasal behind every answer,
 and declines when the regulations it holds do not answer the question.
 
