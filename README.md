@@ -73,5 +73,7 @@ being marked verified.
 - `ayat` is optional. Citation metrics are reported per pasal (primary) and per ayat where the gold has one (secondary)
 - [eval/drafts/claude.jsonl](eval/drafts/claude.jsonl) holds candidates drafted by Claude from verified pasal only;
   approved ones are moved into `questions.jsonl` by hand
+- [eval/GUIDE.md](eval/GUIDE.md) is the guide for writing test questions (in Indonesian); `make eval-check`
+  warns when a new question is close to a dev question
 - `make eval-split` assigns `split` to new questions (about 20 dev, stratified by type) and never moves an existing one;
   `make eval-check` validates without writing
