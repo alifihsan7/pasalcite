@@ -44,3 +44,25 @@ def test_calculator_round_trip(monkeypatch):
     out = generate.answer("PTKP kawin?", load_experiment("pasal_calc"), [Chunk(0, "teks", ["UU-PPh:7"], "UU-PPh")])
     assert out["answer"] == "Rp58.500.000" and out["calls"][0]["result"] == 58_500_000
     assert "Hasil: Rp58.500.000" in seen[1][-1]["content"]
+
+
+def test_calculator_calls_can_chain(monkeypatch):
+    # r011 on test: PTKP first, then Pasal 17 on the PKP computed from it
+    from pasalcite import generate
+    from pasalcite.config import load_experiment
+
+    replies = iter(['{"calls": [{"name": "ptkp", "args": {"kawin": true, "tanggungan": 1}}]}',
+                    '{"calls": [{"name": "pph_pasal17", "args": {"pkp": 337000000, "wajib_pajak": "orang_pribadi"}}]}',
+                    '{"answer": "Rp53.250.000", "citations": [], "abstain": false}'])
+    monkeypatch.setattr(generate, "chat", lambda msgs, *a: next(replies))
+    out = generate.answer("hitung", load_experiment("pasal_calc"), [Chunk(0, "teks", ["UU-PPh:17"], "UU-PPh")])
+    assert out["answer"] == "Rp53.250.000" and [c["result"] for c in out["calls"]] == [63_000_000, 53_250_000]
+
+
+def test_calculator_that_never_answers_abstains(monkeypatch):
+    from pasalcite import generate
+    from pasalcite.config import load_experiment
+
+    monkeypatch.setattr(generate, "chat", lambda msgs, *a: '{"calls": [{"name": "ptkp", "args": {}}]}')
+    out = generate.answer("hitung", load_experiment("pasal_calc"), [Chunk(0, "teks", ["UU-PPh:7"], "UU-PPh")])
+    assert out["abstain"] and out["answer"] and len(out["calls"]) == generate.CALC_ROUNDS

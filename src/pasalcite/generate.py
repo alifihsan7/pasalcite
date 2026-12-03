@@ -41,6 +41,8 @@ lalu tunggu HASIL KALKULATOR. Angka hasil hitungan di answer harus diambil dari 
 menghitung sendiri. pasal_id pada "dasar" kalkulator boleh dikutip di citations."""
 
 CALC_FOLLOWUP = "HASIL KALKULATOR:\n{results}\n\nSekarang tulis jawaban akhir dalam format JSON jawaban di atas."
+CALC_ROUNDS = 3  # chained calculations (PTKP, then Pasal 17 on the PKP) need more than one round
+CALC_GAVE_UP = "Hitungannya tidak selesai dalam batas langkah kalkulator, jadi sistem tidak memberi jawaban."
 
 
 def context_block(chunks: list[Chunk]) -> str:
@@ -87,13 +89,19 @@ def answer(question: str, exp: Experiment, chunks: list[Chunk] | None) -> dict:
     msgs = messages(question, chunks, exp.llm.calculator)
     raw = chat(msgs, exp.llm.model, exp.llm.temperature)
     calls = []
-    if exp.llm.calculator and (requested := requested_calls(raw)):
-        # one round: the model asks, code computes, the model writes the answer from the result
-        calls = [calculator.run(str(c.get("name")), c.get("args") or {}) for c in requested]
-        results = "\n\n".join(calculator.render(c) for c in calls)
+    # the model asks, code computes, the model answers or asks again (e.g. PTKP first, then Pasal 17 on the PKP)
+    for _ in range(CALC_ROUNDS if exp.llm.calculator else 0):
+        if not (requested := requested_calls(raw)):
+            break
+        round_calls = [calculator.run(str(c.get("name")), c.get("args") or {}) for c in requested]
+        calls += round_calls
+        results = "\n\n".join(calculator.render(c) for c in round_calls)
         msgs += [{"role": "assistant", "content": raw}, {"role": "user", "content": CALC_FOLLOWUP.format(results=results)}]
         raw = chat(msgs, exp.llm.model, exp.llm.temperature)
-    out = parse(raw)
+    if exp.llm.calculator and requested_calls(raw):
+        out = {"answer": CALC_GAVE_UP, "citations": [], "abstain": True, "parse_error": False}
+    else:
+        out = parse(raw)
     out["context"] = [c.pasal_ids for c in chunks] if chunks else []
     out["calls"] = calls
     return out
