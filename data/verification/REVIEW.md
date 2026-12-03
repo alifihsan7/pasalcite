@@ -1,253 +1,112 @@
-# Usulan koreksi OCR (dicek Claude terhadap scan resmi, belum direview)
+# Usulan verifikasi batch 2 (dicek Claude terhadap sumber resmi, belum direview)
 
-Setiap pasal: halaman scan yang dicek, alasan, lalu diff per kata (`[-lama-]` `{+baru+}`).
+Batch 1 (10 pasal) sudah di-approve; isinya ada di git history file ini.
+
+Sumber berlaku: UU HPP mengubah UU PPh Pasal 4, 6, 7, 9, 11, 11A, 17, 18, 32A, 32C; Perppu 2/2022 mengubah
+UU PPh Pasal 2 dan 26 serta UU KUP Pasal 9, 11, 15, 17B, 19, 27B. Jadi PPh 4 dari HPP, PPh 14/21/25 dari
+UU 36/2008, dan KUP 3/7/28 dari UU 28/2007 adalah teks terakhir.
+
+Setiap pasal: sumber yang dicek, alasan, lalu diff per kata (`[-lama-]` `{+baru+}`).
 Kalau setuju, bilang pasal mana yang di-approve; baru setelah itu `verified=true` diisi.
 
-## PP-55-2022:56
-Dicek: PP 20/2026 hlm. 3-4
+## UU-PPh:4
+Dicek: UU 7/2021 (HPP) hlm. 35-45, scan
 
-- OCR: linal/Iinal -> final, (l) -> (1), O,5% -> 0,5%, pekeq'aan -> pekerjaan, penymF -> penyanyi, inJluener -> influencer
-- hapus sisa nomor halaman '2 3' dan '4' di tengah huruf b-c
-- huruf c kehilangan kata 'penghasilan' di awal
-- huruf d ayat (4): kata 'penceramah' hilang dari OCR (ada di scan)
-- huruf a dan h dipisah ke baris sendiri
+- struktur: ~40 penanda hilang atau nyasar; dipulihkan: ayat (1) huruf d, e, f, h; ayat (3) huruf d, e, f, l-p; ayat (3) huruf f angka 2-8 dan butir a), b), c) di dalamnya; (1d) ke baris sendiri
+- hapus sisa nomor halaman/catchword: 'e f', '_4t_', '3 4', '5 6', '7 8'
+- OCR: pufl -> pun, persekutllan -> persekutuan, 3oo/o -> 30%, saharn -> saham, pisangan -> pasangan, rnenengah -> menengah, danf atau -> dan/atau, (ld) -> (1d), 'Penghindaran pajak' -> 'Penghindaran Pajak'
+- kalimat penutup ayat (2) ('yang diatur dalam ...') dan ayat (3) huruf a ('sepanjang ...') dipisah ke baris sendiri, sesuai scan
+- isi kata lainnya sudah sama dengan scan; ayat (3) berakhir di huruf p
 
 ```diff
-(1) Atas penghasilan dari usaha yang diterima atau diperoleh Wajib Pajak dalam negeri yang memiliki peredaran bruto tertentu, dikenai Pajak Penghasilan yang bersifat [-linal.-]{+final.+} 
-(2) Tarif Pajak Penghasilan yang bersifat final sebagaimana dimaksud pada ayat [-(l)-]{+(1)+}  sebesar [-O,5%-]{+0,5%+}  (nol koma lima persen).
-(3) Tidak termasuk penghasilan dari usaha yang dikenai Pajak Penghasilan yang bersifat [-linal-]{+final+}  sebagaimana dimaksud pada ayat (1) sebagai berikut:
-a. penghasilan yang diterima atau diperoleh Wajib Pajak orang pribadi dari jasa sehubungan dengan pekerjaan bebas;
-b. penghasilan yang diterima atau diperoleh di luar negeri yang pajaknya terutang atau telah dibayar di luar negeri;[-2 3-] 
-c.{+penghasilan+}  yang telah dikenai Pajak [-4-] Penghasilan yang bersifat [-Iinal-]{+final+}  dengan ketentuan peraturan perundang-undangan perpajakan tersendiri; dan
-d. penghasilan yang dikecualikan sebagai objek pajak.
-(4) Jasa sehubungan dengan [-pekeq'aan-]{+pekerjaan+}  bebas sebagaimana dimaksud pada ayat (3) huruf a meliputi:[-a,-]{+a.+}  tenaga ahli yang melakukan pekerjaan bebas, yang terdiri dari pengacara, akuntan, arsitek, dokter, konsultan, notaris, pejabat pembuat akta tanah, penilai, aktuaris, dan tenaga ahli sejenis lainnya;
-b. pemain musik, pembawa acara, [-penymF,-]{+penyanyi,+}  pelawak, bintang film, bintang sinetron, bintang iklan, sutradara, kru film, foto model, peragawan/peragawati, pemain drama, penari, pemahat, pelukis, pembuat/pencipta konten pada media yang dibagikan secara daring [-(inJluener-]{+(influencer+}  atau pemengaruh, selebgram, bloger, vloger, dan sejenis lainnya), dan seniman lainnya;
-c. olahragawan;
-d. penasihat, pengajar, pelatih,{+penceramah,+}  penyuluh, moderator, dan profesi sejenis lainnya;
-e. pengarang, peneliti, penerjemah, dan profesi sejenis lainnya;
-f. agen iklan;
-g. pengawas atau pengelola proyek;[-h,-]{+h.+}  perantara atau orang yang menemukan pelanggan;
-i. petugas penjaja barang dagangan;
-j. agen asuransi; dan
-k. distributor perusahaan pemasaran berjenjang atau penjualan langsung dan kegiatan sejenis lainnya.
+(1) Yang menjadi objek pajak adalah penghasilan, yaitu setiap tambahan kemampuan ekonomis yang diterima atau diperoleh Wajib Pajak, baik yang berasal dari Indonesia maupun dari luar Indonesia, yang dapat dipakai untuk konsumsi atau untuk menambah kekayaan Wajib Pajak yang bersangkutan, dengan nama dan dalam bentuk apa [-pufl,-]{+pun,+}  termasuk:
+a. penggantian atau imbalan berkenaan dengan pekerjaan atau jasa yang diterima atau diperoleh termasuk gaji, upah, tunjangan, honorarium, komisi, bonus, gratifikasi, uang pensiun, atau imbalan dalam bentuk lainnya termasuk natura dan/atau kenikmatan, kecuali ditentukan lain dalam Undang-Undang ini;
+b. hadiah dari undian atau pekerjaan atau kegiatan, dan penghargaan;
+c. laba usaha;{+d.+}  keuntungan karena penjualan atau karena pengalihan harta termasuk:
+1. keuntungan karena pengalihan harta kepada perseroan, persekutuan, dan badan lainnya sebagai pengganti saham atau penyertaan modal;
+2. keuntungan karena pengalihan harta kepada pemegang saham, sekutu, atau anggota yang diperoleh perseroan, [-persekutllan,-]{+persekutuan,+}  dan badan lainnya;
+3. keuntungan karena likuidasi, penggabungan, peleburan, pemekaran, pemecahan, pengambilalihan usaha, atau reorganisasi dengan nama dan dalam bentuk apa pun;
+4. keuntungan karena pengalihan harta berupa hibah, bantuan, atau sumbangan, kecuali yang diberikan kepada keluarga sedarah dalam garis keturunan lurus satu derajat dan badan keagamaan, badan pendidikan, badan sosial termasuk yayasan, koperasi, atau orang pribadi yang menjalankan usaha mikro dan kecil, sepanjang tidak ada hubungan dengan usaha, pekerjaan, kepemilikan, atau penguasaan di antara pihak-pihak yang bersangkutan; dan
+5. keuntungan karena penjualan atau pengalihan sebagian atau seluruh hak penambangan, tanda turut serta dalam pembiayaan, atau permodalan dalam perusahaan pertambangan;{+e.+}  penerimaan kembali pembayaran pajak yang telah dibebankan sebagai biaya dan pembayaran tambahan pengembalian pajak;{+f.+}  bunga termasuk premium, diskonto, dan imbalan karena jaminan pengembalian utang;[-e f-] 
+g. dividen dengan nama dan dalam bentuk apapun, termasuk dividen dari perusahaan asuransi kepada pemegang polis;[-h-]{+h.+}  royalti atau imbalan atas penggunaan hak;
+i. sewa dan penghasilan lain sehubungan dengan penggunaan harta;
+j. penerimaan atau perolehan pembayaran berkala;
+k. keuntungan karena pembebasan utang, kecuali sampai dengan jumlah tertentu yang ditetapkan dengan Peraturan Pemerintah;
+l. keuntungan selisih kurs mata uang asing;
+m. selisih lebih karena penilaian kembali aktiva;
+n. premi asuransi;
+o. iuran yang diterima atau diperoleh perkumpulan dari anggotanya yang terdiri dari Wajib Pajak yang menjalankan usaha atau pekerjaan bebas;
+p. tambahan kekayaan neto yang berasal dari penghasilan yang belum dikenakan pajak;
+q. penghasilan dari usaha berbasis syariah;
+r. imbalan bunga sebagaimana dimaksud dalam Undang-Undang yang mengatur mengenai ketentuan umum dan tata cara perpajakan; dan
+s. surplus Bank Indonesia.
+(1a) Dikecualikan dari ketentuan sebagaimana dimaksud pada ayat (1), warga negara asing yang telah menjadi subjek pajak dalam negeri dikenai Pajak Penghasilan hanya atas penghasilan yang diterima atau diperoleh dari Indonesia dengan ketentuan:
+a. memiliki keahlian tertentu sesuai dengan ketentuan peraturan perundang-undangan; dan
+b. berlaku selama 4 (empat) tahun pajak yang dihitung sejak menjadi subjek pajak dalam negeri.
+(1b) Termasuk dalam pengertian penghasilan yang diterima atau diperoleh dari Indonesia sebagaimana dimaksud pada ayat (1a) berupa penghasilan yang diterima atau diperoleh warga negara asing sehubungan dengan pekerjaan, jasa, atau kegiatan di Indonesia dengan nama dan dalam bentuk apapun yang dibayarkan di luar Indonesia.
+(1c) Ketentuan sebagaimana dimaksud pada ayat (1a) tidak berlaku terhadap warga negara asing yang memanfaatkan Persetujuan Penghindaran [-pajak-]{+Pajak+}  Berganda antara pemerintah Indonesia dan pemerintah negara mitra atau yurisdiksi mitra Persetujuan Penghindaran Pajak Berganda tempat warga negara asing memperoleh penghasilan dari luar Indonesia.[-(ld)-]{+(1d)+}  Dihapus.
+(2) Penghasilan di bawah ini dapat dikenai pajak bersifat final:
+a. penghasilan berupa bunga deposito dan tabungan lainnya, bunga obligasi dan surat utang negara, bunga atau diskonto surat berharga jangka pendek yang diperdagangkan di pasar uang, dan bunga simpanan yang dibayarkan oleh koperasi kepada anggota koperasi orang pribadi;
+b. penghasilan berupa hadiah undian;
+c. penghasilan dari transaksi saham dan sekuritas lainnya, transaksi derivatif yang diperdagangkan di bursa, dan transaksi penjualan saham atau pengalihan penyertaan modal pada perusahaan pasangannya yang diterima oleh perusahaan modal ventura;
+d. penghasilan dari transaksi pengalihan harta berupa tanah dan/atau bangunan, usaha jasa konstruksi, usaha real estat, dan persewaan tanah dan/atau bangunan; dan
+e. penghasilan tertentu lainnya, termasuk penghasilan dari usaha yang diterima atau diperoleh Wajib Pajak yang memiliki peredaran bruto tertentu,[--]{++} yang diatur dalam atau berdasarkan Peraturan Pemerintah.
+(3) Yang dikecualikan dari objek pajak adalah:
+a. 1. bantuan atau sumbangan, termasuk zakat, infak, dan sedekah yang diterima oleh badan amil zakat atau lembaga amil zakat yang dibentuk atau disahkan oleh pemerintah dan yang diterima oleh penerima zakat yang berhak atau sumbangan keagamaan yang sifatnya wajib bagi pemeluk agama yang diakui di Indonesia, yang diterima oleh lembaga keagamaan yang dibentuk atau disahkan oleh pemerintah dan yang diterima oleh penerima sumbangan yang berhak, yang ketentuannya diatur dengan atau berdasarkan Peraturan Pemerintah; dan
+2. harta hibahan yang diterima oleh keluarga sedarah dalam garis keturunan lurus satu derajat, badan keagamaan, badan pendidikan, badan sosial termasuk yayasan, koperasi, atau orang pribadi yang menjalankan usaha mikro dan kecil,[--]{++} sepanjang tidak ada hubungan dengan usaha, pekerjaan, kepemilikan, atau penguasaan di antara pihak-pihak yang bersangkutan;
+b. warisan;
+c. harta termasuk setoran tunai yang diterima oleh badan sebagaimana dimaksud dalam Pasal 2 ayat (1) huruf b sebagai pengganti saham atau sebagai pengganti penyertaan modal;{+d.+}  penggantian atau imbalan sehubungan dengan pekerjaan atau jasa yang diterima atau diperoleh dalam bentuk natura dan/atau kenikmatan, meliputi:
+1. makanan, bahan makanan, bahan minuman, [-danf atau-]{+dan/atau+}  minuman bagi seluruh pegawai;
+2. natura dan/atau kenikmatan yang disediakan di daerah tertentu;
+3. natura dan/atau kenikmatan yang harus disediakan oleh pemberi kerja dalam pelaksanaan pekerjaan;
+4. natura dan/atau kenikmatan yang bersumber atau dibiayai Anggaran Pendapatan dan Belanja Negara, Anggaran Pendapatan dan Belanja Daerah, dan/atau Anggaran Pendapatan dan Belanja Desa; atau
+5. natura dan/atau kenikmatan dengan jenis dan/atau batasan tertentu;{+e.+}  pembayaran dari perusahaan asuransi karena kecelakaan, sakit, atau karena meninggalnya orang yang tertanggung, dan pembayaran asuransi beasiswa;{+f.+}  dividen atau penghasilan lain dengan ketentuan sebagai berikut:
+1. dividen yang berasal dari dalam negeri yang diterima atau diperoleh Wajib Pajak:[--]{++} a) orang pribadi dalam negeri sepanjang dividen tersebut diinvestasikan di wilayah Negara Kesatuan Republik Indonesia dalam jangka waktu tertentu; dan/atau[--]{++} b) badan dalam negeri;[-e f. _4t_ 2-]{+2.+}  dividen yang berasal dari luar negeri dan penghasilan setelah pajak dari suatu bentuk usaha tetap di luar negeri yang diterima atau diperoleh Wajib Pajak badan dalam negeri atau Wajib Pajak orang pribadi dalam negeri, sepanjang diinvestasikan atau digunakan untuk mendukung kegiatan usaha lainnya di wilayah Negara Kesatuan Republik Indonesia dalam jangka waktu tertentu, dan memenuhi persyaratan berikut:[--]{++} a) dividen dan penghasilan setelah pajak yang diinvestasikan tersebut paling sedikit sebesar 30% (tiga puluh persen) dari laba setelah pajak; atau[--]{++} b) dividen yang berasal dari badan usaha di luar negeri yang sahamnya tidak diperdagangkan di bursa efek diinvestasikan di Indonesia sebelum Direktur Jenderal Pajak menerbitkan surat ketetapan pajak atas dividen tersebut sehubungan dengan penerapan Pasal 18 ayat (2) Undang-Undang ini;{+3.+}  dividen yang berasal dari luar negeri sebagaimana dimaksud pada angka 2 merupakan:[--]{++} a) dividen yang dibagikan berasal dari badan usaha di luar negeri yang sahamnya diperdagangkan di bursa efek; atau[--]{++} b) dividen yang dibagikan berasal dari badan usaha di luar negeri yang sahamnya tidak diperdagangkan di bursa efek sesuai dengan proporsi kepemilikan saham;[-3 4-]{+4.+}  dalam hal dividen sebagaimana dimaksud pada angka 3 huruf b) dan penghasilan setelah pajak dari suatu bentuk usaha tetap di luar negeri sebagaimana dimaksud pada angka 2 diinvestasikan di wilayah Negara Kesatuan Republik Indonesia kurang dari 30% (tiga puluh persen) dari jumlah laba setelah pajak sebagaimana dimaksud pada angka 2 huruf a) berlaku ketentuan:[--]{++} a) atas dividen dan penghasilan setelah pajak yang diinvestasikan tersebut, dikecualikan dari pengenaan Pajak Penghasilan;[--]{++} b) atas selisih dari [-3oo/o-]{+30%+}  (tiga puluh persen) laba setelah pajak dikurangi dengan dividen dan/atau penghasilan setelah pajak yang diinvestasikan sebagaimana dimaksud pada huruf a) dikenai Pajak Penghasilan; dan[--]{++} c) atas sisa laba setelah pajak dikurangi dengan dividen dan/atau penghasilan setelah pajak yang diinvestasikan sebagaimana dimaksud pada huruf a) serta atas selisih sebagaimana dimaksud pada huruf b), tidak dikenai Pajak Penghasilan;{+5.+}  dalam hal dividen sebagaimana dimaksud pada angka 3 huruf b dan penghasilan setelah pajak dari suatu bentuk usaha tetap di luar negeri sebagaimana dimaksud pada angka 2, diinvestasikan di wilayah Negara Kesatuan Republik Indonesia sebesar lebih dari 30% (tiga puluh persen) dari jumlah laba setelah pajak sebagaimana dimaksud pada angka 2 huruf a) berlaku ketentuan:[--]{++} a) atas dividen dan penghasilan setelah pajak yang diinvestasikan tersebut dikecualikan dari pengenaan Pajak Penghasilan; dan[-5 6-]{++} b) atas sisa laba setelah pajak dikurangi dengan dividen dan/atau penghasilan setelah pajak yang diinvestasikan sebagaimana dimaksud pada huruf a), tidak dikenai Pajak Penghasilan;{+6.+}  dalam hal dividen yang berasal dari badan usaha di luar negeri yang sahamnya tidak diperdagangkan di bursa efek diinvestasikan di Indonesia setelah Direktur Jenderal Pajak menerbitkan surat ketetapan pajak atas dividen tersebut sehubungan dengan penerapan Pasal 18 ayat (2) Undang-Undang ini, dividen dimaksud tidak dikecualikan dari pengenaan Pajak Penghasilan sebagaimana dimaksud pada angka 2;{+7.+}  pengenaan Pajak Penghasilan atas penghasilan dari luar negeri tidak melalui bentuk usaha tetap yang diterima atau diperoleh Wajib Pajak badan dalam negeri atau Wajib Pajak orang pribadi dalam negeri dikecualikan dari pengenaan Pajak Penghasilan dalam hal penghasilan tersebut diinvestasikan di wilayah Negara Kesatuan Republik Indonesia dalam jangka waktu tertentu dan memenuhi persyaratan berikut:[--]{++} a) penghasilan berasal dari usaha aktif di luar negeri; dan[--]{++} b) bukan penghasilan dari perusahaan yang dimiliki di luar negeri;{+8.+}  pajak atas penghasilan yang telah dibayar atau terutang di luar negeri atas penghasilan sebagaimana dimaksud pada angka 2 dan angka 7, berlaku ketentuan:[--]{++} a) tidak dapat diperhitungkan dengan Pajak Penghasilan yang terutang;[--]{++} b) tidak dapat dibebankan sebagai biaya atau pengurang penghasilan; dan/atau[--]{++} c) tidak dapat dimintakan pengembalian kelebihan pembayaran pajak;[-7 8-] 
+9. dalam hal Wajib Pajak tidak menginvestasikan penghasilan dalam jangka waktu tertentu sebagaimana dimaksud pada angka 2 dan angka 7, berlaku ketentuan:[--]{++} a) penghasilan dari luar negeri tersebut merupakan penghasilan pada tahun pajak diperoleh; dan[--]{++} b) Pajak atas penghasilan yang telah dibayar atau terutang di luar negeri atas penghasilan tersebut merupakan kredit pajak sebagaimana dimaksud dalam Pasal 24 Undang-Undang ini;
+10. dihapus;
+g. iuran yang diterima atau diperoleh dana pensiun yang pendiriannya telah disahkan Otoritas Jasa Keuangan, baik yang dibayar oleh pemberi kerja maupun pegawai;
+h. penghasilan dari modal yang ditanamkan oleh dana pensiun sebagaimana dimaksud pada huruf g, dalam bidang-bidang tertentu;
+i. bagian laba atau sisa hasil usaha yang diterima atau diperoleh anggota dari koperasi, perseroan komanditer yang modalnya tidak terbagi atas [-saharn-saham,-]{+saham-saham,+}  persekutuan, perkumpulan, firma, dan kongsi, termasuk pemegang unit penyertaan kontrak investasi kolektif;
+j. dihapus;
+k. penghasilan yang diterima atau diperoleh perusahaan modal ventura berupa bagian laba dari badan pasangan usaha yang didirikan dan menjalankan usaha atau kegiatan di Indonesia, dengan syarat badan [-pisangan-]{+pasangan+}  usaha tersebut:
+1. merupakan perusahaan mikro, kecil [-rnenengah,-]{+menengah,+}  atau yang menjalankan kegiatan dalam sektor-sektor usaha yang diatur dengan atau berdasarkan Peraturan Menteri Keuangan; dan
+2. sahamnya tidak diperdagangkan di bursa efek di Indonesia;{+l.+}  beasiswa yang memenuhi persyaratan tertentu;{+m.+}  sisa lebih yang diterima atau diperoleh badan atau lembaga nirlaba yang bergerak dalam bidang pendidikan dan/atau bidang penelitian dan pengembangan, yang telah terdaftar pada instansi yang membidanginya, yang ditanamkan kembali dalam bentuk sarana dan prasarana kegiatan pendidikan dan/atau penelitian dan pengembangan, dalam jangka waktu paling lama 4 (empat) tahun sejak diperolehnya sisa lebih tersebut;{+n.+}  bantuan atau santunan yang dibayarkan oleh Badan Penyelenggara Jaminan Sosial kepada Wajib Pajak tertentu;{+o.+}  dana setoran Biaya Penyelenggaraan Ibadah Haji (BPIH) dan/atau BPIH khusus, dan penghasilan dari pengembangan keuangan haji dalam bidang atau instrumen keuangan tertentu, diterima Badan Pengelola Keuangan Haji (BPKH); dan{+p.+}  sisa lebih yang diterima/diperoleh badan atau lembaga sosial dan/atau keagamaan yang terdaftar pada instansi yang membidanginya, yang ditanamkan kembali dalam bentuk sarana dan prasarana sosial dan keagamaan dalam jangka waktu paling lama 4 (empat) tahun sejak diperolehnya sisa lebih tersebut, atau ditempatkan sebagai dana abadi.
 ```
 
-## PP-55-2022:57
-Dicek: PP 20/2026 hlm. 5-6
+## UU-PPh:25
+Dicek: UU 36/2008 hlm. 33-34, teks digital
 
-- OCR angka: Rp4.80O.OOO.OO0,OO -> Rp4.800.000.000,00, 2OlO -> 2010, 4O -> 40, 2O2l -> 2021, (i)/(U/(l) -> (1), Iinal/linal -> final
-- kata hilang: 'Penghasilan' (a.2 dan c.1), 'Penghitungan' (c.2), 'Penyelenggaraan' (c.3), 'memperoleh' dan 'peredaran' (huruf e)
-- hapus sisa nomor halaman '5' di c.2; ayat (4) diakhiri titik, bukan koma
-- kalimat penutup ayat (1) ('yang menerima ...') dipisah dari huruf b
+- kata per kata sudah sama dengan PDF; satu perbaikan struktur: 'dibagi 12 (dua belas) ...' adalah penutup ayat (1), bukan bagian huruf b
 
 ```diff
-(1) Wajib Pajak dalam negeri yang memiliki peredaran bruto tertentu yang dikenai Pajak Penghasilan bersifat [-Iinal-]{+final+}  sebagaimana dimaksud dalam Pasal 56 ayat (1) merupakan:
-a. Wajib Pajak orang pribadi; dan
-b. Wajib Pajak badan berbentuk perseroan perorangan yang didirikan oleh 1 (satu) orang dan koperasi,[--]{++} yang menerima atau memperoleh penghasilan dengan peredaran bruto tidak melebihi [-Rp4.80O.OOO.OO0,OO-]{+Rp4.800.000.000,00+}  (empat miliar delapan ratus juta rupiah) dalam 1 (satu) Tahun Pajak.
-(2) Tidak termasuk Wajib Pajak sebagaimana dimaksud pada ayat [-(l)-]{+(1)+}  dalam hal:
-a. Wajib Pajak memilih untuk dikenai Pajak Penghasilan berdasarkan:
-1. tarif Pasal 17 ayat [-(i)-]{+(1)+}  huruf a Undang-Undang Pajak Penghasilan, untuk Wajib Pajak orang pribadi; atau
-2. tarif Pasal 17 ayat [-(U-]{+(1)+}  huruf b Undang-Undang Pajak{+Penghasilan+}  dengan mempertimbangkan Pasal 31E Undang-Undang Pajak Penghasilan, untuk Wajib Pajak badan;
-b. Wajib Pajak badan berbentuk perseroan perorangan sebagaimana dimaksud pada ayat (1) huruf b yang didirikan oleh Wajib Pajak orang pribadi yang memiliki keahlian khusus yang menyerahkan jasa yang sejenis dengan jasa sehubungan dengan pekerjaan bebas sebagaimana dimaksud dalam Pasal 56 ayat (4);
-c. Wajib Pajak badan sebagaimana dimaksud pada ayat (1) huruf b, yang memperoleh fasilitas Pajak Penghasilan berdasarkan:
-1. Pasal 31A Undang-Undang Pajak{+Penghasilan;+} 
-2. Peraturan Pemerintah Nomor 94 [-5-] Tahun [-2OlO-]{+2010+}  tentang{+Penghitungan+}  Penghasilan Kena Pajak dan Pelunasan Pajak Penghasilan dalam Tahun Berjalan beserta perubahan atau penggantinya; atau
-3. Pasal 75 dan Pasal 78 Peraturan Pemerintah Nomor [-4O-]{+40+}  Tahun [-2O2l-]{+2021+}  tentang{+Penyelenggaraan+}  Kawasan Ekonomi Khusus beserta perubahan atau penggantinya;
-d. Wajib Pajak bentuk usaha tetap;
-e. Wajib Pajak orang pribadi beserta seluruh Wajib Pajak badan berbentuk perseroan perorangan yang didirikan oleh Wajib Pajak orang pribadi yang bersangkutan, yang telah menerima atau {+memperoleh+} penghasilan dengan{+peredaran+}  bruto sebagaimana dimaksud pada ayat (1) secara keseluruhan jumlahnya melebihi [-Rp4. 80O. OOO. OOO,OO-]{+Rp4.800.000.000,00+}  (empat miliar delapan ratus juta rupiah) dalam 1 (satu) Tahun Pajak; dan
-f. Wajib Pajak badan berbentuk koperasi sebagaimana dimaksud pada ayat (1) huruf b yang telah melewati jangka waktu 4 (empat) Tahun Pajak sejak Tahun Pajak Wajib Pajak bersangkutan terdaftar.
-(3) Wajib Pajak sebagaimana dimaksud pada ayat (2) huruf a wajib menyampaikan pemberitahuan kepada Direktur Jenderal Pajak.
-(4) Wajib Pajak sebagaimana dimaksud pada ayat (2) huruf e dan huruf f serta ayat (3), untuk Tahun Pajak-Tahun Pajak berikutnya tidak dapat dikenai Pajak Penghasilan bersifat [-linal-]{+final+}  berdasarkan Peraturan Pemerintah [-ini,-]{+ini.+} 
-(5) Ketentuan mengenai tata cara pemberitahuan sebagaimana dimaksud pada ayat (3) diatur dalam Peraturan Menteri.
-```
-
-## PP-55-2022:58
-Dicek: PP 20/2026 hlm. 6-8
-
-- penanda ayat (2) hilang total dari OCR; isinya tergabung ke huruf b ayat (1)
-- kata hilang: 'menghendaki' (2 huruf a dan b), 'perpajakannya' (2 huruf b)
-- hapus catchword 'jumlah, . . a,' yang terulang di huruf a
-- OCR: (l) -> (1), I (satu) -> 1 (satu), tida} -> tidak, terLulis -> tertulis, perseroEul -> perseroan
-
-```diff
-(1) Besarnya peredaran bruto sebagaimana dimaksud dalam Pasal 57 ayat [-(l)-]{+(1)+}  merupakan:
-a.[-jumlah, . . a,-]  jumlah keseluruhan peredaran bruto atas penghasilan dari usaha dan jasa sehubungan dengan pekerjaan bebas dalam [-I-]{+1+}  (satu) tahun dari Tahun Pajak terakhir sebelum Tahun Pajak bersangkutan, baik yang dikenai Pajak Penghasilan yang [-tida}-]{+tidak+}  bersifat final maupun yang bersifat final, termasuk peredaran bruto yang diterima atau diperoleh di luar negeri; dan
-b. imbalan atau nilai pengganti berupa uang atau nilai uang yang diterima atau diperoleh dari usaha dan jasa sehubungan dengan pekerjaan bebas sebelum dikurangi potongan penjualan, potongan tunai, [-dan/ atau-]{+dan/atau+}  potongan sejenis.{+(2)+}  Dalam hal Wajib Pajak orang pribadi merupakan suami-istri yang:{+a.+}  [-a-]{+menghendaki+}  perjanjian pemisahan harta dan penghasilan secara [-terLulis;-]{+tertulis;+}  atau
-b. istrinya{+menghendaki+}  memilih untuk menjalankan hak dan kewajiban {+perpajakannya+} sendiri,[--]{++} sebagaimana dimaksud dalam Pasal 8 ayat (2) huruf b dan huruf c Undang-Undang Pajak Penghasilan, besarnya peredaran bruto sebagaimana dimaksud pada ayat [-(l)-]{+(1)+}  ditentukan berdasarkan penggabungan peredaran bruto dari suami dan istri.
-(3) Penentuan jumlah peredaran bruto sebagaimana dimaksud dalam Pasal 57 ayat (2) huruf e bagi suami-istri sebagaimana dimaksud pada ayat (2), ditentukan berdasarkan penggabungan peredaran bruto dari suami dan istri beserta seluruh Wajib Pajak badan berbentuk [-perseroEul-]{+perseroan+}  perorangan yang didirikan oleh suami dan istri.
-```
-
-## PP-20-2026:II
-Dicek: PP 20/2026 hlm. 8-10
-
-- struktur hilang: angka 1/2, huruf a-g, dan butir 1)-4) dipecah ke baris sendiri
-- huruf c, d, e kehilangan penandanya; teks huruf c sempat tertukar ('yaftgc, d.')
-- kata hilang: 'Penyesuaian' (huruf b), 'Penghasilan' (huruf c, e), 'mengetahuinya' dll. di kalimat penutup
-- hapus kalimat penutup 'Agar setiap orang ...' (bukan bagian Pasal II) dan sisa header 'Agar _ ll _'
-- OCR: P41ak -> Pajak, 2O24/2O25/2O22 -> 2024/2025/2022, 2l -> 2), Pajak2026 -> Pajak 2026, linal/frnal -> final, dll.
-
-```diff
-1. Pada saat Peraturan Pemerintah ini mulai berlaku:[-a,-]{+a.+}  Wajib Pajak yang berdasarkan ketentuan Peraturan Pemerintah Nomor 55 Tahun 2022 tentang Penyesuaian Pengaturan di Bidang Pajak Penghasilan yang jangka waktu tertentu pengenaan Pajak Penghasilan yang bersifat final berakhir pada:[--]{++} 1) Tahun [-P41ak-]{+Pajak+}  [-2O24-]{+2024+}  untuk Wajib Pajak orang pribadi, dapat dikenai Pajak Penghasilan yang bersifat [-fi nal-]{+final+}  berdasarkan Peraturan Pemerintah ini untuk Tahun Pajak [-2O25-]{+2025+}  dan Tahun Pajak 2026; atau[-2l-]{+2)+}  Tahun Pajak 2025 untuk Wajib Pajak orang pribadi dan Wajib Pajak badan berbentuk [-persero,rn-]{+perseroan+}  perorangan yang didirikan oleh 1 (satu) orang, dapat dikenai Pajak Penghasilan yang bersifat final berdasarkan Peraturan Pemerintah ini untuk Tahun [-Pajak2026,-]{+Pajak+}  {+2026,+} sepanjang Wajib Pajak yang bersangkutan memenuhi kriteria untuk dikenai Pajak Penghasilan yang bersifat final berdasarkan Peraturan Pemerintah Nomor 55 Tahun 2022 tentang Penyesuaian Pengaturan di Bidang Pajak Penghasilan;
-b. Wajib Pajak badan berbentuk koperasi yang terdaftar sebelum Peraturan Pemerintah ini berlaku dan berdasarkan ketentuan Peraturan Pemerintah Nomor 55 Tahun 2022 tentang {+Penyesuaian+} Pengaturan di Bidang Pajak Penghasilan [-yangjangka-]{+yang jangka+}  waktu tertentu pengenaan Pajak Penghasilan yang bersifat final berakhir pada Tahun [-Pajak2O24-]{+Pajak 2024+}  sampai dengan Tahun [-Pajak2O29,-]{+Pajak 2029,+}  dikenai Pajak Penghasilan yang bersifat final berdasarkan Peraturan Pemerintah ini untuk Tahun Pajak 2025 sampai dengan Tahun Pajak 2029 sepanjang Wajib Pajak yang bersangkutan memenuhi kriteria untuk dikenai Pajak Penghasilan yang bersifat final berdasarkan Peraturan Pemerintah Nomor 55 Tahun 2022 tentang Penyesuaian Pengaturan di Bidang Pajak Penghasilan;{+c.+}  surat keterangan dikenai Pajak [-yaftgc,-]{+Penghasilan+}  [-d.-]{+yang+}  bersifat final sebagaimana dimaksud dalam Pasal 63 bagi:[--]{++} 1) Wajib Pajak orang pribadi sebagaimana dimaksud dalam huruf a butir 1), dinyatakan tetap berlaku untuk Tahun Pajak [-2O25-]{+2025+}  dan Tahun Pajak 2026; atau[-2l-]{+2)+}  Wajib Pajak orang pribadi dan Wajib Pajak badan berbentuk perseroan perorangan yang didirikan oleh 1 (satu) orang sebagaimana [-dimalsud-]{+dimaksud+}  dalam huruf a butir 2), dinyatakan tetap berlaku untuk Tahun Pajak 2026,[--]{++} sampai dengan Wajib Pajak yang bersangkutan tidak memenuhi kriteria untuk dikenai Pajak Penghasilan yang bersifat final berdasarkan Peraturan Pemerintah ini;{+d.+}  surat keterangan dikenai Pajak Penghasilan yang bersifat final sebagaimana dimaksud dalam Pasal 63 [-bagr-]{+bagi+}  Wajib Pajak badan berbentuk koperasi sebagaimana dimaksud dalam huruf b, dinyatakan tetap berlaku sampai dengan Wajib Pajak yang bersangkutan tidak memenuhi kriteria untuk dikenai Pajak Penghasilan yang bersifat [-linal-]{+final+}  berdasarkan Peraturan Pemerintah Nomor 55 Tahun 2022 tentang Penyesuaian [-Penghasilan;-]{+Pengaturan+}  di Bidang Pajak [-2 e-]{+Penghasilan;
-e.+}  Wajib Pajak badan berbentuk:{+1)+}  [-U-]{+persekutuan+}  [-persekutuankomanditer; 2l-]{+komanditer;
-2)+}  firma;[--]{++} 3) perseroan terbatas selain perseroan perorangan yang didirikan oleh 1 (satu) [-or€rng;-]{+orang;+}  atau[--]{++} 4) badan usaha milik desa/badan usaha milik desa bersama,[--]{++} yang berdasarkan ketentuan Peraturan Pemerintah Nomor 55 Tahun 2022 tentang Penyesuaian Pengaturan di Bidang Pajak Penghasilan, jangka waktu tertentu pengenaan Pajak {+Penghasilan+} yang bersifat finalnya belum berakhir, dapat dikenai Pajak Penghasilan yang bersifat [-frnal-]{+final+}  sampai dengan jangka waktu tertentu tersebut [-beralhir,-]{+berakhir,+}  sepanjang Wajib Pajak memenuhi kriteria untuk dikenai Pajak Penghasilan yang bersifat final berdasarkan Peraturan Pemerintah Nomor 55 Tahun 2022 tentang Penyesuaian Pengaturan di Bidang Pajak Penghasilan;
-f. Wajib Pajak orang pribadi dan Wajib Pajak badan berbentuk perseroan [-p€rorangan-]{+perorangan+}  yang didirikan oleh 1 (satu) orang sebagaimana dimaksud dalam Pasal 57 ayat (2) huruf b dan huruf e yang dikenai Pajak Penghasilan yang bersifat final berdasarkan ketentuan Peraturan Pemerintah Nomor 55 Tahun 2022 [-tefiang-]{+tentang+}  Penyesuaian Pengaturan di Bidang Pajak Penghasilan, dapat dikenai Pajak Penghasilan yang bersifat [-linal-]{+final+}  berdasarkan Peraturan Pemerintah ini sampai dengan akhir Tahun [-Pajak2026;-]{+Pajak 2026;+} 
-g. semua peraturan perundang-undangan yang [-merupalan-]{+merupakan+}  peraturan pelaksanaan dari Peraturan Pemerintah Nomor 55 Tahun 2022 tentang Penyesuaian [-Penga.turan-]{+Pengaturan+}  di Bidang Pajak Penghasilan (Lembaran Negara Republik Indonesia [-Tahrun-]{+Tahun+}  [-2O22-]{+2022+}  Nomor 231, Tambahan Lembaran Negara Republik Indonesia Nomor 6836), dinyatakan masih tetap berlaku sepanjang tidak bertentangan dengan ketentuan dalam Peraturan Pemerintah [-ini,-]{+ini.
-2.+}  Peraturan Pemerintah ini mulai berlaku pada tanggal diundangkan.[-Agar _ ll _ Agar setiap orang memerintahkan Peraturan Pemerintah ini dengan penempatannya dalam Lembaran Negara Republik Indonesia.-] 
-```
-
-## UU-PPh:7
-Dicek: UU 7/2021 hlm. 48-49
-
-- OCR angka: Rp5a.000.000,00 -> Rp54.000.000,00 (PTKP diri sendiri!), Rp54.0O0.000,00 -> Rp54.000.000,00
-- Penyesuaianbesarnya -> Penyesuaian besarnya; kalimat penutup ayat (3) dipisah dari huruf b
-
-```diff
-(1) Penghasilan Tidak Kena Pajak per tahun diberikan paling sedikit:
-a. [-Rp5a.000.000,00-]{+Rp54.000.000,00+}  (lima puluh empat juta rupiah) untuk diri Wajib Pajak orang pribadi;
-b. Rp4.500.000,00 (empat juta lima ratus ribu rupiah) tambahan untuk Wajib Pajak yang kawin;
-c. [-Rp54.0O0.000,00-]{+Rp54.000.000,00+}  (lima puluh empat juta rupiah) tambahan untuk seorang isteri yang penghasilannya digabung dengan penghasilan suami sebagaimana dimaksud dalam Pasal 8 ayat (1); dan
-d. Rp4.500.000,00 (empat juta lima ratus ribu rupiah) tambahan untuk setiap anggota keluarga sedarah dan keluarga semenda dalam garis keturunan lurus serta anak angkat, yang menjadi tanggungan sepenuhnya, paling banyak 3 (tiga) orang untuk setiap keluarga.
-(2) Penerapan ketentuan sebagaimana dimaksud pada ayat (1) ditentukan oleh keadaan pada awal tahun pajak atau awal bagian tahun pajak.
-(2a) Wajib Pajak orang pribadi yang memiliki peredaran bruto tertentu sebagaimana dimaksud dalam Pasal 4 ayat (2) huruf e tidak dikenai Pajak Penghasilan atas bagian peredaran bruto sampai dengan Rp500.000.000,00 (lima ratus juta rupiah) dalam 1 (satu) tahun pajak.
-(3) [-Penyesuaianbesarnya:-]{+Penyesuaian besarnya:+} 
-a. Penghasilan Tidak Kena Pajak sebagaimana dimaksud pada ayat (1); dan
-b. batasan peredaran bruto tidak dikenai Pajak Penghasilan sebagaimana dimaksud pada ayat (2a),[--]{++} ditetapkan dengan Peraturan Menteri Keuangan setelah dikonsultasikan dengan Dewan Perwakilan Rakyat Republik Indonesia.
-```
-
-## UU-PPh:17
-Dicek: UU 7/2021 hlm. 56-58
-
-- tabel lapisan PKP ayat (1) huruf a dilinierkan jadi satu baris per lapisan (format usulan, isi sesuai scan)
-- OCR: 5o/o/l5o/o/25o/o/3Oo/o/35o/o/22o/o/4Oo/o -> 5%/15%/25%/30%/35%/22%/40%, RpS.000.OO0.000,0O -> Rp5.000.000.000,00 dll.
-- Ralryat -> Rakyat, pen5rusunan -> penyusunan, (2cl -> (2c), "(4)'" -> (4)
-- kalimat penutup ayat (2b) dipisah dari huruf c
-
-```diff
-(1) Tarif pajak yang diterapkan atas Penghasilan Kena Pajak bagi:
-a. Wajib Pajak orang pribadi dalam negeri sebagai berikut:[-Lapisan Penghasilan Kena Pajak Tarif Pajak 5o/o (lima persen)-]{+-+}  sampai dengan Rp60.000.000,00 (enam puluh juta [-rupiah)-]{+rupiah): 5% (lima persen)
--+}  di atas [-Rp60.000.000,0O-]{+Rp60.000.000,00+}  (enam puluh juta rupiah) sampai dengan [-Rp25O.000.000,00-]{+Rp250.000.000,00+}  (dua ratus lima puluh juta [-rupiah)-]{+rupiah):+}  [-l5o/o-]{+15%+}  (lima belas persen){+-+}  di atas Rp250.000.000,00 (dua ratus lima puluh juta rupiah) sampai dengan [-Rp5O0.000.000,O0-]{+Rp500.000.000,00+}  (lima ratus juta [-rupiah)-]{+rupiah):+}  [-25o/o-]{+25%+}  (dua puluh lima persen){+-+}  di atas [-Rp500.000.00O,00-]{+Rp500.000.000,00+}  (lima ratus juta rupiah) sampai dengan Rp5.000.000.000,00 (lima miliar [-rupiah)-]{+rupiah):+}  [-3Oo/o-]{+30%+}  (tiga puluh persen){+-+}  di atas [-RpS.000.OO0.000,0O-]{+Rp5.000.000.000,00+}  (lima miliar [-rupiah)-]{+rupiah):+}  [-35o/o-]{+35%+}  (tiga puluh lima persen)
-b. Wajib Pajak badan dalam negeri dan bentuk usaha tetap sebesar [-22o/o-]{+22%+}  (dua puluh dua persen) yang mulai berlaku pada tahun pajak 2022.
-(2) Tarif sebagaimana dimaksud pada ayat (1) huruf a dapat diubah dengan Peraturan Pemerintah setelah disampaikan oleh pemerintah kepada Dewan Perwakilan [-Ralryat-]{+Rakyat+}  Republik Indonesia untuk dibahas dan disepakati dalam [-pen5rusunan-]{+penyusunan+}  Rancangan Anggaran Pendapatan dan Belanja Negara.
-(2a) Dihapus.
-(2b) Wajib Pajak badan dalam negeri:
-a. berbentuk perseroan terbuka;
-b. dengan jumlah keseluruhan saham yang disetor diperdagangkan pada bursa efek di Indonesia paling sedikit [-4Oo/o-]{+40%+}  (empat puluh persen); dan
-c. memenuhi persyaratan tertentu,[--]{++} dapat memperoleh tarif sebesar 3% (tiga persen) lebih rendah dari tarif sebagaimana dimaksud pada ayat (1) huruf b.
-(2c) Tarif yang dikenakan atas penghasilan berupa dividen yang dibagikan kepada Wajib Pajak orang pribadi dalam negeri adalah paling tinggi sebesar 10% (sepuluh persen) dan bersifat final.
-(2d) Ketentuan lebih lanjut mengenai besarnya tarif sebagaimana dimaksud pada ayat [-(2cl-]{+(2c)+}  diatur dengan Peraturan Pemerintah.
-(2e) Ketentuan lebih lanjut mengenai persyaratan tertentu sebagaimana dimaksud pada ayat (2b) huruf c diatur dengan atau berdasarkan Peraturan Pemerintah.
-(3) Besarnya lapisan Penghasilan Kena Pajak sebagaimana dimaksud pada ayat (1) huruf a dapat diubah dengan Peraturan Menteri Keuangan.
-(4) Untuk keperluan penerapan tarif pajak sebagaimana dimaksud pada ayat (1), jumlah Penghasilan Kena Pajak dibulatkan ke bawah dalam ribuan rupiah penuh.
-(5) Besarnya pajak yang terutang bagi Wajib Pajak orang pribadi dalam negeri yang terutang pajak dalam bagian tahun pajak sebagaimana dimaksud dalam Pasal 16 ayat [-(4)',-]{+(4),+}  dihitung sebanyak jumlah hari dalam bagian tahun pajak tersebut dibagi 360 (tiga ratus enam puluh) dikalikan dengan pajak yang terutang untuk 1 (satu) tahun pajak.
-(6) Untuk keperluan penghitungan pajak sebagaimana dimaksud pada ayat (5), tiap bulan yang penuh dihitung 30 (tiga puluh) hari.
-(7) Dengan Peraturan Pemerintah dapat ditetapkan tarif pajak tersendiri atas penghasilan sebagaimana dimaksud dalam Pasal 4 ayat (2), sepanjang tidak melebihi tarif pajak tertinggi sebagaimana tersebut pada ayat (1).
-```
-
-## UU-KUP:2
-Dicek: UU 7/2021 (bagian KUP)
-
-- SUMBER DIGANTI: versi lama dari UU 28/2007 sudah kedaluwarsa. UU HPP menyisipkan ayat (1a) (NIK sebagai NPWP), menghapus ayat (5), dan menambah ayat (10). data.py sudah diperbaiki, CSV sudah diregenerate
-- OCR: ayat (21 -> ayat (2), 'perpaj akan ;' -> 'perpajakan;'
-
-```diff
-(1) Setiap Wajib Pajak yang telah memenuhi persyaratan subjektif dan objektif sesuai dengan ketentuan peraturan perundang-undangan perpajakan wajib mendaftarkan diri pada kantor Direktorat Jenderal Pajak yang wilayah kerjanya meliputi tempat tinggal atau tempat kedudukan Wajib Pajak dan kepadanya diberikan Nomor Pokok Wajib Pajak.
-(1a) Nomor Pokok Wajib Pajak sebagaimana dimaksud pada ayat (1) bagi Wajib Pajak orang pribadi yang merupakan penduduk Indonesia menggunakan nomor induk kependudukan.
-(2) Setiap Wajib Pajak sebagai Pengusaha yang dikenai pajak berdasarkan Undang-Undang Pajak Pertambahan Nilai 1984 dan perubahannya, wajib melaporkan usahanya pada kantor Direktorat Jenderal Pajak yang wilayah kerjanya meliputi tempat tinggal atau tempat kedudukan Pengusaha, dan tempat kegiatan usaha dilakukan untuk dikukuhkan menjadi Pengusaha Kena Pajak.
-(3) Direktur Jenderal Pajak dapat menetapkan:
-a. tempat pendaftaran dan/atau tempat pelaporan usaha selain yang ditetapkan pada ayat (1) dan ayat [-(21;-]{+(2);+}  dan/atau
-b. tempat pendaftaran pada kantor Direktorat Jenderal Pajak yang wilayah kerjanya meliputi tempat tinggal dan kantor Direktorat Jenderal Pajak yang wilayah kerjanya meliputi tempat kegiatan usaha dilakukan, bagi Wajib Pajak orang pribadi pengusaha tertentu.
-(4) Direktur Jenderal Pajak menerbitkan Nomor Pokok Wajib Pajak dan/atau mengukuhkan Pengusaha Kena Pajak secara jabatan apabila Wajib Pajak atau Pengusaha Kena Pajak tidak melaksanakan kewajibannya sebagaimana dimaksud pada ayat (1) dan/atau ayat [-(21.-]{+(2).+} 
-(4a) Kewajiban perpajakan bagi Wajib Pajak yang diterbitkan Nomor Pokok Wajib Pajak dan/atau yang dikukuhkan sebagai Pengusaha Kena Pajak secara jabatan sebagaimana dimaksud pada ayat (4) dimulai sejak saat Wajib Pajak memenuhi persyaratan subjektif dan objektif sesuai dengan ketentuan peraturan perundang-undangan perpajakan, paling lama 5 (lima) tahun sebelum diterbitkannya Nomor Pokok Wajib Pajak dan/atau dikukuhkannya sebagai Pengusaha Kena Pajak.
+(1) Besarnya angsuran pajak dalam tahun pajak berjalan yang harus dibayar sendiri oleh Wajib Pajak untuk setiap bulan adalah sebesar Pajak Penghasilan yang terutang menurut Surat Pemberitahuan Tahunan Pajak Penghasilan tahun pajak yang lalu dikurangi dengan:
+a. Pajak Penghasilan yang dipotong sebagaimana dimaksud dalam Pasal 21 dan Pasal 23 serta Pajak Penghasilan yang dipungut sebagaimana dimaksud dalam Pasal 22; dan
+b. Pajak Penghasilan yang dibayar atau terutang di luar negeri yang boleh dikreditkan sebagaimana dimaksud dalam Pasal 24,[--]{++} dibagi 12 (dua belas) atau banyaknya bulan dalam bagian tahun pajak.
+(2) Besarnya angsuran pajak yang harus dibayar sendiri oleh Wajib Pajak untuk bulan-bulan sebelum Surat Pemberitahuan Tahunan Pajak Penghasilan disampaikan sebelum batas waktu penyampaian Surat Pemberitahuan Tahunan Pajak Penghasilan sama dengan besarnya angsuran pajak untuk bulan terakhir tahun pajak yang lalu.
+(3) Dihapus.
+(4) Apabila dalam tahun pajak berjalan diterbitkan surat ketetapan pajak untuk tahun pajak yang lalu, besarnya angsuran pajak dihitung kembali berdasarkan surat ketetapan pajak tersebut dan berlaku mulai bulan berikutnya setelah bulan penerbitan surat ketetapan pajak.
 (5) Dihapus.
-(6) Penghapusan Nomor Pokok Wajib Pajak dilakukan oleh Direktur Jenderal Pajak apabila:
-a. diajukan permohonan penghapusan Nomor Pokok Wajib Pajak oleh Wajib Pajak dan/atau ahli warisnya apabila Wajib Pajak sudah tidak memenuhi persyaratan subjektif dan/atau objektif sesuai dengan ketentuan peraturan perundang-undangan [-perpaj akan ;-]{+perpajakan;+} 
-b. Wajib Pajak badan dilikuidasi karena penghentian atau penggabungan usaha;
-c. Wajib Pajak bentuk usaha tetap menghentikan kegiatan usahanya di Indonesia; atau
-d. dianggap perlu oleh Direktur Jenderal Pajak untuk menghapuskan Nomor Pokok Wajib Pajak dari Wajib Pajak yang sudah tidak memenuhi persyaratan subjektif dan/atau objektif sesuai dengan ketentuan peraturan perundang-undangan perpajakan.
-(7) Direktur Jenderal Pajak setelah melakukan pemeriksaan harus memberikan keputusan atas permohonan penghapusan Nomor Pokok Wajib Pajak dalam jangka waktu 6 (enam) bulan untuk Wajib Pajak orang pribadi atau 12 (dua belas) bulan untuk Wajib Pajak badan, sejak tanggal permohonan diterima secara lengkap.
-(8) Direktur Jenderal Pajak karena jabatan atau atas permohonan Wajib Pajak dapat melakukan pencabutan pengukuhan Pengusaha Kena Pajak.
-(9) Direktur Jenderal Pajak setelah melakukan pemeriksaan harus memberikan keputusan atas permohonan pencabutan pengukuhan Pengusaha Kena Pajak dalam jangka waktu 6 (enam) bulan sejak tanggal permohonan diterima secara lengkap.
-(10) Dalam rangka penggunaan nomor induk kependudukan sebagai Nomor Pokok Wajib Pajak sebagaimana dimaksud pada ayat (1a), menteri yang menyelenggarakan urusan pemerintahan dalam negeri memberikan data kependudukan dan data balikan dari pengguna kepada Menteri Keuangan untuk diintegrasikan dengan basis data perpajakan.
+(6) Direktur Jenderal Pajak berwenang untuk menetapkan penghitungan besarnya angsuran pajak dalam tahun pajak berjalan dalam hal-hal tertentu, sebagai berikut:
+a. Wajib Pajak berhak atas kompensasi kerugian;
+b. Wajib Pajak memperoleh penghasilan tidak teratur;
+c. Surat Pemberitahuan Tahunan Pajak Penghasilan tahun yang lalu disampaikan setelah lewat batas waktu yang ditentukan;
+d. Wajib Pajak diberikan perpanjangan jangka waktu penyampaian Surat Pemberitahuan Tahunan Pajak Penghasilan;
+e. Wajib Pajak membetulkan sendiri Surat Pemberitahuan Tahunan Pajak Penghasilan yang mengakibatkan angsuran bulanan lebih besar dari angsuran bulanan sebelum pembetulan; dan
+f. terjadi perubahan keadaan usaha atau kegiatan Wajib Pajak.
+(7) Menteri Keuangan menetapkan penghitungan besarnya angsuran pajak bagi:
+a. Wajib Pajak baru;
+b. bank, badan usaha milik negara, badan usaha milik daerah, Wajib Pajak masuk bursa, dan Wajib Pajak lainnya yang berdasarkan ketentuan peraturan perundang-undangan harus membuat laporan keuangan berkala; dan
+c. Wajib Pajak orang pribadi pengusaha tertentu dengan tarif paling tinggi 0,75% (nol koma tujuh puluh lima persen) dari peredaran bruto.
+(8) Wajib Pajak orang pribadi dalam negeri yang tidak memiliki Nomor Pokok Wajib Pajak dan telah berusia 21 (dua puluh satu) tahun yang bertolak ke luar negeri wajib membayar pajak yang ketentuannya diatur dengan Peraturan Pemerintah.
+(8a) Ketentuan sebagaimana dimaksud pada ayat (8) berlaku sampai dengan tanggal 31 Desember 2010.
+(9)  Dihapus.
 ```
 
-## UU-KUP:9
-Dicek: Perppu 2/2022 hlm. 632-634
+## Dicek, teks tidak perlu diubah (approve = langsung verified)
 
-- hapus sisa nomor ' 1' dan ' 2' di akhir ayat (2) dan (3)
-- OCR: berakhimya -> berakhirnya, I (satu) -> 1 (satu), Pbmbetulan -> Pembetulan
-
-```diff
-(1) Menteri Keuangan menentukan tanggal jatuh tempo pembayaran dan penyetoran pajak yang terutang untuk suatu saat atau Masa Pajak bagi masing-masing jenis pajak paling lama 15 (lima belas) hari setelah saat terutangnya pajak atau berakhirnya Masa Pajak.
-(2) Kekurangan pembayaran pajak yang terutang berdasarkan Surat Pemberitahuan Tahunan Pajak Penghasilan harus dibayar lunas sebelum Surat Pemberitahuan Pajak Penghasilan disampaikan.[-1-] 
-(2a) Pembayaran atau penyetoran pajak sebagaimana dimaksud pada ayat (1), yang dilakukan setelah tanggal jatuh tempo pembayaran atau penyetoran pajak, dikenai sanksi administratif berupa bunga sebesar tarif bunga per bulan yang ditetapkan oleh Menteri Keuangan yang dihitung sejak [-berakhimya-]{+berakhirnya+}  tanggal jatuh tempo pembayaran sampai dengan tanggal pembayaran, dan dikenakan paling lama 24 (dua puluh empat) bulan serta bagian dari bulan dihitung penuh 1 (satu) bulan.
-(2b) Atas pembayaran atau penyetoran pajak sebagaimana dimaksud pada ayat (2) yang dilakukan setelah tanggal jatuh tempo penyampaian Surat Pemberitahuan Tahunan, dikenai sanksi administratif berupa bunga sebesar tarif bunga per bulan yang ditetapkan oleh Menteri Keuangan yang dihitung sejak berakhirnya batas waktu penyampaian Surat Pemberitahuan Tahunan sampai dengan tanggal pembayaran, dan dikenakan paling lama 24 (dua puluh empat) bulan serta bagian dari bulan dihitung penuh [-I-]{+1+}  (satu) bulan.
-(2c) Tarif bunga per bulan yang ditetapkan oleh Menteri Keuangan sebagaimana dimaksud pada ayat (2a) dan ayat (2b) dihitung berdasarkan suku bunga acuan ditambah 5% (lima persen) dan dibagi 12 (dua belas) yang berlaku pada tanggal dimulainya penghitungan sanksi.
-(3) Surat Tagihan Pajak, Surat Ketetapan Pajak Kurang Bayar, serta Surat Ketetapan Pajak Kurang Bayar Tambahan, dan Surat Keputusan Keberatan, Surat Keputusan [-Pbmbetulan,-]{+Pembetulan,+}  Putusan Banding, serta Putusan Peninjauan Kembali, yang menyebabkan jumlah pajak yang harus dibayar bertambah, harus dilunasi dalam jangka waktu 1 (satu) bulan sejak tanggal diterbitkan.[-2-] 
-(3a) Bagi Wajib Pajak usaha kecil dan Wajib Pajak di daerah tertentu, jangka waktu pelunasan sebagaimana dimaksud pada ayat (3) dapat diperpanjang paling lama menjadi 2 (dua) bulan yang ketentuannya diatur dengan atau berdasarkan Peraturan Menteri Keuangan.
-(4) Direktur Jenderal Pajak atas permohonan Wajib Pajak dapat memberikan persetujuan untuk mengangsur atau menunda pembayaran pajak termasuk kekurangan pembayaran sebagaimana dimaksud pada ayat (2) yang pelaksanaannya diatur dengan atau berdasarkan Peraturan Menteri Keuangan.
-```
-
-## PMK-168-2023:3
-Dicek: PMK 168/2023 hlm. 6-7
-
-- label huruf ayat (2): '1.' -> 'i.', 'J.' -> 'j.' (dipisah ke baris sendiri), '1.' -> 'l.'
-- OCR: pensrun -> pensiun
-
-```diff
-(1) Penerima penghasilan yang dipotong Pajak Penghasilan Pasal 21 dan/atau Pajak Penghasilan Pasal 26 Sehubungan dengan Pekerjaan, Jasa, atau Kegiatan merupakan wajib pajak orang pribadi, meliputi:
-a. Pegawai Tetap;
-b. Pensiunan;
-c. anggota dewan komisaris atau anggota dewan pengawas yang menerima imbalan secara tidak teratur;
-d. Pegawai Tidak Tetap;
-e. Bukan Pegawai;
-f. Peserta Kegiatan;
-g. peserta program [-pensrun-]{+pensiun+}  yang masih berstatus Pegawai; dan
-h. Mantan Pegawai.
-(2) Bukan Pegawai sebagaimana dimaksud pada ayat (1) huruf e, meliputi:
-a. tenaga ahli yang melakukan Pekerjaan Bebas, yang terdiri dari pengacara, akuntan, arsitek, dokter, konsultan, notaris, pejabat pembuat akta tanah, penilai, dan aktuaris;
-b. pemain musik, pembawa acara, penyanyi, pelawak, bintang film, bintang sinetron, bintang iklan, sutradara, kru film, foto model, peragawan/peragawati, pemain drama, penari, pemahat, pelukis, pembuat/ pencipta konten pada media yang dibagikan secara daring (influencer, selebgram, blogger, vlogger, dan sejenis lainnya), dan seniman lainnya;
-c. olahragawan;
-d. penasihat, pengajar, pelatih, penceramah, penyuluh, dan moderator;
-e. pengarang, peneliti, dan penerjemah;
-f. pemberi jasa dalam segala bidang;
-g. agen iklan;
-h. pengawas atau pengelola proyek;
-[-1.-]{+i.+}  pembawa pesanan atau yang menemukan langganan atau yang menjadi perantara;[-J.-]{+j.+}  petugas penjaja barang dagangan;
-k. agen asuransi; dan
-[-1.-]{+l.+}  distributor perusahaan pemasaran berjenjang atau penjualan langsung dan kegiatan sejenis lainnya.
-(3) Peserta Kegiatan sebagaimana dimaksud pada ayat (1) huruf f, meliputi:
-a. peserta perlombaan dalam segala bidang, antara lain perlombaan olahraga, keagamaan, kesenian, ketangkasan, ilmu pengetahuan, teknologi, dan perlombaan lainnya;
-b. peserta rapat, konferensi, sidang, pertemuan, kunjungan kerja, seminar, lokakarya, atau pertunjukan, atau kegiatan tertentu lainnya;
-c. peserta atau anggota dalam suatu kepanitiaan sebagai Penyelenggara Kegiatan tertentu; atau
-d. peserta pendidikan, pelatihan, dan magang.
-```
-
-## PMK-168-2023:13
-Dicek: PMK 168/2023 hlm. 14-15
-
-- penanda ayat (1) dan (2) hilang dari OCR
-- kalimat penutup ayat (2) ('sebagaimana diatur ...') dipisah dari huruf b
-
-```diff
-{+(1)+} Tarif pemotongan Pajak Penghasilan Pasal 21 terdiri atas:
-a. tarif efektif pemotongan Pajak Penghasilan Pasal 21; dan
-b. tarif berdasarkan Pasal 17 ayat (1) huruf a Undang-Undang Pajak Penghasilan.{+(2)+}  Tarif efektif pemotongan Pajak Penghasilan Pasal 21 sebagaimana dimaksud pada ayat (1) huruf a terdiri atas:
-a. tarif efektif bulanan; atau
-b. tarif efektif harian,[--]{++} sebagaimana diatur dalam peraturan pemerintah yang mengatur mengenai tarif pemotongan Pajak Penghasilan Pasal 21 atas penghasilan sehubungan dengan pekerjaan, jasa, atau kegiatan wajib pajak orang pribadi.
-(3) Tarif pemotongan Pajak Penghasilan Pasal 21 berdasarkan tarif Pasal 17 ayat (1) huruf a Undang-Undang Pajak Penghasilan sebagaimana dimaksud pada ayat (1) huruf b digunakan atas penghasilan dari pekerjaan, jasa, atau kegiatan wajib pajak orang pribadi.
-```
-
-## Sudah dicek, tidak perlu diubah
-
-- **UU-PPh:14**: UU 36/2008 hlm. 20-21: cocok kata per kata (PDF ini punya lapisan teks digital, bukan OCR)
-- **PMK-168-2023:12**: PMK 168/2023 hlm. 13-14: cocok. Kurung tutup yang hilang di '(dua juta lima ratus ribu rupiah,' memang ada di naskah asli
-
-## Belum dicek / perlu kerja manual
-
-- **UU-PPh:4**: BELUM: OCR rusak berat (label huruf d-f dan angka ayat (3) huruf f hilang, ~6 halaman). Perlu dibetulkan manual, jangan dipakai dulu
-- **UU-PPh:21**: belum dilihat scan-nya; teks dari lapisan digital UU 36/2008 dan terlihat bersih
-- **UU-PPh:25**: belum dilihat scan-nya; teks dari lapisan digital UU 36/2008 dan terlihat bersih
-- **UU-KUP:3**: belum dilihat scan-nya; teks UU 28/2007 terlihat bersih
-- **UU-KUP:7**: belum dilihat scan-nya; teks UU 28/2007 terlihat bersih
-- **UU-KUP:28**: belum dilihat scan-nya; teks UU 28/2007 terlihat bersih
+- **UU-KUP:3**: UU 28/2007 hlm. 10-12, teks digital: sama kata per kata, ayat (1)-(8) lengkap
+- **UU-KUP:7**: UU 28/2007 hlm. 14-15, teks digital: sama kata per kata, ayat (1)-(2) lengkap
+- **UU-KUP:28**: UU 28/2007 hlm. 42-43, teks digital: sama kata per kata, ayat (1)-(12) lengkap
+- **UU-PPh:21**: UU 36/2008 hlm. 27-28, teks digital: sama kata per kata, ayat (1)-(8) lengkap
+- **UU-PPh:14**: sudah dicek di batch 1, tidak perlu diubah
+- **PMK-168-2023:12**: sudah dicek di batch 1, tidak perlu diubah
