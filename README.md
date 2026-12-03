@@ -107,7 +107,8 @@ flowchart LR
   It is 0.90-1.00 on test for every config.
 - **Corpus scope.** Five regulations, PMK 168/2023 without its TER tables. Most real questions fall outside
   it. The experiments ran on 109 pasal: PP 55 Pasal 27 was merged into Pasal 26 by an OCR heading error
-  and was split out after the test run. It is not gold for any question.
+  and was split out after the test run. It is not gold for any question. OCR errors in 17 unverified pasal
+  (dan/atau, O in numbers, o/o for %) were also fixed after the test run.
 
 ## Quickstart
 

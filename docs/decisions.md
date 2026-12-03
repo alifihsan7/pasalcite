@@ -232,6 +232,10 @@ seeing these numbers.
   the end of Pasal 26 in every run (dev and test), flagged with a `PARSER:` note. The parser now reads a
   trailing T after a digit as 7, and the corpus has 110 pasal. Neither pasal is gold for any question; on
   test, Pasal 26 was retrieved once (`fixed_dense`, as context) and never cited. Not rerun.
+- **OCR cleanup after the test run.** New rules in `fix_ocr` correct "danlatau"/"danf atau" to dan/atau,
+  O inside numbers (2O, Rp5OO.OOO.OOO,OO), "o/o" to % and "Pasal24" to Pasal 24. This changed 17 unverified
+  PP 55 pasal (verified rows are frozen). Left for manual verification: "Rpa.80O..." in Pasal 61 and
+  "12,54/o" in Pasal 21. Not rerun.
 - **Faithfulness** is 0.90-1.00 everywhere; it only scores answered questions, so it rewards abstaining.
 
 ## API and UI (M6)
