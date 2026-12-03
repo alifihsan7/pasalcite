@@ -254,10 +254,15 @@ TITLES = {
     UU_KUP: "Undang-Undang Nomor 6 Tahun 1983 tentang Ketentuan Umum dan Tata Cara Perpajakan"
     " sebagaimana telah beberapa kali diubah",
 }
-# (regulation, pasal, source pdf, omnibus segment or None). Latest amending source per pasal, mapped 2026-12-02.
+# (regulation, pasal, source pdf, omnibus segment or None). Latest amending source per pasal, mapped 2026-12-02;
+# UU PPh 2, 6, 8, 9 added for corpus v2 on 2026-12-03, after the v1 test run.
 CONSOLIDATED = [
+    (UU_PPH, "2", "PERPPU-2-2022", "[7T] Tahun 1983"),  # Cipta Kerja: subjek pajak, WNA residency
     (UU_PPH, "4", "UU-7-2021", "[7T] Tahun 1983"),
+    (UU_PPH, "6", "UU-7-2021", "[7T] Tahun 1983"),
     (UU_PPH, "7", "UU-7-2021", "[7T] Tahun 1983"),
+    (UU_PPH, "8", "UU-36-2008", None),
+    (UU_PPH, "9", "UU-7-2021", "[7T] Tahun 1983"),
     (UU_PPH, "14", "UU-36-2008", None),
     (UU_PPH, "17", "UU-7-2021", "[7T] Tahun 1983"),
     (UU_PPH, "21", "UU-36-2008", None),
